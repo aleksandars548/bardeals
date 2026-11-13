@@ -120,21 +120,6 @@
     "sourceUrl": "https://www.openstreetmap.org/node/338470676"
   },
   {
-    "id": "a-danceclub-1233106567",
-    "osmId": "node/1233106567",
-    "name": "A Danceclub",
-    "address": "Handelskai 94-96, 1200 Wien",
-    "zip": "1200",
-    "lat": 48.2405995,
-    "lng": 16.3850641,
-    "category": "Club",
-    "website": "https://www.a-danceclub.at/",
-    "phone": "+43 1 2530800",
-    "openingHours": "Th 22:00-04:00; Fr-Sa 22:00-06:00",
-    "source": "OpenStreetMap",
-    "sourceUrl": "https://www.openstreetmap.org/node/1233106567"
-  },
-  {
     "id": "acabar-4100026438",
     "osmId": "node/4100026438",
     "name": "Acabar",
@@ -270,6 +255,21 @@
     "sourceUrl": "https://www.openstreetmap.org/node/6019712906"
   },
   {
+    "id": "ajda-3506593744",
+    "osmId": "node/3506593744",
+    "name": "Ajda",
+    "address": "186, 1190 Wien",
+    "zip": "1190",
+    "lat": 48.2322994,
+    "lng": 16.3542936,
+    "category": "Bar",
+    "website": null,
+    "phone": null,
+    "openingHours": "Tu-Th 17:00-24:00; Fr-Sa 15:00-03:00",
+    "source": "OpenStreetMap",
+    "sourceUrl": "https://www.openstreetmap.org/node/3506593744"
+  },
+  {
     "id": "ajisai-ramen-sushi-bar-2478696679",
     "osmId": "node/2478696679",
     "name": "Ajisai Ramen Sushi Bar",
@@ -385,7 +385,7 @@
     "category": "Beer Garden",
     "website": null,
     "phone": null,
-    "openingHours": null,
+    "openingHours": "Mo-Th 11:00-22:00; Fr 11:00-14:00; Sa,Su,PH off",
     "source": "OpenStreetMap",
     "sourceUrl": "https://www.openstreetmap.org/way/81389869"
   },
@@ -1513,21 +1513,6 @@
     "openingHours": "Mo-Fr 19:00+; PH,Sa,Su off",
     "source": "OpenStreetMap",
     "sourceUrl": "https://www.openstreetmap.org/node/4674432261"
-  },
-  {
-    "id": "buffalos-saloon-315893443",
-    "osmId": "node/315893443",
-    "name": "Buffalos Saloon",
-    "address": "Lerchenfelder Straße 143, 1070 Wien",
-    "zip": "1070",
-    "lat": 48.2081731,
-    "lng": 16.3398939,
-    "category": "Pub",
-    "website": null,
-    "phone": null,
-    "openingHours": "Mo-Sa 10:00-02:00, Su 10:00-24:00",
-    "source": "OpenStreetMap",
-    "sourceUrl": "https://www.openstreetmap.org/node/315893443"
   },
   {
     "id": "bukowski-the-pub-3517310472",
@@ -3310,7 +3295,7 @@
     "category": "Bar",
     "website": "https://dashouse.at/",
     "phone": "+43 677 634 238 81",
-    "openingHours": "Tu-We 10:00-19:00; Th 10:00-20:00; Fr-Sa 10:00-01:00; Su 10:00-19:00",
+    "openingHours": "Tu-Th,Su 10:00-20:00, Fr,Sa 10:00-01:00",
     "source": "OpenStreetMap",
     "sourceUrl": "https://www.openstreetmap.org/node/1591079464"
   },
@@ -4065,6 +4050,21 @@
     "sourceUrl": "https://www.openstreetmap.org/node/345289488"
   },
   {
+    "id": "enkidus-braustube-3861197778",
+    "osmId": "node/3861197778",
+    "name": "Enkidus Braustube",
+    "address": "Obachgasse 2, 1220 Wien",
+    "zip": "1220",
+    "lat": 48.2544135,
+    "lng": 16.4597522,
+    "category": "Pub",
+    "website": "https://www.enkidu.beer/",
+    "phone": null,
+    "openingHours": "Tu-Sa 16:00-21:00; PH off",
+    "source": "OpenStreetMap",
+    "sourceUrl": "https://www.openstreetmap.org/node/3861197778"
+  },
+  {
     "id": "enoteca-11003228564",
     "osmId": "node/11003228564",
     "name": "Enoteca",
@@ -4552,10 +4552,10 @@
     "zip": "1080",
     "lat": 48.2084283,
     "lng": 16.3475406,
-    "category": "Bar",
-    "website": null,
+    "category": "Pub",
+    "website": "https://fivebar.at/",
     "phone": null,
-    "openingHours": null,
+    "openingHours": "Tu-Th 18:00-01:00; Fr, Sa 18:00-03:00",
     "source": "OpenStreetMap",
     "sourceUrl": "https://www.openstreetmap.org/node/409230019"
   },
@@ -4725,6 +4725,21 @@
     "sourceUrl": "https://www.openstreetmap.org/node/4088782472"
   },
   {
+    "id": "fortuna-14352926205",
+    "osmId": "node/14352926205",
+    "name": "Fortuna",
+    "address": "Wien",
+    "zip": "",
+    "lat": 48.2017293,
+    "lng": 16.3426633,
+    "category": "Bar",
+    "website": null,
+    "phone": null,
+    "openingHours": null,
+    "source": "OpenStreetMap",
+    "sourceUrl": "https://www.openstreetmap.org/node/14352926205"
+  },
+  {
     "id": "four-bells-310649397",
     "osmId": "node/310649397",
     "name": "Four Bells",
@@ -4890,6 +4905,21 @@
     "sourceUrl": "https://www.openstreetmap.org/node/1091505630"
   },
   {
+    "id": "fuego-14306769701",
+    "osmId": "node/14306769701",
+    "name": "fuego",
+    "address": "Jagdgasse 4, Wien",
+    "zip": "",
+    "lat": 48.1796029,
+    "lng": 16.3722725,
+    "category": "Bar",
+    "website": "https://fuego.at/",
+    "phone": null,
+    "openingHours": null,
+    "source": "OpenStreetMap",
+    "sourceUrl": "https://www.openstreetmap.org/node/14306769701"
+  },
+  {
     "id": "funky-monkey-566660740",
     "osmId": "node/566660740",
     "name": "Funky Monkey",
@@ -4985,8 +5015,8 @@
     "name": "Gastgarten Pfudl",
     "address": "Wien",
     "zip": "",
-    "lat": 48.2084241,
-    "lng": 16.3783665,
+    "lat": 48.20843,
+    "lng": 16.3783742,
     "category": "Beer Garden",
     "website": null,
     "phone": null,
@@ -7950,6 +7980,21 @@
     "sourceUrl": "https://www.openstreetmap.org/node/1970390505"
   },
   {
+    "id": "monaco-bar-14352439748",
+    "osmId": "node/14352439748",
+    "name": "Monaco Bar",
+    "address": "Wien",
+    "zip": "",
+    "lat": 48.2013173,
+    "lng": 16.3542221,
+    "category": "Bar",
+    "website": null,
+    "phone": null,
+    "openingHours": null,
+    "source": "OpenStreetMap",
+    "sourceUrl": "https://www.openstreetmap.org/node/14352439748"
+  },
+  {
     "id": "monami-409188535",
     "osmId": "node/409188535",
     "name": "Monami",
@@ -8548,6 +8593,21 @@
     "openingHours": null,
     "source": "OpenStreetMap",
     "sourceUrl": "https://www.openstreetmap.org/node/2113476871"
+  },
+  {
+    "id": "open-world-463862679",
+    "osmId": "node/463862679",
+    "name": "Open World",
+    "address": "185, 1190 Wien",
+    "zip": "1190",
+    "lat": 48.2322117,
+    "lng": 16.354187,
+    "category": "Pub",
+    "website": "https://www.openworld.at/",
+    "phone": null,
+    "openingHours": null,
+    "source": "OpenStreetMap",
+    "sourceUrl": "https://www.openstreetmap.org/node/463862679"
   },
   {
     "id": "oskar-9521102820",
@@ -9583,21 +9643,6 @@
     "openingHours": null,
     "source": "OpenStreetMap",
     "sourceUrl": "https://www.openstreetmap.org/node/848000061"
-  },
-  {
-    "id": "respawn-463862679",
-    "osmId": "node/463862679",
-    "name": "Respawn",
-    "address": "185, 1190 Wien",
-    "zip": "1190",
-    "lat": 48.2322117,
-    "lng": 16.354187,
-    "category": "Pub",
-    "website": "https://respawn.at/",
-    "phone": "+43 660 8295697",
-    "openingHours": null,
-    "source": "OpenStreetMap",
-    "sourceUrl": "https://www.openstreetmap.org/node/463862679"
   },
   {
     "id": "restaurant-sura-269208762",
@@ -11265,21 +11310,6 @@
     "sourceUrl": "https://www.openstreetmap.org/node/7090277291"
   },
   {
-    "id": "the-church-991972892",
-    "osmId": "node/991972892",
-    "name": "The Church",
-    "address": "Radetzkystraße 3, 1030 Wien",
-    "zip": "1030",
-    "lat": 48.2112451,
-    "lng": 16.3872415,
-    "category": "Pub",
-    "website": null,
-    "phone": null,
-    "openingHours": "Mo-Th 18:00-02:00, Fr,Sa 18:00-04:00",
-    "source": "OpenStreetMap",
-    "sourceUrl": "https://www.openstreetmap.org/node/991972892"
-  },
-  {
     "id": "the-golden-harp-323672015",
     "osmId": "node/323672015",
     "name": "The Golden Harp",
@@ -11515,7 +11545,7 @@
     "category": "Restaurant Bar",
     "website": "https://www.theniceguys.at/",
     "phone": "+43 676 943 68 64",
-    "openingHours": "Mo-Fr 09:00-23:00+",
+    "openingHours": "Mo-Fr 09:30-23:00",
     "source": "OpenStreetMap",
     "sourceUrl": "https://www.openstreetmap.org/node/2624695918"
   },

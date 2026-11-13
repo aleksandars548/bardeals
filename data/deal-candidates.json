@@ -13,7 +13,47 @@
         "priceHint": "€ 6,50",
         "sourceUrl": "https://two-lounge.at/spritzer/",
         "source": "official_website",
-        "verifiedAt": "2026-10-18T07:19:31.056Z",
+        "verifiedAt": "2026-11-13T09:42:24.967Z",
+        "confidence": 0.25,
+        "auto": true
+      }
+    ]
+  },
+  {
+    "id": "aurora-rooftop-bar-8812381966",
+    "name": "Aurora Rooftop Bar",
+    "website": "https://www.bar-aurora.at/",
+    "candidates": [
+      {
+        "days": [],
+        "from": null,
+        "to": null,
+        "text": "leinigkeit zum Nachmittagskaffee, ein gem&uuml;tlicher Tee oder ein entspannter Aperitivo &ndash; hier findet jeder Nachmittag seinen ganz eigenen Genussmoment.",
+        "label": "Aperitivo",
+        "priceHint": null,
+        "sourceUrl": "https://www.bar-aurora.at/specials",
+        "source": "official_website",
+        "verifiedAt": "2026-11-13T09:41:11.454Z",
+        "confidence": 0.33,
+        "auto": true
+      }
+    ]
+  },
+  {
+    "id": "badeschiff-wien-444247110",
+    "name": "Badeschiff Wien",
+    "website": "https://www.badeschiff.at/",
+    "candidates": [
+      {
+        "days": [],
+        "from": null,
+        "to": null,
+        "text": "Egal ob Geburtstag, Sommerfest, Weihnachtsfeier, Afterwork-Punsch, Workshop oder Presse-Event: wir haben Platz für deine Veranstaltung.",
+        "label": "Afterwork",
+        "priceHint": null,
+        "sourceUrl": "https://www.badeschiff.at/eventlocation/",
+        "source": "official_website",
+        "verifiedAt": "2026-11-13T09:54:04.714Z",
         "confidence": 0.25,
         "auto": true
       }
@@ -33,7 +73,7 @@
         "priceHint": null,
         "sourceUrl": "https://www.barcampari.at/aperitivo-workshop/",
         "source": "official_website",
-        "verifiedAt": "2026-10-18T07:18:38.518Z",
+        "verifiedAt": "2026-11-13T09:42:20.949Z",
         "confidence": 0.25,
         "auto": true
       },
@@ -53,7 +93,7 @@
         "priceHint": null,
         "sourceUrl": "https://www.barcampari.at/aperitivo-italiano/",
         "source": "official_website",
-        "verifiedAt": "2026-10-18T07:18:38.518Z",
+        "verifiedAt": "2026-11-13T09:42:20.949Z",
         "confidence": 0.35,
         "auto": true
       },
@@ -68,7 +108,7 @@
         "priceHint": null,
         "sourceUrl": "https://www.barcampari.at/aperitivo-italiano/",
         "source": "official_website",
-        "verifiedAt": "2026-10-18T07:18:38.518Z",
+        "verifiedAt": "2026-11-13T09:42:20.949Z",
         "confidence": 0.35,
         "auto": true
       },
@@ -89,7 +129,7 @@
         "priceHint": null,
         "sourceUrl": "https://www.barcampari.at/en/bar-campari/",
         "source": "official_website",
-        "verifiedAt": "2026-10-18T07:18:38.518Z",
+        "verifiedAt": "2026-11-13T09:42:20.949Z",
         "confidence": 0.35,
         "auto": true
       }
@@ -111,7 +151,7 @@
         "priceHint": null,
         "sourceUrl": "https://www.allitaliana.at/",
         "source": "official_website",
-        "verifiedAt": "2026-10-18T07:17:47.029Z",
+        "verifiedAt": "2026-11-13T09:41:02.666Z",
         "confidence": 0.35,
         "auto": true
       },
@@ -124,7 +164,7 @@
         "priceHint": null,
         "sourceUrl": "https://www.allitaliana.at/",
         "source": "official_website",
-        "verifiedAt": "2026-10-18T07:17:47.029Z",
+        "verifiedAt": "2026-11-13T09:41:02.666Z",
         "confidence": 0.25,
         "auto": true
       }
@@ -144,7 +184,7 @@
         "priceHint": null,
         "sourceUrl": "https://www.barpani.com/events",
         "source": "official_website",
-        "verifiedAt": "2026-10-18T07:18:21.089Z",
+        "verifiedAt": "2026-11-13T09:41:02.038Z",
         "confidence": 1,
         "auto": true
       }
@@ -164,7 +204,7 @@
         "priceHint": null,
         "sourceUrl": "https://sportbox.cc/unternehmen/sportinsel",
         "source": "official_website",
-        "verifiedAt": "2026-10-18T07:17:51.968Z",
+        "verifiedAt": "2026-11-13T09:41:10.826Z",
         "confidence": 0.65,
         "auto": true
       }
@@ -187,7 +227,7 @@
         "priceHint": null,
         "sourceUrl": "https://bestens.bar/",
         "source": "official_website",
-        "verifiedAt": "2026-10-18T07:20:29.228Z",
+        "verifiedAt": "2026-11-13T09:43:14.350Z",
         "confidence": 0.35,
         "auto": true
       },
@@ -200,7 +240,7 @@
         "priceHint": "€ 12,50",
         "sourceUrl": "https://bestens.bar/cocktail-menu-2/",
         "source": "official_website",
-        "verifiedAt": "2026-10-18T07:20:29.228Z",
+        "verifiedAt": "2026-11-13T09:43:14.350Z",
         "confidence": 0.25,
         "auto": true
       }
@@ -220,7 +260,7 @@
         "priceHint": null,
         "sourceUrl": "https://bierhalle.at/",
         "source": "official_website",
-        "verifiedAt": "2026-10-18T07:20:31.288Z",
+        "verifiedAt": "2026-11-13T09:44:17.662Z",
         "confidence": 0.25,
         "auto": true
       }
@@ -242,7 +282,7 @@
         "priceHint": null,
         "sourceUrl": "https://www.billabong.at/",
         "source": "official_website",
-        "verifiedAt": "2026-10-18T07:18:40.988Z",
+        "verifiedAt": "2026-11-13T09:41:28.708Z",
         "confidence": 0.35,
         "auto": true
       }
@@ -256,39 +296,21 @@
       {
         "days": [
           0,
+          1,
           2,
           3,
           4,
           5,
           6
         ],
-        "from": "15:00",
-        "to": "22:00",
+        "from": null,
+        "to": null,
         "text": "Aperitivo-Kultur am Margaretenplatz.",
         "label": "Aperitivo",
         "priceHint": null,
         "sourceUrl": "https://www.bitter.bar/",
         "source": "official_website",
-        "verifiedAt": "2026-10-18T07:18:33.089Z",
-        "confidence": 0,
-        "auto": true
-      },
-      {
-        "days": [
-          2,
-          3,
-          4,
-          5,
-          6
-        ],
-        "from": "17:00",
-        "to": "23:00",
-        "text": "APERITIVO | BITTER | CAFFEE | WERMUT | SPRITZ .",
-        "label": "Aperitivo",
-        "priceHint": null,
-        "sourceUrl": "https://www.bitter.bar/",
-        "source": "official_website",
-        "verifiedAt": "2026-10-18T07:18:33.089Z",
+        "verifiedAt": "2026-11-13T09:41:31.953Z",
         "confidence": 0,
         "auto": true
       },
@@ -301,7 +323,7 @@
         "priceHint": "€ 4",
         "sourceUrl": "https://www.bitter.bar/",
         "source": "official_website",
-        "verifiedAt": "2026-10-18T07:18:33.089Z",
+        "verifiedAt": "2026-11-13T09:41:31.953Z",
         "confidence": 0.25,
         "auto": true
       }
@@ -324,7 +346,7 @@
         "priceHint": null,
         "sourceUrl": "https://www.brauhund.com/",
         "source": "official_website",
-        "verifiedAt": "2026-10-18T07:18:49.609Z",
+        "verifiedAt": "2026-11-13T09:41:37.627Z",
         "confidence": 0.35,
         "auto": true
       }
@@ -346,7 +368,7 @@
         "priceHint": null,
         "sourceUrl": "https://wein.nummer5.at/2025/11/20/lammfleisch-weihnachtsangebote/",
         "source": "official_website",
-        "verifiedAt": "2026-10-18T07:19:13.426Z",
+        "verifiedAt": "2026-11-13T09:42:47.446Z",
         "confidence": 1,
         "auto": true
       }
@@ -374,7 +396,7 @@
         "priceHint": null,
         "sourceUrl": "https://cafefrog.at/",
         "source": "official_website",
-        "verifiedAt": "2026-10-18T07:21:13.185Z",
+        "verifiedAt": "2026-11-13T09:44:57.603Z",
         "confidence": 0.95,
         "auto": true
       }
@@ -394,7 +416,7 @@
         "priceHint": null,
         "sourceUrl": "https://www.bar-cannaregio.com/",
         "source": "official_website",
-        "verifiedAt": "2026-10-18T07:20:38.804Z",
+        "verifiedAt": "2026-11-13T09:44:27.392Z",
         "confidence": 0.25,
         "auto": true
       }
@@ -411,96 +433,28 @@
         ],
         "from": "17:00",
         "to": "21:00",
+        "text": "After Work mit der WineBANK.",
+        "label": "Afterwork",
+        "priceHint": null,
+        "sourceUrl": "https://www.champagne-characters.com/",
+        "source": "official_website",
+        "verifiedAt": "2026-11-13T09:44:29.855Z",
+        "confidence": 0.55,
+        "auto": true
+      },
+      {
+        "days": [
+          0,
+          4
+        ],
+        "from": "17:00",
+        "to": "21:00",
         "text": "Freut euch auf einen genussvollen After-Work-Abend und lasst uns gemeinsam den Feierabend bei guten Getränken und netten Gesprächen ausklingen lassen. Ticketpreis 20 €.",
         "label": "Afterwork",
         "priceHint": null,
-        "sourceUrl": "https://www.champagne-characters.com/events",
+        "sourceUrl": "https://www.champagne-characters.com/",
         "source": "official_website",
-        "verifiedAt": "2026-10-18T07:21:32.707Z",
-        "confidence": 0.55,
-        "auto": true
-      }
-    ]
-  },
-  {
-    "id": "der-dachboden-im-25hours-hotel-beim-museumsquartier-4551006234",
-    "name": "Der Dachboden im 25hours Hotel beim MuseumsQuartier",
-    "website": "https://www.25hours-hotels.com/restaurants-bars/wien/dachboden",
-    "candidates": [
-      {
-        "days": [
-          0,
-          1,
-          2,
-          3,
-          4,
-          5,
-          6
-        ],
-        "from": "15:00",
-        "to": "01:00",
-        "text": "Nachmittags ein ruhiger Arbeitsplatz oder eine gemütliche Lounge und abends der Afterwork-Hotspot.",
-        "label": "Afterwork",
-        "priceHint": null,
-        "sourceUrl": "https://25hours-hotels.com/de/vienna/at-museumsquartier/restaurants-and-bars/dachboden/",
-        "source": "official_website",
-        "verifiedAt": "2026-10-18T07:20:29.730Z",
-        "confidence": 0.35,
-        "auto": true
-      },
-      {
-        "days": [],
-        "from": null,
-        "to": null,
-        "text": "Perfekt für Lunch, Aperitivo & Dinner.",
-        "label": "Aperitivo",
-        "priceHint": null,
-        "sourceUrl": "https://25hours-hotels.com/de/vienna/at-museumsquartier/restaurants-and-bars/dachboden/",
-        "source": "official_website",
-        "verifiedAt": "2026-10-18T07:20:29.730Z",
-        "confidence": 0.25,
-        "auto": true
-      },
-      {
-        "days": [
-          4
-        ],
-        "from": "09:00",
-        "to": "14:00",
-        "text": "An after-work session at Nomad Day Bar combining a DJ, movement, snacks and a relaxed space to connect with others.",
-        "label": "Afterwork",
-        "priceHint": null,
-        "sourceUrl": "https://25hours-hotels.com/copenhagen/indre-by/events/menu-change-2803/",
-        "source": "official_website",
-        "verifiedAt": "2026-10-18T07:20:29.730Z",
-        "confidence": 0.55,
-        "auto": true
-      }
-    ]
-  },
-  {
-    "id": "der-garten-159314351",
-    "name": "Der Garten",
-    "website": "https://www.der-garten.at/",
-    "candidates": [
-      {
-        "days": [
-          0,
-          1,
-          2,
-          3,
-          4,
-          5,
-          6
-        ],
-        "from": "15:00",
-        "to": "22:00",
-        "text": "Entflieht dem Gro&szlig;stadtwahn und taucht ein die entspannte After-Work Atmosph&auml;re umgeben von Beachvolleyball und Co.",
-        "label": "Afterwork",
-        "priceHint": null,
-        "sourceUrl": "https://www.der-garten.at/",
-        "source": "official_website",
-        "verifiedAt": "2026-10-18T07:23:17.185Z",
+        "verifiedAt": "2026-11-13T09:44:29.855Z",
         "confidence": 0.55,
         "auto": true
       }
@@ -512,24 +466,36 @@
     "website": "https://www.der-garten.at/",
     "candidates": [
       {
-        "days": [
-          0,
-          1,
-          2,
-          3,
-          4,
-          5,
-          6
-        ],
-        "from": "15:00",
-        "to": "22:00",
+        "days": [],
+        "from": null,
+        "to": null,
         "text": "Entflieht dem Gro&szlig;stadtwahn und taucht ein die entspannte After-Work Atmosph&auml;re umgeben von Beachvolleyball und Co.",
         "label": "Afterwork",
         "priceHint": null,
         "sourceUrl": "https://www.der-garten.at/",
         "source": "official_website",
-        "verifiedAt": "2026-10-18T07:22:03.032Z",
-        "confidence": 0.55,
+        "verifiedAt": "2026-11-13T09:45:59.283Z",
+        "confidence": 0.25,
+        "auto": true
+      }
+    ]
+  },
+  {
+    "id": "der-garten-159314351",
+    "name": "Der Garten",
+    "website": "https://www.der-garten.at/",
+    "candidates": [
+      {
+        "days": [],
+        "from": null,
+        "to": null,
+        "text": "Entflieht dem Gro&szlig;stadtwahn und taucht ein die entspannte After-Work Atmosph&auml;re umgeben von Beachvolleyball und Co.",
+        "label": "Afterwork",
+        "priceHint": null,
+        "sourceUrl": "https://www.der-garten.at/",
+        "source": "official_website",
+        "verifiedAt": "2026-11-13T09:46:08.575Z",
+        "confidence": 0.25,
         "auto": true
       }
     ]
@@ -550,7 +516,7 @@
         "priceHint": null,
         "sourceUrl": "https://www.downunder.at/",
         "source": "official_website",
-        "verifiedAt": "2026-10-18T07:23:49.659Z",
+        "verifiedAt": "2026-11-13T09:46:51.406Z",
         "confidence": 0.75,
         "auto": true
       }
@@ -570,7 +536,7 @@
         "priceHint": null,
         "sourceUrl": "https://www.eleyx.com/signature-cocktails-die-kunst-der-perfekten-drinks-bei-eleyx/",
         "source": "official_website",
-        "verifiedAt": "2026-10-18T07:27:25.017Z",
+        "verifiedAt": "2026-11-13T09:51:20.244Z",
         "confidence": 0.25,
         "auto": true
       }
@@ -590,7 +556,7 @@
         "priceHint": null,
         "sourceUrl": "https://evaundadam.bar/",
         "source": "official_website",
-        "verifiedAt": "2026-10-18T07:25:04.366Z",
+        "verifiedAt": "2026-11-13T09:44:58.745Z",
         "confidence": 0.85,
         "auto": true
       },
@@ -603,7 +569,7 @@
         "priceHint": null,
         "sourceUrl": "https://evaundadam.bar/",
         "source": "official_website",
-        "verifiedAt": "2026-10-18T07:25:04.366Z",
+        "verifiedAt": "2026-11-13T09:44:58.745Z",
         "confidence": 0.7,
         "auto": true
       },
@@ -618,7 +584,7 @@
         "priceHint": null,
         "sourceUrl": "https://evaundadam.bar/",
         "source": "official_website",
-        "verifiedAt": "2026-10-18T07:25:04.366Z",
+        "verifiedAt": "2026-11-13T09:44:58.745Z",
         "confidence": 0.6,
         "auto": true
       },
@@ -636,7 +602,7 @@
         "priceHint": null,
         "sourceUrl": "https://evaundadam.bar/",
         "source": "official_website",
-        "verifiedAt": "2026-10-18T07:25:04.366Z",
+        "verifiedAt": "2026-11-13T09:44:58.745Z",
         "confidence": 0.55,
         "auto": true
       }
@@ -656,7 +622,7 @@
         "priceHint": null,
         "sourceUrl": "https://www.firstamericanbar.at/die-coolste-lounge-der-city-event-spot/",
         "source": "official_website",
-        "verifiedAt": "2026-10-18T07:24:39.421Z",
+        "verifiedAt": "2026-11-13T09:47:10.212Z",
         "confidence": 0.25,
         "auto": true
       },
@@ -676,7 +642,7 @@
         "priceHint": null,
         "sourceUrl": "https://www.firstamericanbar.at/bar-room-beste-bar-der-stadt/",
         "source": "official_website",
-        "verifiedAt": "2026-10-18T07:24:39.421Z",
+        "verifiedAt": "2026-11-13T09:47:10.212Z",
         "confidence": 0.95,
         "auto": true
       }
@@ -698,7 +664,7 @@
         "priceHint": null,
         "sourceUrl": "https://www.funkymonkeybar.at/",
         "source": "official_website",
-        "verifiedAt": "2026-10-18T07:24:34.025Z",
+        "verifiedAt": "2026-11-13T09:49:00.508Z",
         "confidence": 0.95,
         "auto": true
       },
@@ -711,7 +677,7 @@
         "priceHint": null,
         "sourceUrl": "https://www.funkymonkeybar.at/specials/",
         "source": "official_website",
-        "verifiedAt": "2026-10-18T07:24:34.025Z",
+        "verifiedAt": "2026-11-13T09:49:00.508Z",
         "confidence": 0.93,
         "auto": true
       },
@@ -724,7 +690,7 @@
         "priceHint": null,
         "sourceUrl": "https://www.funkymonkeybar.at/specials/",
         "source": "official_website",
-        "verifiedAt": "2026-10-18T07:24:34.025Z",
+        "verifiedAt": "2026-11-13T09:49:00.508Z",
         "confidence": 0.93,
         "auto": true
       },
@@ -737,7 +703,7 @@
         "priceHint": null,
         "sourceUrl": "https://www.funkymonkeybar.at/specials/",
         "source": "official_website",
-        "verifiedAt": "2026-10-18T07:24:34.025Z",
+        "verifiedAt": "2026-11-13T09:49:00.508Z",
         "confidence": 0.73,
         "auto": true
       },
@@ -752,7 +718,7 @@
         "priceHint": null,
         "sourceUrl": "https://www.funkymonkeybar.at/veranstaltungslocation/afterwork/",
         "source": "official_website",
-        "verifiedAt": "2026-10-18T07:24:34.025Z",
+        "verifiedAt": "2026-11-13T09:49:00.508Z",
         "confidence": 0.95,
         "auto": true
       },
@@ -768,7 +734,7 @@
         "priceHint": null,
         "sourceUrl": "https://www.funkymonkeybar.at/veranstaltungslocation/afterwork/",
         "source": "official_website",
-        "verifiedAt": "2026-10-18T07:24:34.025Z",
+        "verifiedAt": "2026-11-13T09:49:00.508Z",
         "confidence": 0.75,
         "auto": true
       },
@@ -789,7 +755,7 @@
         "priceHint": null,
         "sourceUrl": "https://www.funkymonkeybar.at/veranstaltungslocation/",
         "source": "official_website",
-        "verifiedAt": "2026-10-18T07:24:34.025Z",
+        "verifiedAt": "2026-11-13T09:49:00.508Z",
         "confidence": 0.95,
         "auto": true
       }
@@ -809,7 +775,7 @@
         "priceHint": null,
         "sourceUrl": "https://iltoro.at/",
         "source": "official_website",
-        "verifiedAt": "2026-10-18T07:31:37.229Z",
+        "verifiedAt": "2026-11-13T09:49:22.888Z",
         "confidence": 0.25,
         "auto": true
       }
@@ -829,7 +795,7 @@
         "priceHint": null,
         "sourceUrl": "https://www.jazzcafesofa.at/",
         "source": "official_website",
-        "verifiedAt": "2026-10-18T07:30:19.479Z",
+        "verifiedAt": "2026-11-13T09:48:07.856Z",
         "confidence": 0.85,
         "auto": true
       }
@@ -857,7 +823,7 @@
         "priceHint": null,
         "sourceUrl": "https://www.jins.at/jins1070",
         "source": "official_website",
-        "verifiedAt": "2026-10-18T07:25:11.231Z",
+        "verifiedAt": "2026-11-13T09:49:43.474Z",
         "confidence": 0.55,
         "auto": true
       }
@@ -877,7 +843,7 @@
         "priceHint": null,
         "sourceUrl": "https://johnnys-pub.at/drinks/",
         "source": "official_website",
-        "verifiedAt": "2026-10-18T07:32:38.063Z",
+        "verifiedAt": "2026-11-13T09:53:53.290Z",
         "confidence": 0.85,
         "auto": true
       }
@@ -899,7 +865,7 @@
         "priceHint": null,
         "sourceUrl": "https://klyo.at/pages/events-wien",
         "source": "official_website",
-        "verifiedAt": "2026-10-18T07:26:13.189Z",
+        "verifiedAt": "2026-11-13T09:50:32.029Z",
         "confidence": 0.55,
         "auto": true
       }
@@ -924,7 +890,7 @@
         "priceHint": null,
         "sourceUrl": "https://www.billardcafe.at/de/lokale/k-oe-oe-23.html",
         "source": "official_website",
-        "verifiedAt": "2026-10-18T07:32:28.068Z",
+        "verifiedAt": "2026-11-13T09:54:08.707Z",
         "confidence": 0.95,
         "auto": true
       },
@@ -939,7 +905,7 @@
         "priceHint": null,
         "sourceUrl": "https://www.billardcafe.at/de/events/event-aktuell/longdrink-happy-hour.html",
         "source": "official_website",
-        "verifiedAt": "2026-10-18T07:32:28.068Z",
+        "verifiedAt": "2026-11-13T09:54:08.707Z",
         "confidence": 1,
         "auto": true
       }
@@ -959,25 +925,8 @@
         "priceHint": "€ 15",
         "sourceUrl": "https://www.krypt.bar/menu",
         "source": "official_website",
-        "verifiedAt": "2026-10-18T07:31:25.643Z",
-        "confidence": 0.65,
-        "auto": true
-      },
-      {
-        "days": [
-          2,
-          3,
-          4
-        ],
-        "from": null,
-        "to": null,
-        "text": "Aperitivo Deal.",
-        "label": "Aperitivo",
-        "priceHint": "€ 14",
-        "sourceUrl": "https://www.krypt.bar/menu",
-        "source": "official_website",
-        "verifiedAt": "2026-10-18T07:31:25.643Z",
-        "confidence": 0.75,
+        "verifiedAt": "2026-11-13T09:49:17.501Z",
+        "confidence": 0.25,
         "auto": true
       }
     ]
@@ -998,13 +947,13 @@
           6
         ],
         "from": "16:00",
-        "to": "23:00",
+        "to": "22:00",
         "text": "La Paninoteca // Aperitivo Bar & Alimentari Zum Inhalt springen .",
         "label": "Aperitivo",
         "priceHint": null,
         "sourceUrl": "https://lapaninoteca.at/",
         "source": "official_website",
-        "verifiedAt": "2026-10-18T07:31:39.664Z",
+        "verifiedAt": "2026-11-13T09:49:26.127Z",
         "confidence": 0.55,
         "auto": true
       },
@@ -1017,7 +966,7 @@
         "priceHint": null,
         "sourceUrl": "https://lapaninoteca.at/",
         "source": "official_website",
-        "verifiedAt": "2026-10-18T07:31:39.664Z",
+        "verifiedAt": "2026-11-13T09:49:26.127Z",
         "confidence": 0.25,
         "auto": true
       },
@@ -1030,13 +979,13 @@
           5
         ],
         "from": "16:00",
-        "to": "23:00",
+        "to": "22:00",
         "text": "Mit unserer Aperitivo-Bar bringen wir italienisches Flair auf dein Event – ob in unserem Lokal oder bei dir vor Ort .",
         "label": "Aperitivo",
         "priceHint": null,
         "sourceUrl": "https://lapaninoteca.at/",
         "source": "official_website",
-        "verifiedAt": "2026-10-18T07:31:39.664Z",
+        "verifiedAt": "2026-11-13T09:49:26.127Z",
         "confidence": 0.35,
         "auto": true
       }
@@ -1061,7 +1010,7 @@
         "priceHint": null,
         "sourceUrl": "https://lasalvia.at/happy-hour-cocktails-prosecco-und-wein/",
         "source": "official_website",
-        "verifiedAt": "2026-10-18T07:33:51.508Z",
+        "verifiedAt": "2026-11-13T09:55:26.971Z",
         "confidence": 1,
         "auto": true
       },
@@ -1074,7 +1023,7 @@
         "priceHint": null,
         "sourceUrl": "https://lasalvia.at/happy-hour-cocktails-prosecco-und-wein/",
         "source": "official_website",
-        "verifiedAt": "2026-10-18T07:33:51.508Z",
+        "verifiedAt": "2026-11-13T09:55:26.971Z",
         "confidence": 0.73,
         "auto": true
       },
@@ -1092,7 +1041,7 @@
         "priceHint": null,
         "sourceUrl": "https://lasalvia.at/happy-hour-cocktails-prosecco-und-wein/",
         "source": "official_website",
-        "verifiedAt": "2026-10-18T07:33:51.508Z",
+        "verifiedAt": "2026-11-13T09:55:26.971Z",
         "confidence": 0.83,
         "auto": true
       }
@@ -1112,7 +1061,7 @@
         "priceHint": null,
         "sourceUrl": "https://lavitaebella.at/speisen-und-getraenke/",
         "source": "official_website",
-        "verifiedAt": "2026-10-18T07:27:10.390Z",
+        "verifiedAt": "2026-11-13T09:57:29.844Z",
         "confidence": 0.25,
         "auto": true
       }
@@ -1140,7 +1089,7 @@
         "priceHint": null,
         "sourceUrl": "https://latidoscocktailbar.at/",
         "source": "official_website",
-        "verifiedAt": "2026-10-18T07:34:43.607Z",
+        "verifiedAt": "2026-11-13T09:52:20.446Z",
         "confidence": 0.35,
         "auto": true
       }
@@ -1168,7 +1117,7 @@
         "priceHint": null,
         "sourceUrl": "https://lenz-socialdining.at/",
         "source": "official_website",
-        "verifiedAt": "2026-10-18T07:28:16.199Z",
+        "verifiedAt": "2026-11-13T09:52:31.601Z",
         "confidence": 0.95,
         "auto": true
       },
@@ -1187,8 +1136,28 @@
         "priceHint": null,
         "sourceUrl": "https://lenz-socialdining.at/",
         "source": "official_website",
-        "verifiedAt": "2026-10-18T07:28:16.199Z",
+        "verifiedAt": "2026-11-13T09:52:31.601Z",
         "confidence": 0.55,
+        "auto": true
+      }
+    ]
+  },
+  {
+    "id": "loop-588084968",
+    "name": "Loop",
+    "website": "https://loop.co.at/",
+    "candidates": [
+      {
+        "days": [],
+        "from": null,
+        "to": null,
+        "text": "Ein After-Work für alle, die können und wollen!. Am 12.11.2026 lösen wir im Loop alle Grenzen zum Arbeitsalltag auf!.",
+        "label": "Afterwork",
+        "priceHint": null,
+        "sourceUrl": "https://loop.co.at/events/",
+        "source": "official_website",
+        "verifiedAt": "2026-11-13T09:51:07.915Z",
+        "confidence": 0.25,
         "auto": true
       }
     ]
@@ -1214,7 +1183,7 @@
         "priceHint": null,
         "sourceUrl": "https://lucybar.at/",
         "source": "official_website",
-        "verifiedAt": "2026-10-18T07:33:06.487Z",
+        "verifiedAt": "2026-11-13T09:54:34.476Z",
         "confidence": 0.35,
         "auto": true
       },
@@ -1229,28 +1198,8 @@
         "priceHint": null,
         "sourceUrl": "https://lucybar.at/",
         "source": "official_website",
-        "verifiedAt": "2026-10-18T07:33:06.487Z",
+        "verifiedAt": "2026-11-13T09:54:34.476Z",
         "confidence": 0.15,
-        "auto": true
-      }
-    ]
-  },
-  {
-    "id": "luftbad-1756173656",
-    "name": "Luftbad",
-    "website": "http://www.luftbad.at/",
-    "candidates": [
-      {
-        "days": [],
-        "from": null,
-        "to": null,
-        "text": "Longdrinks Special Offer. NUR 4,60 € .",
-        "label": "Longdrink special",
-        "priceHint": null,
-        "sourceUrl": "https://luftbad.at/",
-        "source": "official_website",
-        "verifiedAt": "2026-10-18T07:27:49.337Z",
-        "confidence": 0.85,
         "auto": true
       }
     ]
@@ -1269,7 +1218,7 @@
         "priceHint": null,
         "sourceUrl": "https://www.mabels.at/",
         "source": "official_website",
-        "verifiedAt": "2026-10-18T07:32:46.418Z",
+        "verifiedAt": "2026-11-13T09:50:20.940Z",
         "confidence": 1,
         "auto": true
       },
@@ -1282,7 +1231,7 @@
         "priceHint": null,
         "sourceUrl": "https://www.mabels.at/",
         "source": "official_website",
-        "verifiedAt": "2026-10-18T07:32:46.418Z",
+        "verifiedAt": "2026-11-13T09:50:20.940Z",
         "confidence": 0.85,
         "auto": true
       },
@@ -1297,7 +1246,7 @@
         "priceHint": null,
         "sourceUrl": "https://www.mabels.at/",
         "source": "official_website",
-        "verifiedAt": "2026-10-18T07:32:46.418Z",
+        "verifiedAt": "2026-11-13T09:50:20.940Z",
         "confidence": 0.95,
         "auto": true
       },
@@ -1310,32 +1259,8 @@
         "priceHint": null,
         "sourceUrl": "https://www.mabels.at/",
         "source": "official_website",
-        "verifiedAt": "2026-10-18T07:32:46.418Z",
+        "verifiedAt": "2026-11-13T09:50:20.940Z",
         "confidence": 0.65,
-        "auto": true
-      }
-    ]
-  },
-  {
-    "id": "mi-barrio-371798859",
-    "name": "Mi Barrio",
-    "website": "https://www.mibarrio.at/",
-    "candidates": [
-      {
-        "days": [
-          1,
-          3,
-          5
-        ],
-        "from": null,
-        "to": null,
-        "text": "HAPPY HOUR . T&auml;glich von 17:00&ndash;19:00 Uhr Cocktails 9,90 &euro; &middot; Aperitifs 6,50 &euro; * * ausgew&auml;hlte Aperitifs .",
-        "label": "Happy Hour",
-        "priceHint": null,
-        "sourceUrl": "https://www.mibarrio.at/aktionen",
-        "source": "official_website",
-        "verifiedAt": "2026-10-18T07:33:07.332Z",
-        "confidence": 1,
         "auto": true
       }
     ]
@@ -1354,7 +1279,7 @@
         "priceHint": null,
         "sourceUrl": "https://www.mikata.at/happy-hour/",
         "source": "official_website",
-        "verifiedAt": "2026-10-18T07:34:28.622Z",
+        "verifiedAt": "2026-11-13T09:52:02.424Z",
         "confidence": 0.93,
         "auto": true
       }
@@ -1376,7 +1301,7 @@
         "priceHint": null,
         "sourceUrl": "https://monami.at/bar",
         "source": "official_website",
-        "verifiedAt": "2026-10-18T07:29:22.800Z",
+        "verifiedAt": "2026-11-13T09:53:18.927Z",
         "confidence": 0,
         "auto": true
       }
@@ -1399,7 +1324,7 @@
         "priceHint": null,
         "sourceUrl": "https://www.nanog.at/",
         "source": "official_website",
-        "verifiedAt": "2026-10-18T07:30:07.475Z",
+        "verifiedAt": "2026-11-13T10:02:52.690Z",
         "confidence": 0.35,
         "auto": true
       }
@@ -1421,7 +1346,7 @@
         "priceHint": null,
         "sourceUrl": "https://www.oceansky.at/en/bar",
         "source": "official_website",
-        "verifiedAt": "2026-10-18T07:35:30.659Z",
+        "verifiedAt": "2026-11-13T09:57:21.617Z",
         "confidence": 0.35,
         "auto": true
       }
@@ -1441,28 +1366,8 @@
         "priceHint": null,
         "sourceUrl": "https://peterpane.de/",
         "source": "official_website",
-        "verifiedAt": "2026-10-18T07:34:42.426Z",
-        "confidence": 0.25,
-        "auto": true
-      }
-    ]
-  },
-  {
-    "id": "prater-dome-141104069",
-    "name": "Prater Dome",
-    "website": "https://praterdome.at/",
-    "candidates": [
-      {
-        "days": [],
-        "from": null,
-        "to": null,
-        "text": "⭐️Día de los Muertos inspired Cocktail specials .",
-        "label": "Cocktail special",
-        "priceHint": null,
-        "sourceUrl": "https://praterdome.at/events/dia-de-los-muertos-pres-by-patron-tequila-30-10-2026",
-        "source": "official_website",
-        "verifiedAt": "2026-10-18T07:36:10.403Z",
-        "confidence": 0.85,
+        "verifiedAt": "2026-11-13T09:59:08.290Z",
+        "confidence": 0.65,
         "auto": true
       }
     ]
@@ -1481,7 +1386,7 @@
         "priceHint": null,
         "sourceUrl": "https://qubemusiclounge.at/",
         "source": "official_website",
-        "verifiedAt": "2026-10-18T07:36:56.319Z",
+        "verifiedAt": "2026-11-13T10:04:56.283Z",
         "confidence": 0.85,
         "auto": true
       },
@@ -1494,7 +1399,7 @@
         "priceHint": null,
         "sourceUrl": "https://qubemusiclounge.at/qubekarte/",
         "source": "official_website",
-        "verifiedAt": "2026-10-18T07:36:56.319Z",
+        "verifiedAt": "2026-11-13T10:04:56.283Z",
         "confidence": 0.65,
         "auto": true
       }
@@ -1514,7 +1419,7 @@
         "priceHint": "€ 3,50",
         "sourceUrl": "https://rabenbraeu.at/",
         "source": "official_website",
-        "verifiedAt": "2026-10-18T07:39:32.238Z",
+        "verifiedAt": "2026-11-13T10:01:44.890Z",
         "confidence": 0.7,
         "auto": true
       }
@@ -1542,7 +1447,7 @@
         "priceHint": null,
         "sourceUrl": "https://slammerbar.at/",
         "source": "official_website",
-        "verifiedAt": "2026-10-18T07:41:43.424Z",
+        "verifiedAt": "2026-11-13T10:04:17.322Z",
         "confidence": 0.95,
         "auto": true
       }
@@ -1570,7 +1475,7 @@
         "priceHint": null,
         "sourceUrl": "https://www.pub-speakeasy.at/",
         "source": "official_website",
-        "verifiedAt": "2026-10-18T07:41:10.537Z",
+        "verifiedAt": "2026-11-13T10:02:34.235Z",
         "confidence": 0.95,
         "auto": true
       }
@@ -1592,7 +1497,7 @@
         "priceHint": null,
         "sourceUrl": "https://www.stadtboden.at/",
         "source": "official_website",
-        "verifiedAt": "2026-10-18T07:45:32.905Z",
+        "verifiedAt": "2026-11-13T10:02:03.503Z",
         "confidence": 0.35,
         "auto": true
       }
@@ -1612,7 +1517,7 @@
         "priceHint": null,
         "sourceUrl": "https://www.summerstation.at/post/open-air-events-in-wien-mit-essen-und-cocktails-sommer-auf-der-donauinsel",
         "source": "official_website",
-        "verifiedAt": "2026-10-18T07:36:23.437Z",
+        "verifiedAt": "2026-11-13T10:06:10.478Z",
         "confidence": 0.65,
         "auto": true
       },
@@ -1627,7 +1532,7 @@
         "priceHint": null,
         "sourceUrl": "https://www.summerstation.at/post/afterwork-in-wien-die-besten-ideen-f%C3%BCr-einen-sommerabend-auf-der-donauinsel",
         "source": "official_website",
-        "verifiedAt": "2026-10-18T07:36:23.437Z",
+        "verifiedAt": "2026-11-13T10:06:10.478Z",
         "confidence": 0.35,
         "auto": true
       },
@@ -1642,50 +1547,54 @@
         "priceHint": null,
         "sourceUrl": "https://www.summerstation.at/post/afterwork-in-wien-die-besten-ideen-f%C3%BCr-einen-sommerabend-auf-der-donauinsel",
         "source": "official_website",
-        "verifiedAt": "2026-10-18T07:36:23.437Z",
+        "verifiedAt": "2026-11-13T10:06:10.478Z",
         "confidence": 0.35,
         "auto": true
       },
       {
-        "days": [],
+        "days": [
+          0,
+          2
+        ],
         "from": "18:00",
         "to": "19:00",
-        "text": "1+1 0,33l Bier vom Fass zwischen 18-19 Uhr✨ .",
+        "text": "🍺 Special: 1+1 gratis auf Bier vom Fass von 18–19 Uhr!",
         "label": "1+1",
         "priceHint": null,
-        "sourceUrl": "https://www.summerstation.at/event-details/afterwork-island-groove-free-entry-2026-09-30-18-00/form",
+        "sourceUrl": "https://www.summerstation.at/event-details/afterwork-organic-tuesdays-2025-08-19-18-00/form",
         "source": "official_website",
-        "verifiedAt": "2026-10-18T07:36:23.437Z",
+        "verifiedAt": "2026-11-13T10:06:10.478Z",
         "confidence": 1,
         "auto": true
       },
       {
         "days": [
-          3
+          2
         ],
         "from": "18:00",
         "to": "22:00",
-        "text": "Afterwork: Island Groove FREE Entry | SummerStation top of page .",
+        "text": "Afterwork: Organic Tuesdays | SummerStation top of page .",
         "label": "Afterwork",
         "priceHint": null,
-        "sourceUrl": "https://www.summerstation.at/event-details/afterwork-island-groove-free-entry-2026-09-30-18-00/form",
+        "sourceUrl": "https://www.summerstation.at/event-details/afterwork-organic-tuesdays-2025-08-19-18-00/form",
         "source": "official_website",
-        "verifiedAt": "2026-10-18T07:36:23.437Z",
+        "verifiedAt": "2026-11-13T10:06:10.478Z",
         "confidence": 0.95,
         "auto": true
       },
       {
         "days": [
-          4
+          0,
+          2
         ],
         "from": "18:00",
         "to": "22:00",
-        "text": "Afterwork: Island BASS FREE Entry | SummerStation top of page .",
+        "text": "Afterwork: Organic Tuesdays. Di., 19.",
         "label": "Afterwork",
         "priceHint": null,
-        "sourceUrl": "https://www.summerstation.at/event-details/afterwork-island-bass-free-entry-2026-06-04-18-00/form",
+        "sourceUrl": "https://www.summerstation.at/event-details/afterwork-organic-tuesdays-2025-08-19-18-00/form",
         "source": "official_website",
-        "verifiedAt": "2026-10-18T07:36:23.437Z",
+        "verifiedAt": "2026-11-13T10:06:10.478Z",
         "confidence": 0.95,
         "auto": true
       }
@@ -1708,7 +1617,7 @@
         "priceHint": null,
         "sourceUrl": "https://www.cafe-tachles.at/en/blog/bar-und-cocktails",
         "source": "official_website",
-        "verifiedAt": "2026-10-18T07:44:56.775Z",
+        "verifiedAt": "2026-11-13T10:01:36.370Z",
         "confidence": 0.35,
         "auto": true
       }
@@ -1730,7 +1639,7 @@
         "priceHint": null,
         "sourceUrl": "https://www.thepopp.at/",
         "source": "official_website",
-        "verifiedAt": "2026-10-18T07:38:01.304Z",
+        "verifiedAt": "2026-11-13T10:07:04.048Z",
         "confidence": 0.35,
         "auto": true
       },
@@ -1743,7 +1652,7 @@
         "priceHint": null,
         "sourceUrl": "https://www.thepopp.at/service-page/event-work-occassion",
         "source": "official_website",
-        "verifiedAt": "2026-10-18T07:38:01.304Z",
+        "verifiedAt": "2026-11-13T10:07:04.048Z",
         "confidence": 0.25,
         "auto": true
       }
@@ -1765,7 +1674,7 @@
         "priceHint": null,
         "sourceUrl": "https://travelshackvienna.com/",
         "source": "official_website",
-        "verifiedAt": "2026-10-18T07:38:24.369Z",
+        "verifiedAt": "2026-11-13T10:07:27.401Z",
         "confidence": 0.6,
         "auto": true
       }
@@ -1778,17 +1687,31 @@
     "candidates": [
       {
         "days": [
-          0,
-          2
+          5
         ],
         "from": null,
         "to": null,
-        "text": "• Cocktail Happy Hour bis Mitternacht: 7,50 €. SIGMA PI EPSILON – STUDENT PARTY ESCALATION – EVERY TUESDAY .",
-        "label": "Happy Hour",
+        "text": "Drink Specials: ✨ . Aperol Spritz 1+1 until midnight 🍹. Berliner Luft 1+1 all night 🥃.",
+        "label": "1+1",
         "priceHint": null,
         "sourceUrl": "https://www.u4.at/",
         "source": "official_website",
-        "verifiedAt": "2026-10-18T07:47:02.733Z",
+        "verifiedAt": "2026-11-13T10:12:00.480Z",
+        "confidence": 0.95,
+        "auto": true
+      },
+      {
+        "days": [
+          5
+        ],
+        "from": null,
+        "to": null,
+        "text": "Drink Specials: ✨ . Aperol Spritz 1+1 until midnight 🍹. Berliner Luft 1+1 all night 🥃.",
+        "label": "Drink special",
+        "priceHint": null,
+        "sourceUrl": "https://www.u4.at/",
+        "source": "official_website",
+        "verifiedAt": "2026-11-13T10:12:00.480Z",
         "confidence": 0.95,
         "auto": true
       },
@@ -1803,7 +1726,7 @@
         "priceHint": null,
         "sourceUrl": "https://www.u4.at/events/finally-back-u4-vienna-behave/",
         "source": "official_website",
-        "verifiedAt": "2026-10-18T07:47:02.733Z",
+        "verifiedAt": "2026-11-13T10:12:00.480Z",
         "confidence": 0.95,
         "auto": true
       }
@@ -1823,7 +1746,7 @@
         "priceHint": null,
         "sourceUrl": "https://www.vcbc.at/kopie-von-white-pearl",
         "source": "official_website",
-        "verifiedAt": "2026-10-18T07:42:37.649Z",
+        "verifiedAt": "2026-11-13T10:04:23.399Z",
         "confidence": 0.25,
         "auto": true
       }
@@ -1835,21 +1758,6 @@
     "website": "https://www.weinco.at/",
     "candidates": [
       {
-        "days": [
-          0
-        ],
-        "from": null,
-        "to": null,
-        "text": "Aperitivo .",
-        "label": "Aperitivo",
-        "priceHint": null,
-        "sourceUrl": "https://www.weinco.at/inspiration/alle-aktionen-46254",
-        "source": "official_website",
-        "verifiedAt": "2026-10-18T07:43:53.861Z",
-        "confidence": 0.43,
-        "auto": true
-      },
-      {
         "days": [],
         "from": null,
         "to": null,
@@ -1858,8 +1766,46 @@
         "priceHint": null,
         "sourceUrl": "https://www.weinco.at/inspiration/alle-aktionen-46254",
         "source": "official_website",
-        "verifiedAt": "2026-10-18T07:43:53.861Z",
+        "verifiedAt": "2026-11-13T10:22:37.456Z",
         "confidence": 0.33,
+        "auto": true
+      }
+    ]
+  },
+  {
+    "id": "weinorgel-4561779473",
+    "name": "Weinorgel",
+    "website": "https://www.weinorgel.at/",
+    "candidates": [
+      {
+        "days": [
+          0
+        ],
+        "from": null,
+        "to": null,
+        "text": "Ausschlafen war gestern &ndash; Aperitivo ist heute.",
+        "label": "Aperitivo",
+        "priceHint": null,
+        "sourceUrl": "https://www.weinorgel.at/events",
+        "source": "official_website",
+        "verifiedAt": "2026-11-13T10:09:22.072Z",
+        "confidence": 0.35,
+        "auto": true
+      },
+      {
+        "days": [
+          0,
+          4
+        ],
+        "from": null,
+        "to": null,
+        "text": "BITES & APERITIVO . 14&ndash;18 UHR .",
+        "label": "Aperitivo",
+        "priceHint": null,
+        "sourceUrl": "https://www.weinorgel.at/events",
+        "source": "official_website",
+        "verifiedAt": "2026-11-13T10:09:22.072Z",
+        "confidence": 0.35,
         "auto": true
       }
     ]
