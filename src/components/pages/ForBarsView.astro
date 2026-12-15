@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArrowIcon from '../ArrowIcon.astro';
 import {
   FORM_ENDPOINT,
   STRIPE_PARTNER_49_URL,
@@ -151,7 +152,8 @@ const faqs =
             <li>{lang === 'de' ? 'Zugang zu Gruppenanfragen (10+ Gäste)' : 'Receive Vienna group booking enquiries'}</li>
           </ul>
           <a class="btn btn-primary" href={STRIPE_PARTNER_49_URL} style="margin-top:auto;" data-select-plan="Verified Partner (€49/mo - 30d Trial)">
-            {lang === 'de' ? '30 Tage gratis testen →' : 'Start 30-day free trial →'}
+            <span>{lang === 'de' ? '30 Tage gratis testen' : 'Start 30-day free trial'}</span>
+            <ArrowIcon />
           </a>
         </article>
 
@@ -173,7 +175,8 @@ const faqs =
             <li>{lang === 'de' ? 'Platzierung in unseren Top-SEO-Guides (DE & EN)' : 'Featured spot in our top-ranking Vienna guides'}</li>
           </ul>
           <a class="btn btn-dark" href={STRIPE_SPOTLIGHT_129_URL} style="margin-top:auto;" data-select-plan="Spotlight + Groups (€129/mo)">
-            {lang === 'de' ? 'Spotlight anfragen →' : 'Request Spotlight →'}
+            <span>{lang === 'de' ? 'Spotlight anfragen' : 'Request Spotlight'}</span>
+            <ArrowIcon />
           </a>
         </article>
       </div>
@@ -277,7 +280,10 @@ const faqs =
               ? 'Du möchtest mehrere Standorte eintragen oder eine Newsletter-Aktion buchen? Schreib uns direkt:'
               : 'Managing multiple venues or interested in a newsletter sponsorship? Email us directly:'}
           </p>
-          <a class="text-link" href="mailto:hello@bardeals.at">hello@bardeals.at →</a>
+          <a class="text-link" href="mailto:hello@bardeals.at">
+            <span>hello@bardeals.at</span>
+            <ArrowIcon size={15} />
+          </a>
         </div>
 
         <div class="faq-list">

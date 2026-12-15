@@ -605,6 +605,9 @@ textarea {
 }
 
 .text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
   color: var(--brand-orange-deep);
   font-weight: 700;
   font-size: 14px;
@@ -614,6 +617,18 @@ textarea {
 
 .text-link:hover {
   text-decoration: underline;
+}
+
+.btn-arrow {
+  display: inline-block;
+  flex-shrink: 0;
+  transition: transform 0.18s ease;
+}
+
+.btn:hover .btn-arrow,
+.text-link:hover .btn-arrow,
+.chip:hover .btn-arrow {
+  transform: translateX(3px);
 }
 
 /* ===========================

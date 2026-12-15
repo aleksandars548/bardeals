@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import NewsletterBanner from '../NewsletterBanner.astro';
 import AffiliateBlock from '../AffiliateBlock.astro';
+import ArrowIcon from '../ArrowIcon.astro';
 import { guides } from '../../data/guides';
 import { guidePath, type Lang } from '../../lib/i18n';
 import { buildBreadcrumbSchema } from '../../lib/seo';
@@ -67,8 +68,9 @@ const description =
                 </a>
               </h2>
               <p style="margin:6px 0 0;font-size:13.5px;color:var(--muted);">{g.description[lang]}</p>
-              <a class="btn btn-primary btn-sm" href={guidePath(g.enSlug, g.deSlug, lang)} style="margin-top:auto;padding-top:0;">
-                {lang === 'de' ? 'Guide lesen →' : 'Read guide →'}
+              <a class="btn btn-primary btn-sm" href={guidePath(g.enSlug, g.deSlug, lang)} style="margin-top:auto;">
+                <span>{lang === 'de' ? 'Guide lesen' : 'Read guide'}</span>
+                <ArrowIcon size={15} />
               </a>
             </div>
           </article>

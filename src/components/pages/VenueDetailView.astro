@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import VenueCard from '../VenueCard.astro';
 import AffiliateBlock from '../AffiliateBlock.astro';
+import ArrowIcon from '../ArrowIcon.astro';
 import {
   formatDays,
   formatVerifiedDate,
@@ -102,7 +103,8 @@ const crumbs = [
                     class="btn btn-outline btn-sm"
                     style="margin-top:8px;background:#fff;"
                   >
-                    📷 {lang === 'de' ? 'Lokal-Betreiber? Offizielles Foto senden →' : 'Own this bar? Send your official photo →'}
+                    <span>📷 {lang === 'de' ? 'Lokal-Betreiber? Offizielles Foto senden' : 'Own this bar? Send your official photo'}</span>
+                    <ArrowIcon size={14} />
                   </a>
                 </div>
               )}
@@ -261,7 +263,8 @@ const crumbs = [
                   : 'We match groups of 10+ with this bar and similar venues nearby for free.'}
             </p>
             <a class="btn btn-primary" style="width:100%;" href={groupHref}>
-              🎉 {lang === 'de' ? 'Gruppe kostenlos anfragen →' : 'Request group booking →'}
+              <span>🎉 {lang === 'de' ? 'Gruppe kostenlos anfragen' : 'Request group booking'}</span>
+              <ArrowIcon />
             </a>
           </div>
 
@@ -286,7 +289,8 @@ const crumbs = [
         </div>
         {district && (
           <a class="text-link" href={districtPath(district.slug, lang)}>
-            {lang === 'de' ? `Alle Deals in ${district.zip} ${district.name} →` : `All deals in ${district.zip} ${district.name} →`}
+            <span>{lang === 'de' ? `Alle Deals in ${district.zip} ${district.name}` : `All deals in ${district.zip} ${district.name}`}</span>
+            <ArrowIcon size={15} />
           </a>
         )}
       </div>

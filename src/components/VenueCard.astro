@@ -1,6 +1,7 @@
 ---
 import { formatVerifiedDate, type Venue } from '../data/venues';
 import { ui, venuePath, type Lang } from '../lib/i18n';
+import ArrowIcon from './ArrowIcon.astro';
 
 export interface Props {
   venue: Venue;
@@ -148,7 +149,10 @@ const allDaysCsv = [...allDays].join(',');
     </p>
 
     <div class="venue-actions">
-      <a class="btn btn-primary btn-sm" href={href}>{t.viewBar} →</a>
+      <a class="btn btn-primary btn-sm" href={href}>
+        <span>{t.viewBar}</span>
+        <ArrowIcon size={15} />
+      </a>
       <a class="btn btn-outline btn-sm" href={mapsUrl} target="_blank" rel="noopener noreferrer" aria-label={`Google Maps ${venue.name}`}>
         📍
       </a>
