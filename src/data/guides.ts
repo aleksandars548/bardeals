@@ -36,6 +36,618 @@ export interface Guide {
 }
 
 export const guides: Guide[] = [
+  // 6. BATCH 2: Best Student Bars in Vienna (Uni Wien, TU & WU Campus Guide)
+  {
+    id: 'best-student-bars-vienna',
+    enSlug: 'best-student-bars-vienna',
+    deSlug: 'beste-studentenbars-wien',
+    updatedAt: '2026-12-15',
+    image: '/assets/img/bars/pointers.webp',
+    kicker: { en: 'Student Nightlife · Vienna', de: 'Studentenbars Wien' },
+    title: {
+      en: 'Best Student Bars in Vienna (2027): Uni Wien, TU & WU Budget Nightlife Guide',
+      de: 'Die besten Studentenbars in Wien (2027): Uni Wien, TU & WU Budget-Guide',
+    },
+    seoTitle: {
+      en: 'Best Student Bars in Vienna 2027 | Cheap Drinks Near Uni Wien, TU & WU',
+      de: 'Beste Studentenbars Wien 2027 | Günstig trinken bei Uni Wien, TU & WU',
+    },
+    description: {
+      en: 'Top student and Erasmus bars in Vienna near Uni Wien, TU Wien and WU: hourly drink deals at Loco, €2.50 Travelshack beers, Charlie P’s, Pointers & Das Sägewerk.',
+      de: 'Die besten Studenten- & Erasmus-Bars in Wien rund um Uni Wien, TU und WU: Loco-Stundenpreise, €2,50 Bier im Travelshack, Charlie P’s, Pointers & Sägewerk.',
+    },
+    intro: {
+      en: 'With nearly 200,000 university students across Uni Wien, TU Wien, BOKU and WU, Vienna has an unbeatable budget nightlife scene — if you know which campus hubs still pour €2.50 beers, €0.90–€2.90 early drinks and student meal combos.',
+      de: 'Mit fast 200.000 Studierenden an Uni Wien, TU, BOKU und WU hat Wien eine legendäre Studenten-Beisl- und Bar-Szene. Hier findest du die besten Lokale pro Campus mit echten Budget-Deals, Karaoke-Nächten und günstigen Pints.',
+    },
+    venueSlugs: [
+      'loco-bar-vienna',
+      'travelshack',
+      'charlie-ps',
+      'pointers-vienna',
+      'das-saegewerk',
+      'belushis',
+      'downstairs-vienna',
+      'look-bar-vienna',
+    ],
+    comparisonTable: {
+      en: {
+        title: 'Best Vienna Student Bars by University & Deal',
+        headers: ['Bar & District', 'Closest Campus', 'Headline Student Deal', 'Best Night / Vibe'],
+        rows: [
+          ['Loco Bar (1090 · Währinger Gürtel)', 'Uni Wien / BOKU / U6', 'Staggered hourly prices from 19:00 (~€0.90–€2.90 early)', 'Wed Karaoke & Erasmus party'],
+          ['Travelshack (1150 · Mariahilfer Gürtel)', 'All campuses (U3/U6)', '€2.50 beer & spritzer (17–19h) + 1+1 long drinks', 'International & Erasmus hub'],
+          ["Charlie P's (1090 · Währinger Str. 3)", 'Uni Wien (2 min walk)', 'Cellar Bar Happy Hour + Medical Tuesday nights', 'Tue student night & Sun Quiz'],
+          ['Pointers (1040 · Resselgasse 5)', 'TU Wien / Karlsplatz', 'Mon–Fri 16:00–18:00 Beer & Sprizz Happy Hour', 'After-lecture patio & burgers'],
+          ['Das Sägewerk (1090 · Währinger Str. 21)', 'Uni Wien / Altes AKH', 'Build-your-own pizzas & burgers (~€7–€12) + fair pints', 'Classic campus hangout'],
+          ['Downstairs (1060 · Theobaldgasse 15)', 'TU / Academy / Mariahilf', 'Mon & Wed Happy Days cocktails (~€5.40–€6.50)', 'Cosy cellar & billiards'],
+        ],
+      },
+      de: {
+        title: 'Die besten Wiener Studentenbars nach Campus & Deal',
+        headers: ['Bar & Bezirk', 'Nächster Campus', 'Studenten-Deal', 'Bester Abend / Vibe'],
+        rows: [
+          ['Loco Bar (1090 · Währinger Gürtel)', 'Uni Wien / BOKU / U6', 'Stundenpreise ab 19:00 Uhr (früh ab ca. €0,90–€2,90)', 'Mi Karaoke & Erasmus-Party'],
+          ['Travelshack (1150 · Mariahilfer Gürtel)', 'Alle Unis (U3/U6)', '€2,50 Bier & Spritzer (17–19h) + 1+1 Longdrinks', 'International & Erasmus-Treff'],
+          ["Charlie P's (1090 · Währinger Str. 3)", 'Uni Wien (2 Min. zu Fuß)', 'Cellar Bar Happy Hour + Medical Tuesday', 'Dienstag & Sonntags-Quiz'],
+          ['Pointers (1040 · Resselgasse 5)', 'TU Wien / Karlsplatz', 'Mo–Fr 16:00–18:00 Bier & Sprizz Happy Hour', 'Schanigarten & Burger nach VO'],
+          ['Das Sägewerk (1090 · Währinger Str. 21)', 'Uni Wien / Altes AKH', 'Ankreuz-Pizza & Burger (ca. €7–€12) + faire Drinks', 'Kult-Lokal direkt bei der Uni'],
+          ['Downstairs (1060 · Theobaldgasse 15)', 'TU / Mariahilf', 'Mo & Mi Happy Days Cocktails (ca. €5,40–€6,50)', 'Gemütlicher Keller & Billard'],
+        ],
+      },
+    },
+    internalLinks: {
+      en: [
+        { label: 'All Vienna Student Bars', href: '/vienna/student-bars/' },
+        { label: 'Cheap Drinks Under €4', href: '/vienna/cheap-drinks/' },
+        { label: '1090 Alsergrund Bars', href: '/vienna/district/1090-alsergrund/' },
+        { label: 'Vienna Drink Prices 2027', href: '/blog/beer-and-drink-prices-vienna/' },
+      ],
+      de: [
+        { label: 'Alle Studentenbars Wien', href: '/de/wien/studentenbars/' },
+        { label: 'Günstig trinken Wien', href: '/de/wien/guenstig-trinken/' },
+        { label: 'Bars in 1090 Alsergrund', href: '/de/wien/bezirk/1090-alsergrund/' },
+        { label: 'Bier- & Getränkepreise Wien', href: '/de/blog/bier-und-getraenkepreise-wien/' },
+      ],
+    },
+    sections: {
+      en: [
+        {
+          heading: 'Uni Wien (9th District / Schottentor): The Classic Student Corridor',
+          body: 'Walk five minutes up Währinger Straße from the main University of Vienna building and you hit the city’s densest student strip. Start with a build-your-own pizza and budget spritzer at Das Sägewerk (Währinger Straße 21), move down the street to Charlie P’s for the cellar bar happy hour or Medical Tuesday, and finish under the U6 arches at Loco Bar — Vienna’s rite-of-passage student bar famous for hourly staggered prices starting at 19:00.',
+        },
+        {
+          heading: 'TU Wien (Karlsplatz / 4th District): Pubs & Patio Beers',
+          body: 'TU Wien students practically own Resselgasse and Schleifmühlgasse after lectures. Pointers Vienna (Resselgasse 5) runs a weekday 16:00–18:00 Beer & Sprizz Happy Hour with a big Schanigarten right next to Karlsplatz. Two blocks further into Wieden, Four Bells and Johnny’s Pub host packed Monday and Tuesday pub quizzes, while Downstairs in nearby 1060 pours Monday & Wednesday Happy Days cocktails from around €5.40.',
+        },
+        {
+          heading: 'WU Wien & International / Erasmus Crowd',
+          body: 'WU students in the 2nd district often kick off warm evenings around Praterstern and the Donaukanal, then ride the U-Bahn straight to Vienna’s two big Erasmus magnets: Travelshack (1150, Mariahilfer Gürtel) for €2.50 early beers and 1+1 free long drinks, or Belushi’s at Hauptbahnhof (1100) for daily 2-for-1 spirits, beer pong and €10 Burger Mondays.',
+        },
+      ],
+      de: [
+        {
+          heading: 'Uni Wien (9. Bezirk / Schottentor): Die klassische Studenten-Meile',
+          body: 'Nur wenige Gehminuten vom Hauptgebäude der Uni Wien entfernt liegen echte Institutionen: Im Sägewerk (Währinger Straße 21) kreuzt du deine Pizza oder deinen Burger selbst am Bestellzettel an, im Charlie P’s gleich ums Eck warten Cellar-Bar Happy Hour und Medical Tuesday, und für die späte Runde geht es unter die U6-Bögen ins Loco — berühmt für gestaffelte Stundenpreise ab 19:00 Uhr.',
+        },
+        {
+          heading: 'TU Wien (Karlsplatz / 4. Bezirk): Schanigarten & Pub-Abende',
+          body: 'Rund um Karlsplatz und Freihausviertel starten viele TU-Studierende direkt im Pointers (Resselgasse 5) bei der Mo–Fr Bier- & Sprizz-Happy-Hour (16:00–18:00 Uhr). Gleich ums Eck in der Schleifmühlgasse locken Four Bells und Johnny’s Pub mit wöchentlichen Pub-Quizzes, und im nahen Downstairs (1060) gibt es montags und mittwochs Happy-Days-Cocktails ab ca. €5,40.',
+        },
+        {
+          heading: 'WU Wien & Erasmus-Szene: Wo ganz Wien zusammenkommt',
+          body: 'Vom Campus WU im 2. Bezirk bist du schnell am Donaukanal oder per U-Bahn in Wiens größten internationalen Studententreffs: im Travelshack am Mariahilfer Gürtel (€2,50 Bier & Spritzer von 17–19 Uhr, danach 1+1 Longdrinks) oder im Belushi’s am Hauptbahnhof (1+1 Longdrinks, Beer Pong und €10 Burger-Montag).',
+        },
+      ],
+    },
+    faqs: {
+      en: [
+        {
+          q: 'Which bar in Vienna has the cheapest drinks for students?',
+          a: 'Loco Bar (1090, hourly staggered prices starting at 19:00) and Travelshack (1150, €2.50 beers & spritzers from 17:00–19:00 followed by 1+1 long drinks) are widely considered the best-value student bars in Vienna.',
+        },
+        {
+          q: 'Where do Erasmus students go out in Vienna?',
+          a: 'Travelshack (1150), Loco Bar (1090), Charlie P’s (1090, especially Tuesdays & Sunday Quiz), and Belushi’s (1100) are Vienna’s top English-friendly Erasmus hubs.',
+        },
+      ],
+      de: [
+        {
+          q: 'Wo sind die Drinks für Studenten in Wien am günstigsten?',
+          a: 'Die Loco Bar am Währinger Gürtel (gestaffelte Stundenpreise ab 19:00 Uhr) und das Travelshack am Mariahilfer Gürtel (€2,50 Bier & Spritzer 17–19 Uhr + 1+1 Longdrinks) gehören zu den günstigsten Studentenbars Wiens.',
+        },
+        {
+          q: 'Wo gehen Erasmus-Studierende in Wien am liebsten fort?',
+          a: 'Travelshack (1150), Loco Bar (1090), Charlie P’s (1090) und Belushi’s (1100) sind die bekanntesten internationalen Studenten-Treffpunkte in Wien.',
+        },
+      ],
+    },
+    sources: [
+      'Official websites & schedules: locobar.at, travelshack.at, charlieps.at, pointers.at, dassaegewerk.at',
+      'Vienna University Student Nightlife Guides (home4students.at, wienuncovered.com)',
+    ],
+  },
+
+  // 7. BATCH 2: Donaukanal Bars & Beach Clubs Guide
+  {
+    id: 'donaukanal-bars-vienna',
+    enSlug: 'donaukanal-bars-vienna',
+    deSlug: 'donaukanal-bars-wien',
+    updatedAt: '2026-12-15',
+    image: '/assets/img/bars/jojoe-vienna-restaurant-bar.webp',
+    kicker: { en: 'Waterfront Guide · Donaukanal', de: 'Sommer-Guide · Donaukanal' },
+    title: {
+      en: 'Donaukanal Bars & Beach Clubs in Vienna: Strandbar Herrmann, Badeschiff, Tel Aviv Beach & More',
+      de: 'Donaukanal Bars & Beach Clubs in Wien: Strandbar Herrmann, Badeschiff, Tel Aviv Beach & Co.',
+    },
+    seoTitle: {
+      en: 'Best Donaukanal Bars in Vienna (2027): Hours, Addresses & Budget Tips',
+      de: 'Donaukanal Bars Wien (2027) | Strandbar Herrmann, Badeschiff & Blumenwiese',
+    },
+    description: {
+      en: 'Complete guide to Vienna’s Donaukanal waterfront bars: Strandbar Herrmann, Badeschiff, Tel Aviv Beach (NENI) & Die Blumenwiese — addresses, hours, U-Bahn stops & nearby happy hours.',
+      de: 'Die besten Bars am Wiener Donaukanal: Strandbar Herrmann, Badeschiff, Tel Aviv Beach (NENI) & Die Blumenwiese — mit Adressen, Öffnungszeiten, U-Bahn & Happy-Hour-Tipps.',
+    },
+    intro: {
+      en: 'From April through September, Vienna’s Donaukanal transforms into an urban beachfront lined with sand, deck chairs, street art and sunset Spritzers. Here is how the four iconic canal bars compare — plus nearby indoor happy hours when the weather turns.',
+      de: 'Zwischen April und September verwandelt sich der Wiener Donaukanal in Wiens längste Freiluft-Bar mit Sand, Liegestühlen, Street Art und Sunset-Spritzern. Hier findest du die 4 wichtigsten Locations im Vergleich — plus nahe Happy Hours für den perfekten Start.',
+    },
+    venueSlugs: ['das-loft-vienna', 'pickwicks-pub', 'casablanca-vienna', 'heartbeat-cocktail-bar'],
+    comparisonTable: {
+      en: {
+        title: 'Top 4 Vienna Donaukanal Bars Compared',
+        headers: ['Venue', 'Location & U-Bahn', 'Typical Hours (Season)', 'Vibe & Highlight'],
+        rows: [
+          ['Strandbar Herrmann', 'Herrmannpark, 1030 · U1/U4 Schwedenplatz / Tram 1,2', 'Mo–Fr 14–02 · Sa–Su 10–02 (Apr–Sep)', 'Real sand, deck chairs, DJs & Sunday yoga'],
+          ['Badeschiff Wien', 'Franz-Josefs-Kai 4, 1010 · U1/U4 Schwedenplatz', 'Mo–Fr 16–01 · Sa–Su 12–01 (Year-round ship)', 'Floating ship, outdoor pool deck & winter curling'],
+          ['Tel Aviv Beach (NENI)', 'Obere Donaustr. 65, 1020 · U2/U4 Schottenring', 'Mo–Th 16–24 · Fr–Su 12–24 (Apr–Sep)', 'Levantine street food (NENI), sand & sunset cocktails'],
+          ['Die Blumenwiese', 'Höhe Obere Donaustr. 100, 1020 · U1 Nestroyplatz', 'Mo–Th 16–23 · Fr 16–00 · Sa 14–00 · Su 14–22', 'Trendy beach club, lounge sofas & DJ after-work'],
+        ],
+      },
+      de: {
+        title: 'Die 4 beliebtesten Bars am Donaukanal im Vergleich',
+        headers: ['Lokal', 'Adresse & U-Bahn', 'Öffnungszeiten (Saison)', 'Vibe & Highlight'],
+        rows: [
+          ['Strandbar Herrmann', 'Herrmannpark, 1030 · U1/U4 Schwedenplatz / Tram 1,2', 'Mo–Fr 14–02 · Sa–So 10–02 (Apr–Sep)', 'Sandstrand, Liegestühle, DJs & Sonntags-Yoga'],
+          ['Badeschiff Wien', 'Franz-Josefs-Kai 4, 1010 · U1/U4 Schwedenplatz', 'Mo–Fr 16–01 · Sa–So 12–01 (Ganzjährig)', 'Schwimmendes Schiff, Pool-Deck & Winter-Eisstock'],
+          ['Tel Aviv Beach (NENI)', 'Obere Donaustr. 65, 1020 · U2/U4 Schottenring', 'Mo–Do 16–24 · Fr–So 12–24 (Apr–Sep)', 'NENI-Küche (Hummus, Falafel), Sand & Cocktails'],
+          ['Die Blumenwiese', 'Höhe Obere Donaustr. 100, 1020 · U1 Nestroyplatz', 'Mo–Do 16–23 · Fr 16–00 · Sa 14–00 · So 14–22', 'Trendiger Beach Club, Lounges & Afterwork-DJs'],
+        ],
+      },
+    },
+    internalLinks: {
+      en: [
+        { label: '1010 Innere Stadt Bars', href: '/vienna/district/1010-innere-stadt/' },
+        { label: '1020 Leopoldstadt Bars', href: '/vienna/district/1020-leopoldstadt/' },
+        { label: 'Bermudadreieck Bar Guide', href: '/blog/bermudadreieck-vienna-bar-guide/' },
+        { label: 'Best Rooftop Bars Vienna', href: '/blog/best-rooftop-bars-vienna/' },
+      ],
+      de: [
+        { label: 'Bars in 1010 Innere Stadt', href: '/de/wien/bezirk/1010-innere-stadt/' },
+        { label: 'Bars in 1020 Leopoldstadt', href: '/de/wien/bezirk/1020-leopoldstadt/' },
+        { label: 'Bermudadreieck Guide', href: '/de/blog/bermudadreieck-wien-bars-guide/' },
+        { label: 'Beste Rooftop-Bars Wien', href: '/de/blog/beste-rooftop-bars-wien/' },
+      ],
+    },
+    sections: {
+      en: [
+        {
+          heading: 'How the Donaukanal Season Works (Weather & Timing Tips)',
+          body: 'Three of Vienna’s four headline canal beach clubs — Strandbar Herrmann, Tel Aviv Beach and Die Blumenwiese — are strictly seasonal (typically April through September/October) and close or reduce hours during heavy rain. Badeschiff Wien, moored right below Schwedenplatz, is the reliable year-round exception with indoor decks and winter curling.\n\nOn sunny Thursdays and Fridays, deck chairs fill up fast after 17:30. Arrive before 17:00 or walk a few hundred meters north toward Schottenring for extra space.',
+        },
+        {
+          heading: 'Smart Budget Trick: Combine Canal Sunset + Bermudadreieck Happy Hour',
+          body: 'Donaukanal beach bars rarely offer formal happy-hour discounts, so cocktails and Spritzers sit at standard central Vienna prices. Many locals pair a sunset drink along the water with a 3-minute stroll across Franz-Josefs-Kai into the Bermudadreieck (1010): Heartbeat Cocktail Bar runs a 5-hour happy hour (cocktails from €5.50), Pickwick’s offers a 18:00–19:00 and 23:00–00:00 Beer Happy Hour, and Casablanca pours 0.5L Zwickl beer for €4.10 from 21:00–01:00.',
+        },
+        {
+          heading: 'Getting Between Bars Easily on Foot',
+          body: 'The entire stretch from Strandbar Herrmann (Urania) past Badeschiff (Schwedenplatz) and Die Blumenwiese up to Tel Aviv Beach (Schottenring) is a flat, scenic 18–20 minute waterside promenade packed with graffiti murals — making it one of Europe’s easiest summer bar-hopping walks.',
+        },
+      ],
+      de: [
+        {
+          heading: 'Saison, Wetter & beste Uhrzeit am Donaukanal',
+          body: 'Strandbar Herrmann, Tel Aviv Beach und Die Blumenwiese sind klassische Schönwetter-Lokale von April bis September/Oktober — bei Regen bleiben Außenbereiche oft geschlossen. Das Badeschiff beim Schwedenplatz hingegen läuft ganzjährig mit Indoor-Bars und Winterprogramm.\n\nAn sonnigen Donnerstagen und Freitagen sind die Liegestühle ab 17:30 Uhr schnell voll: Wer vor 17:00 Uhr kommt, ergattert die besten Plätze direkt am Wasser.',
+        },
+        {
+          heading: 'Spar-Tipp: Sunset am Kanal + Happy Hour im Bermudadreieck',
+          body: 'Die Beach Clubs am Kanal bieten kaum klassische Happy Hours. Ein beliebter Wiener Ablauf: Den Sonnenuntergang beim Spritzer am Wasser genießen und danach in 3 Minuten über den Franz-Josefs-Kai ins Bermudadreieck (1010) wechseln — etwa für Cocktails ab €5,50 in der Heartbeat Cocktail Bar, Bier-Happy-Hour im Pickwick’s oder €4,10 Zwickl-Bier ab 21:00 Uhr im Casablanca.',
+        },
+        {
+          heading: 'Perfekt zu Fuß kombinierbar',
+          body: 'Vom Herrmannpark bei der Urania über Badeschiff und Blumenwiese bis zum Tel Aviv Beach beim Schottenring spazierst du gemütlich in rund 20 Minuten direkt entlang der Street-Art-Promenade — ideal für spontanes Bar-Hopping im Sommer.',
+        },
+      ],
+    },
+    faqs: {
+      en: [
+        {
+          q: 'When do the Donaukanal beach bars open in Vienna?',
+          a: 'Seasonal beach bars like Strandbar Herrmann, Tel Aviv Beach and Die Blumenwiese typically open in April and stay open through September (weather permitting). Badeschiff Wien operates year-round.',
+        },
+        {
+          q: 'Which U-Bahn stop is best for Donaukanal bars?',
+          a: 'Schwedenplatz (U1/U4) puts you within 2–5 minutes of Badeschiff, Strandbar Herrmann and Die Blumenwiese. Schottenring (U2/U4) is closest to Tel Aviv Beach.',
+        },
+      ],
+      de: [
+        {
+          q: 'Wann öffnen die Strandbars am Donaukanal in Wien?',
+          a: 'Strandbar Herrmann, Tel Aviv Beach und Die Blumenwiese öffnen wetterabhängig meist im April und bleiben bis September/Oktober offen. Das Badeschiff ist ganzjährig geöffnet.',
+        },
+        {
+          q: 'Welche U-Bahn-Station ist am besten für den Donaukanal?',
+          a: 'Schwedenplatz (U1/U4) liegt ideal für Badeschiff, Strandbar Herrmann und Blumenwiese; Schottenring (U2/U4) liegt direkt beim Tel Aviv Beach.',
+        },
+      ],
+    },
+    sources: [
+      'Official websites: strandbarherrmann.at, badeschiff.at, dieblumenwiese.at',
+      'Vienna Würstelstand & Stadtbekannt Donaukanal Seasonal Guides',
+    ],
+  },
+
+  // 8. BATCH 2: Best Craft Beer Bars & Microbreweries in Vienna
+  {
+    id: 'best-craft-beer-bars-vienna',
+    enSlug: 'best-craft-beer-bars-vienna',
+    deSlug: 'beste-craft-beer-bars-wien',
+    updatedAt: '2026-12-15',
+    image: '/assets/img/bars/the-short-hall.webp',
+    kicker: { en: 'Craft Beer & Brewpubs', de: 'Craft Beer & Brauhäuser' },
+    title: {
+      en: 'Best Craft Beer Bars & Microbreweries in Vienna (2027): Taprooms, IPAs & Brewpubs',
+      de: 'Die besten Craft-Beer-Bars & Mikrobrauereien in Wien (2027): Taprooms & Brauhäuser',
+    },
+    seoTitle: {
+      en: 'Best Craft Beer Bars & Breweries in Vienna 2027 | 1516, Ammutsøn & Beaver',
+      de: 'Beste Craft Beer Bars & Brauereien in Wien 2027 | 1516, Ammutsøn & Hawidere',
+    },
+    description: {
+      en: 'Explore Vienna’s best craft beer bars and brewpubs: 1516 Brewing Company, Ammutsøn Craft Beer Dive, Beaver Brewing Company, Hawidere & Salm Bräu — addresses, taps & food.',
+      de: 'Die Top Craft-Beer-Bars und Mikrobrauereien in Wien: 1516 Brewing Company, Ammutsøn, Beaver Brewing, Hawidere & Salm Bräu — Adressen, Biersorten & Food-Tipps.',
+    },
+    intro: {
+      en: 'Vienna’s beer scene goes far beyond standard Märzen lagers. From central in-house microbreweries pouring hoppy IPAs to 12-tap European craft dives and monastery brewpubs next to Belvedere Palace, here are the five Vienna craft beer stops every beer lover should know.',
+      de: 'Wiens Bierszene bietet weit mehr als klassisches Märzen: Von modernen Mikrobrauereien im 1. und 9. Bezirk über 12-Hahn-Taprooms in Mariahilf bis zum historischen Brauhaus neben dem Belvedere — das sind die 5 besten Craft-Beer-Adressen in Wien.',
+    },
+    venueSlugs: ['1516-brewing-company', 'the-short-hall', 'shebeen-vienna', 'johnnys-pub-vienna'],
+    comparisonTable: {
+      en: {
+        title: 'Top 5 Craft Beer Bars & Brewpubs in Vienna',
+        headers: ['Venue', 'District & Address', 'Specialty / Taps', 'Food Pairing'],
+        rows: [
+          ['1516 Brewing Company', '1010 · Schwarzenbergstraße 2', 'In-house Vienna microbrewery (IPAs, lagers, seasonal stouts)', 'Ribs, wings, burgers & weekday lunch deals'],
+          ['Ammutsøn Craft Beer Dive', '1060 · Barnabitengasse 10', '~12 rotating draft-only taps from European microbreweries', 'Pure craft taproom (bar snacks)'],
+          ['Beaver Brewing Company', '1090 · Liechtensteinstraße 69', 'American-run Vienna microbrewery (pale ales, IPAs, stouts)', 'Gourmet burgers, wings & US comfort food'],
+          ['Hawidere (Burger & Bier)', '1150 · Ullmannstraße 31', 'Large rotating tap & bottle craft selection', 'Organic & vegan burgers (local cult favourite)'],
+          ['Salm Bräu', '1030 · Rennweg 8 (by Belvedere)', 'Historic monastery brewery (unpasteurized Märzen, Böhmisch, Bock)', 'Traditional Austrian Stelze & Schnitzel'],
+        ],
+      },
+      de: {
+        title: 'Die 5 besten Craft-Beer-Bars & Mikrobrauereien in Wien',
+        headers: ['Lokal', 'Bezirk & Adresse', 'Spezialität / Zapfhähne', 'Küche / Begleitung'],
+        rows: [
+          ['1516 Brewing Company', '1010 · Schwarzenbergstraße 2', 'Hausbrauerei mitten in 1010 (IPA, Lager, saisonale Stouts)', 'Ribs, Wings, Burger & Mittagsmenüs'],
+          ['Ammutsøn Craft Beer Dive', '1060 · Barnabitengasse 10', 'Ca. 12 wechselnde Zapfhähne (rein Fassbier, Top-Brauereien)', 'Spezialisierter Taproom'],
+          ['Beaver Brewing Company', '1090 · Liechtensteinstraße 69', 'Amerikanische Mikrobrauerei in Wien (Pale Ale, IPA, Stout)', 'Burger, Wings & BBQ-Küche'],
+          ['Hawidere (Burger & Bier)', '1150 · Ullmannstraße 31', 'Große wechselnde Fass- & Flaschenbier-Auswahl', 'Bio- & vegane Burger (Kult-Lokal im 15.)'],
+          ['Salm Bräu', '1030 · Rennweg 8 (beim Belvedere)', 'Klosterbrauerei (naturtrübes Märzen, Weizen, Bockbier)', 'Klassische Stelze & Wiener Küche'],
+        ],
+      },
+    },
+    internalLinks: {
+      en: [
+        { label: '1516 Brewing Company', href: '/bars/1516-brewing-company/' },
+        { label: 'Beer & Food Deals Vienna', href: '/vienna/beer-and-food-deals/' },
+        { label: 'Best Irish Pubs & Quizzes', href: '/blog/best-irish-pubs-pub-quiz-vienna/' },
+      ],
+      de: [
+        { label: '1516 Brewing Company', href: '/de/bars/1516-brewing-company/' },
+        { label: 'Bier & Food Deals Wien', href: '/de/wien/bier-und-food-deals/' },
+        { label: 'Beste Irish Pubs & Pub Quiz', href: '/de/blog/beste-irish-pubs-pub-quiz-wien/' },
+      ],
+    },
+    sections: {
+      en: [
+        {
+          heading: 'Best Central Brewpub: 1516 Brewing Company (1010)',
+          body: 'Named after the Bavarian Beer Purity Law, 1516 Brewing Company on Schwarzenbergstraße 2 has been Vienna’s benchmark central brewpub for over two decades. You can drink fresh house-brewed Hop Devil IPA, Victory Hop Lager and rotating seasonal kegs right beside the copper kettles — paired with ribs, burgers and solid weekday lunch specials.',
+        },
+        {
+          heading: 'For Hardcore Craft Geeks: Ammutsøn (1060) & Hawidere (1150)',
+          body: 'Tucked just off Mariahilfer Straße at Barnabitengasse 10, Ammutsøn Craft Beer Dive skips bottles entirely and rotates roughly 12 independent European draft beers displayed on live digital tap boards with style and ABV. Further west in the 15th district, Hawidere (Ullmannstraße 31) feels like a cozy local living room combining one of Vienna’s deepest craft beer lists with famous organic and vegan burgers.',
+        },
+        {
+          heading: 'American Microbrewery vs. Historic Monastery Brewery',
+          body: 'For bold American craft styles brewed on-site in Vienna’s 9th district, head to Beaver Brewing Company (Liechtensteinstraße 69). If you prefer classic Austrian brewing heritage, Salm Bräu (Rennweg 8, right beside Lower Belvedere) brews unpasteurized Märzen, wheat beer and seasonal bocks in a sprawling former monastery — ideal alongside a traditional crispy Stelze.',
+        },
+      ],
+      de: [
+        {
+          heading: 'Der Klassiker in der Innenstadt: 1516 Brewing Company (1010)',
+          body: 'Nur wenige Schritte vom Schwarzenbergplatz entfernt braut die 1516 Brewing Company (Schwarzenbergstraße 2) seit Jahrzehnten eigene IPAs, Lagers und saisonale Spezialbiere direkt im Haus — mit lebhafter Pub-Atmosphäre, Spareribs, Burgern und beliebten Mittags-Specials.',
+        },
+        {
+          heading: 'Für echte Craft-Beer-Fans: Ammutsøn (1060) & Hawidere (1150)',
+          body: 'Direkt bei der Mariahilfer Straße (Barnabitengasse 10) setzt das Ammutsøn Craft Beer Dive konsequent auf rund 12 wechselnde Zapfhähne unabhängiger europäischer Brauereien inkl. digitaler Tap-Liste. Im 15. Bezirk verbindet das Kult-Lokal Hawidere (Ullmannstraße 31) entspannte Wohnzimmer-Atmosphäre mit großer Craft-Beer-Karte und legendären Bio- sowie veganen Burgern.',
+        },
+        {
+          heading: 'US-Mikrobrauerei vs. historische Klosterbrauerei',
+          body: 'In der Liechtensteinstraße 69 (1090) braut die amerikanisch geführte Beaver Brewing Company frische Pale Ales, IPAs und Stouts direkt vor Ort. Wer hingegen klassische Wiener Braukultur neben dem Belvedere sucht, landet im Salm Bräu (Rennweg 8) bei unfiltriertem Hausbier und deftiger Stelze.',
+        },
+      ],
+    },
+    faqs: {
+      en: [
+        {
+          q: 'Where can I drink locally brewed craft beer in central Vienna?',
+          a: '1516 Brewing Company (Schwarzenbergstraße 2, 1010) brews its own craft beers right in the 1st district, while Beaver Brewing Company (1090) and Salm Bräu (1030) are a short tram ride away.',
+        },
+        {
+          q: 'Which bar in Vienna has the best rotating craft beer taps?',
+          a: 'Ammutsøn Craft Beer Dive (1060, ~12 draft-only rotating taps) and Hawidere (1150) are Vienna’s top dedicated craft beer tap bars.',
+        },
+      ],
+      de: [
+        {
+          q: 'Wo gibt es selbst gebrautes Craft Beer im 1. Bezirk in Wien?',
+          a: 'Die 1516 Brewing Company in der Schwarzenbergstraße 2 (1010) braut ihre IPAs, Lagers und Saisonbiere direkt im Lokal in der Wiener Innenstadt.',
+        },
+        {
+          q: 'Welche Wiener Bar hat die beste Auswahl an Fass-Craft-Beer?',
+          a: 'Das Ammutsøn Craft Beer Dive (1060, ca. 12 wechselnde Zapfhähne) und das Hawidere (1150) gehören zu den ersten Adressen für wechselndes Craft Beer in Wien.',
+        },
+      ],
+    },
+    sources: [
+      'Official brewery sites: 1516brewingcompany.com, beaverbrewing.at, hawidere.at, salmbraeu.com',
+      'Vienna Craft Beer Guides: goodnight.at, spottedbylocals.com, viennadirect.com',
+    ],
+  },
+
+  // 9. BATCH 2: Cheap Cocktails in Vienna Under €7
+  {
+    id: 'cheap-cocktails-vienna',
+    enSlug: 'cheap-cocktails-vienna',
+    deSlug: 'guenstige-cocktails-wien',
+    updatedAt: '2026-12-15',
+    image: '/assets/img/bars/cocktailbarmeeru.png',
+    kicker: { en: 'Cocktail Deals · Under €7', de: 'Cocktail-Deals unter €7' },
+    title: {
+      en: 'Cheap Cocktails in Vienna Under €7 (2027): Best Verified Cocktail Happy Hours',
+      de: 'Günstige Cocktails in Wien unter €7 (2027): Die besten geprüften Happy Hours',
+    },
+    seoTitle: {
+      en: 'Cheap Cocktails in Vienna Under €7 | Verified Happy Hours (2027)',
+      de: 'Günstige Cocktails Wien unter €7 | Geprüfte Cocktail Happy Hours',
+    },
+    description: {
+      en: 'Where to find quality cocktails under €7 in Vienna: Heartbeat (€5.50), Downstairs (~€5.40), Café Saadi (€5.90), Cocktailbar Meeru (€6.50) & Gravity Bar (€6.50) — times & addresses.',
+      de: 'Wo bekommst du in Wien noch gute Cocktails unter €7? Heartbeat (€5,50), Downstairs (ab €5,40), Café Saadi (€5,90), Meeru (€6,50) & Gravity Bar (€6,50) inkl. Zeiten.',
+    },
+    intro: {
+      en: 'Regular cocktails in Vienna now average €10 to €14 — which makes finding genuine, well-mixed cocktails under €7 feel like striking gold. We verified Vienna’s best flat-rate cocktail happy hours across 1010, 1040, 1060, 1070 and 1160.',
+      de: 'Reguläre Cocktails kosten in Wien inzwischen oft €10 bis €14. Wer die richtigen Happy-Hour-Zeiten kennt, trinkt aber quer durch die Stadt noch hochwertige Klassiker unter €7 — hier sind die besten geprüften Adressen.',
+    },
+    venueSlugs: [
+      'heartbeat-cocktail-bar',
+      'downstairs-vienna',
+      'cafe-saadi',
+      'cocktailbar-meeru',
+      'gravity-bar',
+      'santos-wieden',
+    ],
+    comparisonTable: {
+      en: {
+        title: 'Verified Vienna Cocktail Happy Hours Under €7 (Plus €9.90 All-Night Option)',
+        headers: ['Cocktail Bar', 'District & Address', 'Happy Hour Price', 'Schedule'],
+        rows: [
+          ['Downstairs', '1060 · Theobaldgasse 15', '~€5.40 – €6.50', 'Mon & Wed Happy Days (all evening)'],
+          ['Heartbeat Cocktail Bar', '1010 · Judengasse 7/7', 'From €5.50', 'Sun–Fri 18:00–23:00 (5 hours!)'],
+          ['Café Saadi', '1160 · Ottakringer Str. 167', '€5.90 classics', 'Daily 19:00–24:00 (5 hours!)'],
+          ['Cocktailbar Meeru', '1070 · Siebensterngasse 15', '€6.50 all cocktails', 'Tue–Fri Evening Happy Hour'],
+          ['Gravity Bar', '1040 · Rechte Wienzeile 25–27', 'From €6.50', 'Fri & Sat Weekend Happy Hour'],
+          ['Santos (Wieden & Neubau)', '1040 & 1070', '€9.90 (bonus: late slot)', 'Daily 16:00–20:00 & 23:00–00:00'],
+        ],
+      },
+      de: {
+        title: 'Geprüfte Cocktail Happy Hours in Wien unter €7',
+        headers: ['Cocktailbar', 'Bezirk & Adresse', 'Happy-Hour-Preis', 'Zeiten'],
+        rows: [
+          ['Downstairs', '1060 · Theobaldgasse 15', 'ca. €5,40 – €6,50', 'Mo & Mi Happy Days (ganzer Abend)'],
+          ['Heartbeat Cocktail Bar', '1010 · Judengasse 7/7', 'ab €5,50', 'So–Fr 18:00–23:00 (5 Stunden!)'],
+          ['Café Saadi', '1160 · Ottakringer Str. 167', '€5,90 Klassiker', 'Täglich 19:00–24:00 (5 Stunden!)'],
+          ['Cocktailbar Meeru', '1070 · Siebensterngasse 15', '€6,50 alle Cocktails', 'Di–Fr Abend-Happy-Hour'],
+          ['Gravity Bar', '1040 · Rechte Wienzeile 25–27', 'ab €6,50', 'Fr & Sa Wochenend-Happy-Hour'],
+          ['Santos (Wieden & Neubau)', '1040 & 1070', '€9,90 (Bonus: Late Slot)', 'Täglich 16:00–20:00 & 23:00–00:00'],
+        ],
+      },
+    },
+    internalLinks: {
+      en: [
+        { label: 'All Cocktail Happy Hours', href: '/vienna/cocktail-happy-hour/' },
+        { label: 'Heartbeat Cocktail Bar', href: '/bars/heartbeat-cocktail-bar/' },
+        { label: 'Cocktailbar Meeru', href: '/bars/cocktailbar-meeru/' },
+        { label: 'Café Saadi (1160)', href: '/bars/cafe-saadi/' },
+      ],
+      de: [
+        { label: 'Alle Cocktail Happy Hours', href: '/de/wien/cocktail-happy-hour/' },
+        { label: 'Heartbeat Cocktail Bar', href: '/de/bars/heartbeat-cocktail-bar/' },
+        { label: 'Cocktailbar Meeru', href: '/de/bars/cocktailbar-meeru/' },
+        { label: 'Café Saadi (1160)', href: '/de/bars/cafe-saadi/' },
+      ],
+    },
+    sections: {
+      en: [
+        {
+          heading: 'Longest Cocktail Happy Hours in Vienna (5 Hours Straight)',
+          body: 'Most cocktail bars squeeze their discount into a rushed 17:00–19:00 slot. Two Vienna favourites break that rule completely: in the 1st district, Heartbeat Cocktail Bar (Judengasse 7/7) runs cocktails from €5.50 for five full hours Sunday through Friday (18:00–23:00). Out in Ottakring (1160), Café Saadi serves a huge classic list — including Moscow Mule and Long Island Iced Tea — for €5.90 every single evening from 19:00 to midnight.',
+        },
+        {
+          heading: 'Best Neighbourhood Cocktail Gems: Neubau, Mariahilf & Naschmarkt',
+          body: 'If you are already around Neubau (1070), Cocktailbar Meeru on Siebensterngasse 15 keeps things transparent with flat €6.50 cocktails Tuesday through Friday. On Mondays and Wednesdays, Downstairs (Theobaldgasse 15, 1060) turns the entire evening into Happy Days (~€5.40–€6.50 cocktails plus billiards). And for Friday or Saturday nights — when most bars pause happy hours — Gravity Bar right by Naschmarkt (Rechte Wienzeile 25–27) still runs weekend cocktails from €6.50.',
+        },
+      ],
+      de: [
+        {
+          heading: 'Die längsten Cocktail-Happy-Hours in Wien (5 Stunden durchgängig)',
+          body: 'Statt knapper 2-Stunden-Fenster bieten zwei Wiener Geheimtipps ganze 5 Stunden Happy Hour: Mitten im 1. Bezirk serviert die Heartbeat Cocktail Bar (Judengasse 7/7) von Sonntag bis Freitag (18:00–23:00 Uhr) Cocktails ab €5,50. In Ottakring (1160) punktet das Café Saadi täglich von 19:00 bis 24:00 Uhr mit Klassikern wie Moscow Mule oder Long Island Iced Tea um €5,90.',
+        },
+        {
+          heading: 'Beste Grätzl-Tipps in Neubau, Mariahilf & am Naschmarkt',
+          body: 'In der Siebensterngasse (1070) überzeugt die Cocktailbar Meeru von Dienstag bis Freitag mit klaren €6,50-Preisen. Montags und mittwochs lockt das Downstairs in Mariahilf (Theobaldgasse 15) mit Happy Days den ganzen Abend (ca. €5,40–€6,50) inkl. Billard. Und selbst am Freitag und Samstag hält die Gravity Bar direkt am Naschmarkt (1040) Wochenend-Cocktails ab €6,50 bereit.',
+        },
+      ],
+    },
+    faqs: {
+      en: [
+        {
+          q: 'Where can I get cheap cocktails in Vienna on Friday or Saturday night?',
+          a: 'Café Saadi (1160, €5.90 daily 19:00–24:00), Gravity Bar (1040, from €6.50 Fri–Sat), Heartbeat Cocktail Bar (1010, Fridays 18:00–23:00 from €5.50), and Cocktailbar Meeru (1070, Fridays €6.50) all offer verified weekend deals under €7.',
+        },
+        {
+          q: 'Are €5.50–€6.50 happy hour cocktails in Vienna full-sized?',
+          a: 'Yes — at dedicated cocktail bars like Meeru, Heartbeat, Downstairs and Café Saadi, happy-hour cocktails are poured at standard bar size, typically with a slight selection filter on ultra-premium spirits.',
+        },
+      ],
+      de: [
+        {
+          q: 'Wo gibt es in Wien auch am Freitag oder Samstag günstige Cocktails?',
+          a: 'Im Café Saadi (1160, täglich €5,90), in der Gravity Bar am Naschmarkt (1040, Fr & Sa ab €6,50) sowie freitags in der Heartbeat Cocktail Bar (1010, ab €5,50) und Cocktailbar Meeru (1070, €6,50).',
+        },
+        {
+          q: 'Wo finde ich die günstigste Cocktail Happy Hour im 1. Bezirk?',
+          a: 'Die Heartbeat Cocktail Bar in der Judengasse 7/7 (Bermudadreieck) bietet von Sonntag bis Freitag (18:00–23:00 Uhr) Cocktails ab €5,50.',
+        },
+      ],
+    },
+    sources: [
+      'Official venue menus & schedules verified on BarDeals.at (Heartbeat, Downstairs, Café Saadi, Meeru, Gravity Bar, Santos)',
+    ],
+  },
+
+  // 10. BATCH 2: Best Happy Hours & Bars in Graz (First Expansion Outside Vienna!)
+  {
+    id: 'best-happy-hours-bars-graz',
+    enSlug: 'best-happy-hours-bars-graz',
+    deSlug: 'beste-happy-hours-bars-graz',
+    updatedAt: '2026-12-15',
+    image: '/assets/img/bars/belushis.jpg',
+    kicker: { en: 'Austria City Guide · Graz', de: 'Österreich Guide · Graz' },
+    title: {
+      en: 'Best Happy Hours & Bars in Graz (2027): Bermudadreieck, Univiertel & Lendplatz Guide',
+      de: 'Die besten Bars & Happy Hours in Graz (2027): Bermudadreieck, Univiertel & Lendplatz',
+    },
+    seoTitle: {
+      en: 'Best Bars & Happy Hours in Graz 2027 | Bermudadreieck, Univiertel & Lend',
+      de: 'Happy Hour & Beste Bars in Graz 2027 | Bermudadreieck, Univiertel & Lendplatz',
+    },
+    description: {
+      en: 'Discover Graz’s best nightlife districts and drink spots: Café Mitte multi-slot Happy Hours, Cohibar in Univiertel, Flann O’Brien Irish Pub, Area 5 rooftop & Cheers craft beer at Lendplatz.',
+      de: 'Wo du in Graz am besten fortgehst & sparst: Café Mitte Happy Hours, Cohibar im Univiertel, Flann O’Brien Irish Pub, Area 5 Rooftop & Cheers Craft Beer am Lendplatz.',
+    },
+    intro: {
+      en: 'As Austria’s second-largest city and a buzzing university town with over 60,000 students, Graz packs extraordinary bar density into four walkable neighborhoods: Bermudadreieck, Univiertel, Lendviertel and Jakominiplatz. Here is our verified starter guide to drinking smart in Graz.',
+      de: 'Österreichs zweitgrößte Stadt vereint mediterranes Altstadt-Flair mit über 60.000 Studierenden — und bietet im Bermudadreieck, Univiertel und Lendviertel eine erstklassige Bar-Szene. Hier ist dein kompakter BarDeals-Guide für Graz.',
+    },
+    venueSlugs: [],
+    comparisonTable: {
+      en: {
+        title: 'Best Bars & Nightlife Spots in Graz by District',
+        headers: ['Bar / Venue', 'Graz Area', 'Known For', 'Deal / Budget Note'],
+        rows: [
+          ['Café Mitte', 'Freiheitsplatz (Old Town)', 'Lively Thai-fusion bar & cocktail hub', 'Daily multi-slot Happy Hours (17–18h, 20–21h, 22–23h)'],
+          ['Cohibar', 'Univiertel (Leonhardstraße)', 'Legendary Cuban-Caribbean cocktail lounge', 'Accessible student-friendly prices & fruit daiquiris'],
+          ["Flann O'Brien", 'City Center (Paradeisgasse)', 'Graz’s premier Irish pub, live sports & whiskey', 'Rotating craft tap features & pub events'],
+          ['Cheers', 'Lendplatz / Lendviertel', 'Craft beer specialty bar (~14 beers on tap)', 'Relaxed local neighborhood craft prices'],
+          ['Billard-Cafe Immervoll', 'Lendplatz', 'Classic billiards lounge & evening hangout', 'Structured early/late billiards happy hours'],
+          ['Area 5 (Steirerhof)', 'Jakominiplatz (Top Floor)', 'Panoramic Graz rooftop & Bausatzlokal checklist', 'Everyday student-friendly baseline food & drink prices'],
+        ],
+      },
+      de: {
+        title: 'Die besten Bars & Lokale in Graz nach Viertel',
+        headers: ['Bar / Lokal', 'Grazer Viertel', 'Bekannt für', 'Deal- & Preis-Hinweis'],
+        rows: [
+          ['Café Mitte', 'Freiheitsplatz (Altstadt)', 'Kult-Bar mit Cocktails & asiatischer Küche', 'Tägliche Happy Hours (17–18h, 20–21h, 22–23h)'],
+          ['Cohibar', 'Univiertel (Leonhardstraße)', 'Legendäre kubanisch-karibische Cocktailbar', 'Faire Studentenpreise & berühmte Daiquiris'],
+          ["Flann O'Brien", 'Innenstadt (Paradeisgasse)', 'Authentisches Irish Pub, Live-Sport & Whiskey', 'Wechselnde Craft-Beer-Specials & Events'],
+          ['Cheers', 'Lendplatz / Lendviertel', 'Craft-Beer-Spezialbar (ca. 14 Biere vom Fass)', 'Entspannte Grätzl-Preise im Kreativviertel'],
+          ['Billard-Cafe Immervoll', 'Lendplatz', 'Klassisches Billard-Café für Gruppen', 'Billard-Happy-Hours (früher Abend / Late-Night)'],
+          ['Area 5 (Steirerhof)', 'Jakominiplatz (Dachgeschoß)', 'Panoramablick über Graz & Bausatzlokal', 'Dauerhaft günstige Studenten-Grundpreise'],
+        ],
+      },
+    },
+    internalLinks: {
+      en: [
+        { label: 'Explore Vienna Happy Hours', href: '/' },
+        { label: 'Vienna Drink Prices 2027', href: '/blog/beer-and-drink-prices-vienna/' },
+        { label: 'List Your Graz Bar Free', href: '/for-bars/' },
+      ],
+      de: [
+        { label: 'Alle Happy Hours in Wien', href: '/de/' },
+        { label: 'Getränkepreise Wien 2027', href: '/de/blog/bier-und-getraenkepreise-wien/' },
+        { label: 'Grazer Bar kostenlos eintragen', href: '/de/fuer-bars/' },
+      ],
+    },
+    sections: {
+      en: [
+        {
+          heading: '1. Graz Bermudadreieck & Freiheitsplatz (Old Town Cocktails)',
+          body: 'Centered around Mehlplatz, Glockenspielplatz and Prokopigasse, Graz’s Bermudadreieck is the historic center’s open-air living room. While classic craft lounges like The Churchill Bar focus on full-price mixology, nearby Café Mitte on Freiheitsplatz stands out with explicit daily multi-slot Happy Hours (17:00–18:00, 20:00–21:00 and 22:00–23:00) on signature spritzes and cocktails.',
+        },
+        {
+          heading: '2. Univiertel (Student Bars & Classic Cocktails)',
+          body: 'Around Karl-Franzens-Universität (Elisabethstraße, Leonhardstraße, Zinzendorfgasse), student nights run strong from Wednesday through Saturday. Cohibar on Leonhardstraße is an institution for tropical daiquiris and warm wooden lounge seating, while surrounding Bausatzlokale (check-list eateries and bars) keep base prices consistently low — plus always check if your ESNcard unlocks midweek student discounts.',
+        },
+        {
+          heading: '3. Lendviertel & Paradeisgasse (Craft Beer & Irish Pubs)',
+          body: 'Cross the Mur river into creative Lendviertel for a more local, laid-back crowd: Cheers near Lendplatz pours around 14 rotating beers and ciders on tap, and Billard-Cafe Immervoll pairs drinks with structured billiards happy-hour discounts. Back near Hauptplatz, Flann O’Brien (Paradeisgasse) is Graz’s undisputed headquarters for Guinness, whiskey and live football or rugby.',
+        },
+      ],
+      de: [
+        {
+          heading: '1. Grazer Bermudadreieck & Freiheitsplatz (Altstadt & Cocktails)',
+          body: 'Rund um Mehlplatz, Prokopigasse und Glockenspielplatz pulsiert das Grazer Nachtleben unter freiem Himmel. Wer gezielt nach festen Happy-Hour-Fenstern sucht, findet gleich am Freiheitsplatz das beliebte Café Mitte mit drei täglichen Happy-Hour-Slots (17–18 Uhr, 20–21 Uhr und 22–23 Uhr). Für gehobene Barkultur lohnt zudem ein Abstecher in die Churchill Bar.',
+        },
+        {
+          heading: '2. Univiertel & Bausatzlokale (Studenten-Hotspot)',
+          body: 'Rund um die Karl-Franzens-Universität (Leonhardstraße, Elisabethstraße) ist von Mittwoch bis Samstag immer etwas los. Die Cohibar zählt seit Jahren zu den beliebtesten Cocktail-Adressen mit fairen Preisen und großem Gastgarten. Zudem halten Grazer Bausatzlokale wie die Dachterrasse Area 5 am Jakominiplatz das Grundpreisniveau dauerhaft studentenfreundlich — und mit Studentenausweis oder ESNcard lohnt sich immer die Frage nach Mittwochs-Specials.',
+        },
+        {
+          heading: '3. Lendviertel & Innenstadt (Craft Beer & Irish Pubs)',
+          body: 'Am rechten Murufer bietet das kreative Lendviertel entspannte Nachbarschafts-Bars wie das Cheers am Lendplatz (rund 14 Fassbiere & Cider) oder das Billard-Cafe Immervoll mit Billard-Happy-Hours. Zurück nahe Hauptplatz ist das Flann O’Brien in der Paradeisgasse die erste Adresse für Live-Sport, Whiskey und echtes Irish-Pub-Feeling.',
+        },
+      ],
+    },
+    faqs: {
+      en: [
+        {
+          q: 'Which bar in Graz has daily Happy Hours?',
+          a: 'Café Mitte at Freiheitsplatz runs explicit daily multi-slot Happy Hours (17:00–18:00, 20:00–21:00 and 22:00–23:00). Many other Graz venues rely on weekly rotating "Aktion der Woche" deals or student-friendly Bausatzlokal pricing.',
+        },
+        {
+          q: 'Where is the best nightlife area in Graz?',
+          a: 'The Bermudadreieck (Mehlplatz / Old Town) is best for stylish bars and outdoor terraces, Univiertel is best for student budgets and late nights, and Lendplatz is best for craft beer and relaxed local hangouts.',
+        },
+      ],
+      de: [
+        {
+          q: 'Welche Bar in Graz hat tägliche Happy Hours?',
+          a: 'Das Café Mitte am Freiheitsplatz bietet täglich mehrere Happy-Hour-Zeiten (17–18 Uhr, 20–21 Uhr und 22–23 Uhr). Viele weitere Grazer Lokale setzen stattdessen auf Wochen-Aktionen oder günstige Studenten-Grundpreise.',
+        },
+        {
+          q: 'Wo geht man in Graz am besten fort?',
+          a: 'Im Bermudadreieck (Mehlplatz/Altstadt) für Cocktails & Schanigärten, im Univiertel für Studentenbars & lange Nächte und rund um den Lendplatz für Craft Beer und entspannte Grätzl-Bars.',
+        },
+      ],
+    },
+    sources: [
+      'Official Graz venue websites: cafemitte.at, cohibar.at, flannobrien.eu, cheers-graz.at, immervoll.at',
+      'Graz Tourismus (graztourismus.at), Steiermark Tourismus & Graz Journal',
+    ],
+  },
+
   // 1. NEW ARTICLE: Beer, Spritzer & Cocktail Prices in Vienna 2027
   {
     id: 'beer-drink-prices-vienna',
