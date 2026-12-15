@@ -1262,8 +1262,14 @@ textarea {
   margin-top: auto;
   padding-top: 8px;
   display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 8px;
+  grid-template-columns: 1fr auto auto;
+  gap: 6px;
+}
+
+.venue-actions .btn-whatsapp,
+.venue-actions .btn-outline {
+  padding: 0 11px;
+  min-width: 38px;
 }
 
 .tag-pill {
