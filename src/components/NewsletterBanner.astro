@@ -1,0 +1,75 @@
+---
+import { FORM_ENDPOINT, ui, type Lang } from '../lib/i18n';
+
+export interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = ui[lang];
+---
+
+<section class="section">
+  <div class="container">
+    <div class="cta-banner dark">
+      <div>
+        <p class="kicker" style="color:#7ae0a3;">
+          {lang === 'de' ? 'Wöchentlicher Newsletter' : 'Weekly Vienna Newsletter'}
+        </p>
+        <h2 class="serif-title" style="color:#fff;font-size:clamp(26px,3.2vw,36px);">
+          {t.newsletterTitle}
+        </h2>
+        <p style="margin:12px 0 0;font-size:15px;">{t.newsletterSub}</p>
+      </div>
+      <div>
+        <form class="newsletter-form" data-newsletter-form data-endpoint={FORM_ENDPOINT} data-success={t.newsletterSuccess}>
+          <input type="hidden" name="lead_type" value="Newsletter Signup" />
+          <input type="hidden" name="lang" value={lang} />
+          <input
+            type="email"
+            name="email"
+            required
+            placeholder={t.newsletterPlaceholder}
+            aria-label={t.newsletterPlaceholder}
+          />
+          <button type="submit" class="btn btn-primary">{t.newsletterCta}</button>
+        </form>
+        <p class="form-status" data-newsletter-status style="margin-top:10px;"></p>
+        <p style="font-size:11px;color:#9ba1a8;margin:8px 0 0;">
+          {lang === 'de'
+            ? 'Abmeldung jederzeit mit 1 Klick. Kein Spam.'
+            : 'Unsubscribe in 1 click anytime. Zero spam.'}
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  (function () {
+    document.querySelectorAll('[data-newsletter-form]').forEach((form) => {
+      if (form.dataset.bound) return;
+      form.dataset.bound = '1';
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const status = form.parentElement.querySelector('[data-newsletter-status]');
+        const btn = form.querySelector('button[type="submit"]');
+        const fd = new FormData(form);
+        fd.append('submitted_at', new Date().toISOString());
+        fd.append('page_url', window.location.href);
+        btn.disabled = true;
+        try {
+          await fetch(form.dataset.endpoint, { method: 'POST', mode: 'no-cors', body: fd });
+          status.className = 'form-status success';
+          status.textContent = form.dataset.success;
+          form.reset();
+        } catch {
+          status.className = 'form-status error';
+          status.textContent = 'Error sending signup. Please email hello@bardeals.at.';
+        } finally {
+          btn.disabled = false;
+        }
+      });
+    });
+  })();
+</script>

@@ -1,0 +1,77 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import NewsletterBanner from '../NewsletterBanner.astro';
+import AffiliateBlock from '../AffiliateBlock.astro';
+import { guides } from '../../data/guides';
+import { guidePath, type Lang } from '../../lib/i18n';
+import { buildBreadcrumbSchema } from '../../lib/seo';
+
+export interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const title =
+  lang === 'de'
+    ? 'Wien Bar-Guides & Happy-Hour Tipps | BarDeals.at'
+    : 'Vienna Bar Guides & Happy Hour Tips | BarDeals.at';
+const description =
+  lang === 'de'
+    ? 'Praktische Guides für die besten Happy Hours, Sportsbars, Studentenlokale und Geburtstags-Bars in Wien.'
+    : 'Practical guides to the best happy hours, sports bars, cheap drinks and birthday group venues in Vienna.';
+---
+
+<BaseLayout
+  lang={lang}
+  title={title}
+  description={description}
+  enPath="/blog/"
+  dePath="/de/blog/"
+  activeNav="guides"
+  schemas={[
+    buildBreadcrumbSchema([
+      { name: 'Home', url: lang === 'de' ? '/de/' : '/' },
+      { name: lang === 'de' ? 'Guides' : 'Guides', url: lang === 'de' ? '/de/blog/' : '/blog/' },
+    ]),
+  ]}
+>
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href={lang === 'de' ? '/de/' : '/'}>Home</a>
+        <span>/</span>
+        <span>Guides</span>
+      </nav>
+      <p class="kicker">{lang === 'de' ? 'Wien Nightlife Redaktion' : 'Vienna Nightlife Editorial'}</p>
+      <h1 class="serif-title" style="font-size:clamp(32px,4.6vw,52px);">
+        {lang === 'de' ? 'Bar-Guides & Insider-Tipps für Wien' : 'Vienna Bar Guides & Insider Tips'}
+      </h1>
+      <p class="section-sub">{description}</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container" style="display:grid;gap:28px;">
+      <div class="venue-grid">
+        {guides.map((g) => (
+          <article class="panel-card" style="display:flex;flex-direction:column;gap:10px;">
+            <span class="kicker" style="margin:0;">{g.kicker[lang]} · {g.updatedAt}</span>
+            <h2 style="margin:0;font-size:21px;line-height:1.25;">
+              <a href={guidePath(g.enSlug, g.deSlug, lang)} style="text-decoration:none;">
+                {g.title[lang]}
+              </a>
+            </h2>
+            <p style="margin:0;font-size:14px;color:var(--muted);">{g.description[lang]}</p>
+            <a class="btn btn-dark btn-sm" href={guidePath(g.enSlug, g.deSlug, lang)} style="margin-top:auto;">
+              {lang === 'de' ? 'Guide öffnen →' : 'Read guide →'}
+            </a>
+          </article>
+        ))}
+      </div>
+
+      <AffiliateBlock lang={lang} />
+    </div>
+  </section>
+
+  <NewsletterBanner lang={lang} />
+</BaseLayout>

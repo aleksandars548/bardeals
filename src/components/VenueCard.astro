@@ -1,0 +1,157 @@
+---
+import { formatVerifiedDate, type Venue } from '../data/venues';
+import { ui, venuePath, type Lang } from '../lib/i18n';
+
+export interface Props {
+  venue: Venue;
+  lang: Lang;
+}
+
+const { venue, lang } = Astro.props;
+const t = ui[lang];
+const primaryDeal = venue.deals[0];
+const hasPhoto = Boolean(venue.image);
+const photoUrl = venue.image || '';
+const href = venuePath(venue.slug, lang);
+const mapsUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${venue.lat},${venue.lng}`)}`;
+
+const categoryEmoji: Record<string, string> = {
+  'Cocktail Bar': '🍸',
+  'Mexican Bar': '🌮',
+  'Rooftop Bar': '🌇',
+  'Sports Bar': '⚽',
+  'Irish Pub': '🍺',
+  'Late Night Pub': '🌙',
+  'Student Bar': '🥂',
+  Bar: '🍹',
+};
+const catIcon = categoryEmoji[venue.category] || '🍹';
+
+const allDays = new Set(venue.deals.flatMap((d) => d.days));
+const weekOrder = [1, 2, 3, 4, 5, 6, 0];
+const dayLetters =
+  lang === 'de' ? ['M', 'D', 'M', 'D', 'F', 'S', 'S'] : ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
+
+const lowestPrice = venue.deals
+  .map((d) => d.priceEur)
+  .filter((p): p is number => typeof p === 'number')
+  .sort((a, b) => a - b)[0];
+
+const has241 = venue.deals.some((d) => d.types.includes('two-for-one'));
+const priceBadge = has241
+  ? lang === 'de'
+    ? '1+1 Gratis'
+    : '2-for-1'
+  : lowestPrice !== undefined
+    ? `${lang === 'de' ? 'ab' : 'from'} €${lowestPrice.toFixed(lowestPrice % 1 === 0 ? 0 : 2).replace('.', lang === 'de' ? ',' : '.')}`
+    : null;
+
+const dealsPayload = JSON.stringify(
+  venue.deals.map((d) => ({
+    days: d.days,
+    from: d.from,
+    to: d.to,
+    text: d.text[lang],
+    types: d.types,
+  }))
+);
+
+const searchHaystack = [
+  venue.name,
+  venue.street,
+  venue.zip,
+  venue.districtLabel,
+  venue.category,
+  venue.categoryDe,
+  ...venue.tags[lang],
+  ...venue.deals.map((d) => d.text[lang]),
+]
+  .join(' ')
+  .toLowerCase();
+
+const allTypes = [...new Set(venue.deals.flatMap((d) => d.types))].join(',');
+const allDaysCsv = [...allDays].join(',');
+---
+
+<article
+  class={`venue-card ${venue.featuredPartner ? 'is-partner' : ''}`}
+  data-venue-card
+  data-slug={venue.slug}
+  data-name={venue.name}
+  data-zip={venue.zip}
+  data-lat={venue.lat}
+  data-lng={venue.lng}
+  data-types={allTypes}
+  data-days={allDaysCsv}
+  data-search={searchHaystack}
+  data-deals={dealsPayload}
+  data-url={href}
+  data-photo={photoUrl}
+  data-has-photo={hasPhoto ? '1' : '0'}
+  data-featured={venue.featuredPartner ? '1' : '0'}
+>
+  <a class={`venue-media ${hasPhoto ? '' : 'is-warm-card'}`} href={href} aria-label={venue.name}>
+    {hasPhoto ? (
+      <img src={photoUrl} alt={`${venue.name} — ${venue.zip} Vienna`} loading="lazy" decoding="async" />
+    ) : (
+      <div class="warm-card-art">
+        <span class="warm-card-icon" aria-hidden="true">{catIcon}</span>
+        <span class="warm-card-cat">{lang === 'de' ? venue.categoryDe : venue.category}</span>
+        <span class="warm-card-area">{venue.zip} · {venue.districtLabel}</span>
+      </div>
+    )}
+    <span class="status-pill" data-status-pill>
+      {primaryDeal ? `${primaryDeal.from}–${primaryDeal.to}` : 'Vienna'}
+    </span>
+    {venue.featuredPartner && (
+      <span class="partner-pill">{lang === 'de' ? '★ Top-Tipp' : '★ Featured'}</span>
+    )}
+    {priceBadge && <span class="price-badge">{priceBadge}</span>}
+  </a>
+
+  <div class="venue-body">
+    <div class="venue-title-row">
+      <h3><a href={href}>{venue.name}</a></h3>
+      <span class="distance-tag" data-distance-tag></span>
+    </div>
+
+    <p class="venue-subline">
+      {venue.zip} {venue.districtLabel} · {lang === 'de' ? venue.categoryDe : venue.category}
+    </p>
+
+    {primaryDeal && (
+      <p class="deal-highlight" data-deal-highlight>{primaryDeal.text[lang]}</p>
+    )}
+
+    <!-- Signature Happiest Hour 7-Day Availability Row -->
+    <div class="day-dots-row" aria-label={lang === 'de' ? 'Verfügbare Tage' : 'Available days'}>
+      {weekOrder.map((dayNum, idx) => (
+        <span
+          class={`day-dot ${allDays.has(dayNum) ? 'on' : ''}`}
+          data-day-dot={dayNum}
+          title={dayLetters[idx]}
+        >
+          {dayLetters[idx]}
+        </span>
+      ))}
+    </div>
+
+    {primaryDeal && (
+      <div class="deal-time-line" data-deal-schedule>
+        <span>◷</span>
+        <span>{primaryDeal.from} – {primaryDeal.to}</span>
+      </div>
+    )}
+
+    <p class="venue-verified">
+      ✓ {lang === 'de' ? 'Geprüft' : 'Last Verified'} {formatVerifiedDate(venue.lastVerified)}
+    </p>
+
+    <div class="venue-actions">
+      <a class="btn btn-primary btn-sm" href={href}>{t.viewBar} →</a>
+      <a class="btn btn-outline btn-sm" href={mapsUrl} target="_blank" rel="noopener noreferrer" aria-label={`Google Maps ${venue.name}`}>
+        📍
+      </a>
+    </div>
+  </div>
+</article>

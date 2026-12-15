@@ -1,0 +1,303 @@
+---
+import '../styles/global.css';
+import {
+  SITE_URL,
+  forBarsPath,
+  groupBookingPath,
+  legalPaths,
+  ui,
+  type Lang,
+} from '../lib/i18n';
+import { buildOrganizationSchema } from '../lib/seo';
+import ReportDealModal from '../components/ReportDealModal.astro';
+
+export interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+  enPath: string;
+  dePath: string;
+  activeNav?: 'deals' | 'bars' | 'groups' | 'guides' | 'for-bars';
+  ogImage?: string;
+  schemas?: Record<string, unknown>[];
+  loadLeaflet?: boolean;
+  noindex?: boolean;
+}
+
+const {
+  lang,
+  title,
+  description,
+  enPath,
+  dePath,
+  activeNav,
+  ogImage = '/assets/img/bars/hard-rock-cafe.webp',
+  schemas = [],
+  loadLeaflet = false,
+  noindex = false,
+} = Astro.props;
+
+const t = ui[lang];
+const currentPath = lang === 'de' ? dePath : enPath;
+const canonicalUrl = `${SITE_URL}${currentPath}`;
+const enFull = `${SITE_URL}${enPath}`;
+const deFull = `${SITE_URL}${dePath}`;
+const legal = legalPaths(lang);
+
+const homeHref = lang === 'de' ? '/de/' : '/';
+const barsHref = lang === 'de' ? '/de/bars/' : '/bars/';
+const groupsHref = groupBookingPath(lang);
+const guidesHref = lang === 'de' ? '/de/blog/' : '/blog/';
+const forBarsHref = forBarsPath(lang);
+
+const allSchemas = [buildOrganizationSchema(), ...schemas];
+---
+
+<!doctype html>
+<html lang={lang === 'de' ? 'de-AT' : 'en'}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex,follow" />}
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="alternate" hreflang="en" href={enFull} />
+    <link rel="alternate" hreflang="de-AT" href={deFull} />
+    <link rel="alternate" hreflang="x-default" href={enFull} />
+
+    <meta property="og:site_name" content={t.siteName} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={`${SITE_URL}${ogImage}`} />
+    <meta property="og:locale" content={lang === 'de' ? 'de_AT' : 'en_GB'} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" href="/favicon-48x48.png" sizes="48x48" type="image/png" />
+    <link rel="icon" href="/favicon-96x96.png" sizes="96x96" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,800;0,900;1,800&display=swap"
+      rel="stylesheet"
+    />
+
+    {loadLeaflet && (
+      <link
+        rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+        crossorigin=""
+      />
+    )}
+
+    {allSchemas.map((schema) => (
+      <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    ))}
+
+    <!-- Privacy-first, cookieless Cloudflare Web Analytics slot (uncomment with token) -->
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand-logo" href={homeHref} aria-label={t.siteName}>
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M8 22h8" />
+              <path d="M12 15v7" />
+              <path d="M5 3h14l-7 9-7-9z" />
+            </svg>
+          </span>
+          <span class="brand-wordmark">Bar<em>Deals</em></span>
+          <span class="brand-tld">.at</span>
+        </a>
+
+        <!-- Floating Happiest-Hour-style Segmented Search Pill -->
+        <div class="header-search-pill" role="search" aria-label={lang === 'de' ? 'Schnellsuche' : 'Quick deal finder'}>
+          <button type="button" class="pill-segment" data-jump-step="what">
+            <small>{lang === 'de' ? 'Was' : 'What'}</small>
+            {lang === 'de' ? 'Alle Deals' : 'All Specials'}
+          </button>
+          <button type="button" class="pill-segment" data-jump-step="where">
+            <small>{lang === 'de' ? 'Wo' : 'Where'}</small>
+            {lang === 'de' ? 'Wien' : 'Vienna'}
+          </button>
+          <button type="button" class="pill-segment" data-jump-step="when">
+            <small>{lang === 'de' ? 'Wann' : 'When'}</small>
+            {lang === 'de' ? 'Heute / Jetzt' : 'On Now'}
+          </button>
+          <button type="button" class="pill-search-btn" data-jump-step="results">
+            {lang === 'de' ? 'Suchen' : 'Search'}
+          </button>
+        </div>
+
+        <nav class="nav-desktop" aria-label={lang === 'de' ? 'Hauptnavigation' : 'Primary navigation'}>
+          <a href={homeHref} class={activeNav === 'deals' ? 'active' : ''}>{t.nav.deals}</a>
+          <a href={barsHref} class={activeNav === 'bars' ? 'active' : ''}>{t.nav.bars}</a>
+          <a href={groupsHref} class={activeNav === 'groups' ? 'active' : ''}>{t.nav.groups}</a>
+          <a href={guidesHref} class={activeNav === 'guides' ? 'active' : ''}>{t.nav.guides}</a>
+          <a href={forBarsHref} class={`nav-cta ${activeNav === 'for-bars' ? 'active' : ''}`}>{t.nav.forBars}</a>
+        </nav>
+
+        <div class="header-right">
+          <div class="lang-switch" aria-label={lang === 'de' ? 'Sprache wählen' : 'Select language'}>
+            <a href={enPath} class={lang === 'en' ? 'active' : ''} hreflang="en" lang="en">EN</a>
+            <a href={dePath} class={lang === 'de' ? 'active' : ''} hreflang="de-AT" lang="de">DE</a>
+          </div>
+          <button
+            class="mobile-menu-btn"
+            id="mobileMenuBtn"
+            type="button"
+            aria-label={lang === 'de' ? 'Menü öffnen' : 'Open menu'}
+            aria-expanded="false"
+            aria-controls="mobileDrawer"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Row 2 Search Pill (just like Happiest Hour mobile) -->
+      <div class="mobile-search-bar-row">
+        <div class="header-search-pill">
+          <button type="button" class="pill-segment" data-jump-step="what">{lang === 'de' ? 'Was' : 'What'}</button>
+          <button type="button" class="pill-segment" data-jump-step="where">{lang === 'de' ? 'Wo' : 'Where'}</button>
+          <button type="button" class="pill-segment" data-jump-step="when">{lang === 'de' ? 'Wann' : 'When'}</button>
+          <button type="button" class="pill-search-btn" data-jump-step="results">{lang === 'de' ? 'Deals' : 'Search'}</button>
+        </div>
+      </div>
+
+      <div class="mobile-drawer" id="mobileDrawer">
+        <div class="mobile-drawer-links">
+          <a href={homeHref} class={activeNav === 'deals' ? 'active' : ''}>{t.nav.deals}</a>
+          <a href={barsHref} class={activeNav === 'bars' ? 'active' : ''}>{t.nav.bars}</a>
+          <a href={groupsHref} class={activeNav === 'groups' ? 'active' : ''}>{t.nav.groups}</a>
+          <a href={guidesHref} class={activeNav === 'guides' ? 'active' : ''}>{t.nav.guides}</a>
+          <a href={forBarsHref} class={activeNav === 'for-bars' ? 'active' : ''}>{t.nav.forBars}</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-col">
+            <a class="brand-logo" href={homeHref} style="margin-bottom:12px;">
+              <span class="brand-mark" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M8 22h8" /><path d="M12 15v7" /><path d="M5 3h14l-7 9-7-9z" />
+                </svg>
+              </span>
+              <span class="brand-wordmark">Bar<em>Deals</em></span>
+              <span class="brand-tld">.at</span>
+            </a>
+            <p style="margin:0;color:#c3bfb9;font-size:13.5px;max-width:340px;">
+              {lang === 'de'
+                ? 'Österreichs Plattform für geprüfte Happy Hours, Cocktail-Deals, Bier-Specials und Gruppenbuchungen in Wien.'
+                : 'Austria’s home for verified happy hours, cocktail specials, beer deals and group bookings in Vienna.'}
+            </p>
+            <div style="margin-top:16px;">
+              <button type="button" class="btn btn-primary btn-sm" data-open-report>
+                + {t.reportDeal}
+              </button>
+            </div>
+          </div>
+
+          <div class="footer-col">
+            <h4>{lang === 'de' ? 'Entdecken' : 'Discover'}</h4>
+            <ul>
+              <li><a href={homeHref}>{t.nav.deals}</a></li>
+              <li><a href={barsHref}>{t.nav.bars}</a></li>
+              <li><a href={lang === 'de' ? '/de/wien/cocktail-happy-hour/' : '/vienna/cocktail-happy-hour/'}>Cocktail Happy Hours</a></li>
+              <li><a href={lang === 'de' ? '/de/wien/guenstig-trinken/' : '/vienna/cheap-drinks/'}>{lang === 'de' ? 'Günstig Trinken' : 'Cheap Drinks'}</a></li>
+              <li><a href={lang === 'de' ? '/de/wien/1-plus-1-drinks/' : '/vienna/two-for-one-drinks/'}>{lang === 'de' ? '1+1 Gratis Drinks' : '2-for-1 Drinks'}</a></li>
+              <li><a href={lang === 'de' ? '/de/wien/sportsbars/' : '/vienna/sports-bars/'}>{lang === 'de' ? 'Sportsbars Wien' : 'Sports Bars Vienna'}</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>{lang === 'de' ? 'Beliebte Bezirke' : 'Popular Districts'}</h4>
+            <ul>
+              <li><a href={lang === 'de' ? '/de/wien/bezirk/1010-innere-stadt/' : '/vienna/district/1010-innere-stadt/'}>1010 Innere Stadt</a></li>
+              <li><a href={lang === 'de' ? '/de/wien/bezirk/1070-neubau/' : '/vienna/district/1070-neubau/'}>1070 Neubau</a></li>
+              <li><a href={lang === 'de' ? '/de/wien/bezirk/1060-mariahilf/' : '/vienna/district/1060-mariahilf/'}>1060 Mariahilf</a></li>
+              <li><a href={lang === 'de' ? '/de/wien/bezirk/1040-wieden/' : '/vienna/district/1040-wieden/'}>1040 Wieden</a></li>
+              <li><a href={lang === 'de' ? '/de/wien/bezirk/1090-alsergrund/' : '/vienna/district/1090-alsergrund/'}>1090 Alsergrund</a></li>
+              <li><a href={lang === 'de' ? '/de/wien/bezirk/1150-westbahnhof/' : '/vienna/district/1150-westbahnhof/'}>1150 Westbahnhof</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>{lang === 'de' ? 'Partner & Rechtliches' : 'Partner & Legal'}</h4>
+            <ul>
+              <li><a href={groupsHref}>{t.nav.groups}</a></li>
+              <li><a href={forBarsHref}>{t.nav.forBars}</a></li>
+              <li><a href={guidesHref}>{t.nav.guides}</a></li>
+              <li><a href={legal.impressum}>Impressum</a></li>
+              <li><a href={legal.privacy}>{lang === 'de' ? 'Datenschutz' : 'Privacy Policy'}</a></li>
+              <li><a href="mailto:hello@bardeals.at">hello@bardeals.at</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span>{t.disclaimer}</span>
+          <span>© {new Date().getFullYear()} BarDeals.at · Map data © OpenStreetMap contributors</span>
+        </div>
+      </div>
+    </footer>
+
+    <ReportDealModal lang={lang} />
+
+    {loadLeaflet && (
+      <script
+        is:inline
+        src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+        crossorigin=""
+      ></script>
+    )}
+
+    <script is:inline>
+      (function () {
+        const btn = document.getElementById('mobileMenuBtn');
+        const drawer = document.getElementById('mobileDrawer');
+        if (btn && drawer) {
+          btn.addEventListener('click', function () {
+            const open = drawer.classList.toggle('open');
+            btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+          });
+        }
+
+        const homeUrl = document.documentElement.lang.startsWith('de') ? '/de/#live-deals' : '/#live-deals';
+        document.querySelectorAll('[data-jump-step]').forEach((el) => {
+          el.addEventListener('click', () => {
+            const target = document.getElementById('live-deals');
+            if (target) {
+              target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              if (el.dataset.jumpStep === 'what') {
+                document.getElementById('builderSearchInput')?.focus();
+              }
+            } else {
+              window.location.href = homeUrl;
+            }
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>

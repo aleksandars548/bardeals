@@ -1,0 +1,128 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import VenueCard from '../VenueCard.astro';
+import AffiliateBlock from '../AffiliateBlock.astro';
+import NewsletterBanner from '../NewsletterBanner.astro';
+import { getVenueBySlug } from '../../data/venues';
+import type { Guide } from '../../data/guides';
+import { SITE_URL, groupBookingPath, guidePath, type Lang } from '../../lib/i18n';
+import { buildBreadcrumbSchema, buildFaqSchema } from '../../lib/seo';
+
+export interface Props {
+  guide: Guide;
+  lang: Lang;
+}
+
+const { guide, lang } = Astro.props;
+const featuredVenues = guide.venueSlugs
+  .map((s) => getVenueBySlug(s))
+  .filter((v): v is NonNullable<typeof v> => Boolean(v));
+const pageUrl = `${SITE_URL}${guidePath(guide.enSlug, guide.deSlug, lang)}`;
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: guide.title[lang],
+  description: guide.description[lang],
+  dateModified: guide.updatedAt,
+  inLanguage: lang === 'de' ? 'de-AT' : 'en',
+  author: { '@type': 'Organization', name: 'BarDeals Austria' },
+  publisher: { '@type': 'Organization', name: 'BarDeals Austria' },
+  mainEntityOfPage: pageUrl,
+};
+---
+
+<BaseLayout
+  lang={lang}
+  title={guide.seoTitle[lang]}
+  description={guide.description[lang]}
+  enPath={guidePath(guide.enSlug, guide.deSlug, 'en')}
+  dePath={guidePath(guide.enSlug, guide.deSlug, 'de')}
+  activeNav="guides"
+  schemas={[
+    buildBreadcrumbSchema([
+      { name: 'Home', url: lang === 'de' ? '/de/' : '/' },
+      { name: 'Guides', url: lang === 'de' ? '/de/blog/' : '/blog/' },
+      { name: guide.title[lang], url: guidePath(guide.enSlug, guide.deSlug, lang) },
+    ]),
+    articleSchema,
+    buildFaqSchema(guide.faqs[lang]),
+  ]}
+>
+  <article>
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href={lang === 'de' ? '/de/' : '/'}>Home</a>
+          <span>/</span>
+          <a href={lang === 'de' ? '/de/blog/' : '/blog/'}>Guides</a>
+          <span>/</span>
+          <span>{guide.kicker[lang]}</span>
+        </nav>
+        <p class="kicker">{guide.kicker[lang]} · {lang === 'de' ? 'Aktualisiert' : 'Updated'} {guide.updatedAt}</p>
+        <h1 class="serif-title" style="font-size:clamp(32px,4.5vw,50px);max-width:860px;">
+          {guide.title[lang]}
+        </h1>
+        <p class="section-sub" style="max-width:760px;">{guide.intro[lang]}</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container" style="display:grid;gap:32px;">
+        <div>
+          <h2 class="serif-title" style="font-size:28px;margin-bottom:18px;">
+            {lang === 'de' ? 'Empfohlene Wiener Lokale (Live aus unserer Datenbank)' : 'Top Verified Venues (Live from Our Database)'}
+          </h2>
+          <div class="venue-grid">
+            {featuredVenues.map((v) => (
+              <VenueCard venue={v} lang={lang} />
+            ))}
+          </div>
+        </div>
+
+        <div class="prose">
+          {guide.sections[lang].map((sec) => (
+            <section>
+              <h2>{sec.heading}</h2>
+              <p>{sec.body}</p>
+            </section>
+          ))}
+        </div>
+
+        <AffiliateBlock lang={lang} />
+
+        <div class="cta-banner warm">
+          <div>
+            <h2 class="serif-title" style="font-size:26px;">
+              {lang === 'de' ? 'Mit einer Gruppe ab 10 Personen unterwegs?' : 'Going out with 10+ friends or colleagues?'}
+            </h2>
+            <p style="margin:8px 0 0;color:var(--ink-2);">
+              {lang === 'de'
+                ? 'Nutze unseren kostenlosen Gruppen-Concierge und erhalte passende Bar-Angebote in Wien.'
+                : 'Use our free Vienna Group Booking Concierge to reserve areas and drink packages effortlessly.'}
+            </p>
+          </div>
+          <div style="display:flex;justify-content:flex-end;">
+            <a class="btn btn-orange" href={groupBookingPath(lang)}>
+              {lang === 'de' ? 'Gruppe anfragen →' : 'Request group booking →'}
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h2 class="serif-title" style="font-size:26px;margin-bottom:14px;">FAQ</h2>
+          <div class="faq-list">
+            {guide.faqs[lang].map((f) => (
+              <details open>
+                <summary>{f.q}</summary>
+                <p>{f.a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  </article>
+
+  <NewsletterBanner lang={lang} />
+</BaseLayout>

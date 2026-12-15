@@ -1,0 +1,99 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import DealExplorer from '../DealExplorer.astro';
+import NewsletterBanner from '../NewsletterBanner.astro';
+import AffiliateBlock from '../AffiliateBlock.astro';
+import { getVenuesByZip } from '../../data/venues';
+import { districts, type District } from '../../data/districts';
+import { districtPath, type Lang } from '../../lib/i18n';
+import { buildBreadcrumbSchema, buildFaqSchema, buildItemListSchema } from '../../lib/seo';
+
+export interface Props {
+  district: District;
+  lang: Lang;
+}
+
+const { district, lang } = Astro.props;
+const districtVenues = getVenuesByZip(district.zip);
+const faqs = district.faqs[lang];
+const otherDistricts = districts.filter((d) => d.slug !== district.slug).slice(0, 6);
+---
+
+<BaseLayout
+  lang={lang}
+  title={district.seoTitle[lang]}
+  description={district.seoDescription[lang]}
+  enPath={districtPath(district.slug, 'en')}
+  dePath={districtPath(district.slug, 'de')}
+  activeNav="deals"
+  loadLeaflet={true}
+  schemas={[
+    buildBreadcrumbSchema([
+      { name: 'Home', url: lang === 'de' ? '/de/' : '/' },
+      { name: `${district.zip} ${district.name}`, url: districtPath(district.slug, lang) },
+    ]),
+    buildItemListSchema(district.seoTitle[lang], districtVenues, lang),
+    buildFaqSchema(faqs),
+  ]}
+>
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href={lang === 'de' ? '/de/' : '/'}>Home</a>
+        <span>/</span>
+        <span>{district.zip} {district.name}</span>
+      </nav>
+      <p class="kicker">Vienna {district.zip} · {district.transit}</p>
+      <h1 class="serif-title" style="font-size:clamp(32px,4.6vw,52px);">
+        {lang === 'de'
+          ? `Happy Hour & Bar-Deals in ${district.zip} ${district.name}`
+          : `Happy Hour & Bar Deals in ${district.zip} ${district.name}`}
+      </h1>
+      <p class="section-sub" style="max-width:740px;">{district.intro[lang]}</p>
+    </div>
+  </section>
+
+  <DealExplorer venues={districtVenues} lang={lang} showDistrictFilter={false} defaultMode="all" />
+
+  <section class="section section-border">
+    <div class="container" style="display:grid;gap:28px;">
+      <div>
+        <h2 class="serif-title" style="font-size:28px;margin-bottom:14px;">
+          {lang === 'de' ? `Häufige Fragen zu Bars in ${district.zip}` : `FAQ: Happy Hours in ${district.zip} ${district.name}`}
+        </h2>
+        <div class="faq-list">
+          {faqs.map((f) => (
+            <details open>
+              <summary>{f.q}</summary>
+              <p>{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+
+      <AffiliateBlock lang={lang} query={`vienna nightlife tour ${district.name}`} />
+
+      <div>
+        <h2 class="serif-title" style="font-size:26px;margin-bottom:14px;">
+          {lang === 'de' ? 'Weitere Bezirke in Wien entdecken' : 'Explore Other Vienna Districts'}
+        </h2>
+        <div class="district-grid">
+          {otherDistricts.map((od) => (
+            <a class="district-card" href={districtPath(od.slug, lang)}>
+              <div class="district-card-thumb">
+                <img src={od.image} alt={`${od.zip} ${od.name}`} loading="lazy" decoding="async" />
+              </div>
+              <div>
+                <span class="district-zip">{od.zip} WIEN</span>
+                <h3>{od.name}</h3>
+                <p>{od.areaNote[lang]}</p>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <NewsletterBanner lang={lang} />
+</BaseLayout>

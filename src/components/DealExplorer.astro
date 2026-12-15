@@ -1,0 +1,471 @@
+---
+import type { Venue } from '../data/venues';
+import { districts } from '../data/districts';
+import { ui, type Lang } from '../lib/i18n';
+import VenueCard from './VenueCard.astro';
+
+export interface Props {
+  venues: Venue[];
+  lang: Lang;
+  showDistrictFilter?: boolean;
+  defaultMode?: 'all' | 'now';
+}
+
+const { venues, lang, showDistrictFilter = true, defaultMode = 'all' } = Astro.props;
+const t = ui[lang];
+const orderedVenues = [...venues].sort(
+  (a, b) =>
+    Number(Boolean(b.image)) - Number(Boolean(a.image)) ||
+    Number(Boolean(b.featuredPartner)) - Number(Boolean(a.featuredPartner))
+);
+
+const dealTypes = [
+  { id: 'all', label: lang === 'de' ? '✨ Alle Specials' : '✨ All Specials' },
+  { id: 'cocktails', label: lang === 'de' ? '🍸 Cocktails' : '🍸 Cocktails' },
+  { id: 'beer', label: lang === 'de' ? '🍺 Bier & Spritzer' : '🍺 Beer & Spritzer' },
+  { id: 'two-for-one', label: lang === 'de' ? '🥂 1+1 Gratis' : '🥂 2-for-1' },
+  { id: 'student', label: lang === 'de' ? '🎓 Günstig / Studi' : '🎓 Cheap & Student' },
+  { id: 'food', label: lang === 'de' ? '🍔 Food & Drinks' : '🍔 Food + Drink' },
+  { id: 'shots', label: lang === 'de' ? '🥃 Shots & Gruppen' : '🥃 Shots & Groups' },
+  { id: 'late-night', label: lang === 'de' ? '🌙 Late Night' : '🌙 Late Night' },
+];
+
+const whenButtons = [
+  { id: 'now', label: lang === 'de' ? '● Jetzt aktiv' : '● On now' },
+  { id: 'all', label: lang === 'de' ? 'Alle Tage' : 'All days' },
+  { id: 'day-1', label: lang === 'de' ? 'Mo' : 'Mon' },
+  { id: 'day-2', label: lang === 'de' ? 'Di' : 'Tue' },
+  { id: 'day-3', label: lang === 'de' ? 'Mi' : 'Wed' },
+  { id: 'day-4', label: lang === 'de' ? 'Do' : 'Thu' },
+  { id: 'day-5', label: lang === 'de' ? 'Fr' : 'Fri' },
+  { id: 'day-6', label: lang === 'de' ? 'Sa' : 'Sat' },
+  { id: 'day-0', label: lang === 'de' ? 'So' : 'Sun' },
+];
+---
+
+<section class="section section-alt" id="live-deals" data-explorer-root data-lang={lang} data-default-mode={defaultMode}>
+  <div class="container">
+    <!-- Inline 3-Step Happiest Hour Search Builder -->
+    <div class="builder-shell">
+      <!-- Step 1: WHAT -->
+      <div>
+        <div class="builder-row-head">
+          <div class="builder-step-label">
+            <span class="builder-step-num">1</span>
+            <span>{lang === 'de' ? 'Was suchst du?' : 'What are you in the mood for?'}</span>
+          </div>
+          <div class="builder-search-input-wrap">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>
+            <input
+              id="builderSearchInput"
+              class="builder-search-input"
+              type="search"
+              autocomplete="off"
+              placeholder={lang === 'de' ? 'Bar, Drink oder Bezirk eintippen…' : 'Type a bar, drink or area…'}
+              aria-label={lang === 'de' ? 'Bar oder Deal suchen' : 'Search bar or deal'}
+            />
+          </div>
+        </div>
+
+        <div class="chip-row" role="group" aria-label={lang === 'de' ? 'Kategorien' : 'Deal categories'}>
+          {dealTypes.map((dt, idx) => (
+            <button type="button" class={`chip ${idx === 0 ? 'active' : ''}`} data-type-btn={dt.id}>
+              {dt.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <!-- Step 2: WHERE (Photo-Backed Vienna Suburb Cards!) -->
+      {showDistrictFilter && (
+        <div>
+          <div class="builder-row-head">
+            <div class="builder-step-label">
+              <span class="builder-step-num">2</span>
+              <span>{lang === 'de' ? 'Wo in Wien?' : 'Where in Vienna?'}</span>
+            </div>
+            <div class="chip-row">
+              <button type="button" class="btn btn-outline btn-sm" id="explorerNearMeBtn">
+                📍 {lang === 'de' ? 'In meiner Nähe' : 'Nearest to me'}
+              </button>
+              <button type="button" class="chip active" data-zip-btn="all">
+                {lang === 'de' ? 'Ganz Wien' : 'All Vienna'}
+              </button>
+            </div>
+          </div>
+
+          <div class="suburb-photo-strip" role="group" aria-label={lang === 'de' ? 'Wiener Bezirke' : 'Vienna districts'}>
+            {districts.map((d) => {
+              const count = venues.filter((v) => v.zip === d.zip).length;
+              return (
+                <button type="button" class="suburb-tile" data-zip-btn={d.zip}>
+                  <div class="suburb-thumb">
+                    <img src={d.image} alt={`${d.zip} ${d.name} Vienna bars`} loading="lazy" decoding="async" />
+                    <span class="suburb-count-badge">{count}</span>
+                  </div>
+                  <strong>{d.name}</strong>
+                  <span>{d.zip} Wien</span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
+      <!-- Step 3: WHEN (On Now + Mo–Su Day Picker!) -->
+      <div>
+        <div class="builder-row-head" style="margin-bottom:8px;">
+          <div class="builder-step-label">
+            <span class="builder-step-num">{showDistrictFilter ? '3' : '2'}</span>
+            <span>{lang === 'de' ? 'Wann möchtest du gehen?' : 'When are you heading out?'}</span>
+          </div>
+        </div>
+
+        <div class="chip-row" role="group" aria-label={lang === 'de' ? 'Tag und Zeit' : 'Day and time'}>
+          {whenButtons.map((w) => (
+            <button
+              type="button"
+              class={`chip ${w.id === defaultMode ? 'active' : ''}`}
+              data-when-btn={w.id}
+            >
+              {w.label}
+            </button>
+          ))}
+        </div>
+      </div>
+    </div>
+
+    <!-- Results Header + Map Toggle -->
+    <div class="results-bar">
+      <div class="results-count" id="explorerStatus">
+        {lang === 'de'
+          ? `Zeige ${venues.length} geprüfte Bar-Deals in Wien`
+          : `Showing ${venues.length} verified Vienna bar deals`}
+      </div>
+
+      <div class="view-toggle" role="group" aria-label={lang === 'de' ? 'Ansicht wechseln' : 'Switch view'}>
+        <button type="button" class="active" data-view-btn="list">☰ {t.listView}</button>
+        <button type="button" data-view-btn="map">🗺 {t.mapView}</button>
+      </div>
+    </div>
+
+    <div class="map-panel" id="dealsMapPanel" aria-label={lang === 'de' ? 'Interaktive Bar-Karte Wien' : 'Interactive Vienna Bar Map'}>
+      <div id="dealsMap"></div>
+    </div>
+
+    <div class="venue-grid" id="explorerGrid">
+      {orderedVenues.map((venue) => (
+        <VenueCard venue={venue} lang={lang} />
+      ))}
+    </div>
+
+    <div id="explorerEmpty" style="display:none;text-align:center;padding:42px 24px;background:#fff;border:2px dashed var(--border-strong);border-radius:20px;margin-top:16px;">
+      <strong style="font-size:18px;">
+        {lang === 'de' ? 'Keine passenden Deals für diese Auswahl.' : 'No deals match this exact filter yet.'}
+      </strong>
+      <p style="margin:8px 0 18px;color:var(--muted);font-size:14px;">
+        {lang === 'de'
+          ? 'Wechsle auf „Alle Tage“ oder „Ganz Wien“, um alle aktuellen Happy Hours zu sehen.'
+          : 'Try switching to "All days" or "All Vienna" to see every verified happy hour.'}
+      </p>
+      <button type="button" class="btn btn-primary btn-sm" id="explorerResetBtn">
+        {lang === 'de' ? 'Filter zurücksetzen' : 'Reset filters'}
+      </button>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  (function () {
+    const root = document.querySelector('[data-explorer-root]');
+    if (!root) return;
+
+    const lang = root.dataset.lang || 'en';
+    let whenMode = root.dataset.defaultMode || 'all';
+    let typeFilter = 'all';
+    let zipFilter = 'all';
+    let searchQuery = '';
+    let userLoc = null;
+    let viewMode = 'list';
+    let mapInstance = null;
+    let markerLayer = null;
+
+    const cards = Array.from(root.querySelectorAll('[data-venue-card]'));
+    const grid = document.getElementById('explorerGrid');
+    const statusEl = document.getElementById('explorerStatus');
+    const emptyEl = document.getElementById('explorerEmpty');
+    const mapPanel = document.getElementById('dealsMapPanel');
+    const searchInput = document.getElementById('builderSearchInput');
+    const nearBtn = document.getElementById('explorerNearMeBtn');
+    const heroNearBtn = document.getElementById('heroNearMeBtn');
+
+    function viennaClock() {
+      const parts = new Intl.DateTimeFormat('en-GB', {
+        timeZone: 'Europe/Vienna',
+        weekday: 'short',
+        hour: '2-digit',
+        minute: '2-digit',
+        hourCycle: 'h23',
+      }).formatToParts(new Date());
+      const get = (t) => parts.find((p) => p.type === t)?.value;
+      const dayMap = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+      return {
+        day: dayMap[get('weekday')] ?? 0,
+        minutes: Number(get('hour')) * 60 + Number(get('minute')),
+      };
+    }
+
+    function toMin(hhmm) {
+      const [h, m] = String(hhmm).split(':').map(Number);
+      return h * 60 + m;
+    }
+
+    function isDealOpen(deal, clock) {
+      const from = toMin(deal.from);
+      const to = toMin(deal.to);
+      if (from <= to) return deal.days.includes(clock.day) && clock.minutes >= from && clock.minutes <= to;
+      const prev = (clock.day + 6) % 7;
+      return (deal.days.includes(clock.day) && clock.minutes >= from) || (deal.days.includes(prev) && clock.minutes <= to);
+    }
+
+    function distKm(a, b) {
+      const rad = (v) => (v * Math.PI) / 180;
+      const dLat = rad(b.lat - a.lat);
+      const dLng = rad(b.lng - a.lng);
+      const x =
+        Math.sin(dLat / 2) ** 2 +
+        Math.cos(rad(a.lat)) * Math.cos(rad(b.lat)) * Math.sin(dLng / 2) ** 2;
+      return 6371 * 2 * Math.atan2(Math.sqrt(x), Math.sqrt(1 - x));
+    }
+
+    function formatDist(km) {
+      if (km < 1) return Math.max(50, Math.round((km * 1000) / 50) * 50) + ' m';
+      return km.toFixed(1) + ' km';
+    }
+
+    function parseDeals(card) {
+      try {
+        return JSON.parse(card.dataset.deals || '[]');
+      } catch {
+        return [];
+      }
+    }
+
+    function updateMap(visibleItems) {
+      if (viewMode !== 'map' || typeof L === 'undefined') return;
+      if (!mapInstance) {
+        mapInstance = L.map('dealsMap', { scrollWheelZoom: false }).setView([48.204, 16.368], 13);
+        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+          attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors',
+          maxZoom: 19,
+        }).addTo(mapInstance);
+        markerLayer = L.layerGroup().addTo(mapInstance);
+      }
+      markerLayer.clearLayers();
+      const bounds = [];
+
+      visibleItems.forEach((item) => {
+        const bg = item.open ? '#148042' : '#f6891f';
+        const icon = L.divIcon({
+          className: 'bd-map-pin',
+          html: `<div style="width:18px;height:18px;border-radius:50%;background:${bg};border:3px solid #fff;box-shadow:0 3px 10px rgba(0,0,0,0.38);"></div>`,
+          iconSize: [18, 18],
+          iconAnchor: [9, 9],
+        });
+        const badge = item.open
+          ? `<span style="display:inline-block;background:#148042;color:#fff;font-size:10px;font-weight:800;padding:2px 8px;border-radius:99px;margin-bottom:5px;">${lang === 'de' ? 'JETZT AKTIV' : 'ON NOW'}</span><br/>`
+          : '';
+        const photoHtml = item.photo
+          ? `<img src="${item.photo}" alt="" style="width:100%;height:96px;object-fit:cover;border-radius:8px;margin-bottom:8px;" />`
+          : '';
+        const popup = `
+          <div style="font-family:Montserrat,sans-serif;width:210px;">
+            ${photoHtml}
+            ${badge}
+            <strong style="font-size:14px;display:block;color:#161514;">${item.name}</strong>
+            <div style="color:#e06a0e;font-weight:700;font-size:12px;margin:4px 0 9px;line-height:1.35;">${item.offer}</div>
+            <a href="${item.url}" style="display:inline-block;background:#f7b319;color:#fff;text-decoration:none;font-size:12px;font-weight:700;padding:6px 12px;border-radius:999px;">${lang === 'de' ? 'Deals ansehen →' : 'View Deals →'}</a>
+          </div>
+        `;
+        L.marker([item.lat, item.lng], { icon }).bindPopup(popup).addTo(markerLayer);
+        bounds.push([item.lat, item.lng]);
+      });
+
+      setTimeout(() => {
+        mapInstance.invalidateSize();
+        if (bounds.length > 1) mapInstance.fitBounds(bounds, { padding: [36, 36], maxZoom: 14 });
+        else if (bounds.length === 1) mapInstance.setView(bounds[0], 15);
+      }, 60);
+    }
+
+    function render() {
+      const clock = viennaClock();
+      const targetDay = whenMode.startsWith('day-') ? Number(whenMode.replace('day-', '')) : null;
+
+      const evaluated = cards.map((card) => {
+        const deals = parseDeals(card);
+        const openDeal = deals.find((d) => isDealOpen(d, clock));
+        const dayDeal = targetDay !== null ? deals.find((d) => d.days.includes(targetDay)) : null;
+        const todayDeal = deals.find((d) => d.days.includes(clock.day));
+        const activeDeal = openDeal || dayDeal || todayDeal || deals[0];
+
+        const lat = Number(card.dataset.lat);
+        const lng = Number(card.dataset.lng);
+        const km = userLoc ? distKm(userLoc, { lat, lng }) : null;
+
+        // Highlight today's dot on the M T W T F S S row
+        card.querySelectorAll('[data-day-dot]').forEach((dot) => {
+          dot.classList.toggle('today', Number(dot.dataset.dayDot) === clock.day);
+        });
+
+        const pill = card.querySelector('[data-status-pill]');
+        if (pill && activeDeal) {
+          if (openDeal) {
+            pill.textContent = lang === 'de' ? '● JETZT AKTIV' : '● ON NOW';
+            pill.classList.add('open');
+          } else if (todayDeal) {
+            pill.textContent = (lang === 'de' ? 'HEUTE ' : 'TODAY ') + todayDeal.from;
+            pill.classList.remove('open');
+          } else {
+            pill.textContent = activeDeal.from + '–' + activeDeal.to;
+            pill.classList.remove('open');
+          }
+        }
+
+        const distTag = card.querySelector('[data-distance-tag]');
+        if (distTag) distTag.textContent = km != null ? '📍 ' + formatDist(km) : '';
+
+        const types = (card.dataset.types || '').split(',');
+        const matchesType = typeFilter === 'all' || types.includes(typeFilter);
+        const matchesZip = zipFilter === 'all' || card.dataset.zip === zipFilter;
+        const matchesSearch = !searchQuery || (card.dataset.search || '').includes(searchQuery);
+        let matchesWhen = true;
+        if (whenMode === 'now') matchesWhen = Boolean(openDeal);
+        else if (targetDay !== null) matchesWhen = Boolean(dayDeal);
+
+        return {
+          card,
+          name: card.dataset.name || '',
+          url: card.dataset.url || '#',
+          photo: card.dataset.photo || '',
+          lat,
+          lng,
+          offer: activeDeal?.text || '',
+          open: Boolean(openDeal),
+          hasPhoto: card.dataset.hasPhoto === '1',
+          featured: card.dataset.featured === '1',
+          km,
+          visible: matchesType && matchesZip && matchesSearch && matchesWhen,
+        };
+      });
+
+      evaluated.sort((a, b) => {
+        if (a.open !== b.open) return a.open ? -1 : 1;
+        if (userLoc && a.km !== b.km) return (a.km ?? 999) - (b.km ?? 999);
+        if (a.hasPhoto !== b.hasPhoto) return a.hasPhoto ? -1 : 1;
+        if (a.featured !== b.featured) return a.featured ? -1 : 1;
+        return a.name.localeCompare(b.name, lang);
+      });
+
+      const visible = [];
+      evaluated.forEach((item) => {
+        item.card.style.display = item.visible ? '' : 'none';
+        grid.appendChild(item.card);
+        if (item.visible) visible.push(item);
+      });
+
+      emptyEl.style.display = visible.length === 0 ? 'block' : 'none';
+      const locNote = userLoc ? (lang === 'de' ? ' · nach Nähe sortiert' : ' · sorted by nearest') : '';
+      statusEl.innerHTML =
+        lang === 'de'
+          ? `<span>${visible.length}</span> passende Bar-Deals in Wien${locNote}`
+          : `<span>${visible.length}</span> matching bar deals in Vienna${locNote}`;
+
+      updateMap(visible);
+    }
+
+    root.querySelectorAll('[data-when-btn]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        whenMode = btn.dataset.whenBtn;
+        root.querySelectorAll('[data-when-btn]').forEach((b) => b.classList.toggle('active', b === btn));
+        render();
+      });
+    });
+
+    root.querySelectorAll('[data-type-btn]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        typeFilter = btn.dataset.typeBtn;
+        root.querySelectorAll('[data-type-btn]').forEach((b) => b.classList.toggle('active', b === btn));
+        render();
+      });
+    });
+
+    root.querySelectorAll('[data-zip-btn]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        zipFilter = btn.dataset.zipBtn;
+        root.querySelectorAll('[data-zip-btn]').forEach((b) => b.classList.toggle('active', b.dataset.zipBtn === zipFilter));
+        render();
+      });
+    });
+
+    root.querySelectorAll('[data-view-btn]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        viewMode = btn.dataset.viewBtn;
+        root.querySelectorAll('[data-view-btn]').forEach((b) => b.classList.toggle('active', b === btn));
+        mapPanel.classList.toggle('visible', viewMode === 'map');
+        render();
+      });
+    });
+
+    if (searchInput) {
+      searchInput.addEventListener('input', (e) => {
+        searchQuery = String(e.target.value || '').trim().toLowerCase();
+        render();
+      });
+    }
+
+    function requestLocation(triggerBtn) {
+      if (!navigator.geolocation) return;
+      const original = triggerBtn.textContent;
+      triggerBtn.disabled = true;
+      triggerBtn.textContent = lang === 'de' ? 'Suche Standort…' : 'Finding you…';
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          userLoc = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+          triggerBtn.disabled = false;
+          triggerBtn.textContent = lang === 'de' ? '✓ Nächste zuerst' : '✓ Nearest first';
+          render();
+          root.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        },
+        () => {
+          triggerBtn.disabled = false;
+          triggerBtn.textContent = original;
+        },
+        { enableHighAccuracy: false, timeout: 8000, maximumAge: 300000 }
+      );
+    }
+
+    if (nearBtn) nearBtn.addEventListener('click', () => requestLocation(nearBtn));
+    if (heroNearBtn) heroNearBtn.addEventListener('click', () => requestLocation(heroNearBtn));
+
+    const resetBtn = document.getElementById('explorerResetBtn');
+    if (resetBtn) {
+      resetBtn.addEventListener('click', () => {
+        whenMode = 'all';
+        typeFilter = 'all';
+        zipFilter = 'all';
+        searchQuery = '';
+        if (searchInput) searchInput.value = '';
+        root.querySelectorAll('[data-when-btn]').forEach((b) => b.classList.toggle('active', b.dataset.whenBtn === 'all'));
+        root.querySelectorAll('[data-type-btn]').forEach((b) => b.classList.toggle('active', b.dataset.typeBtn === 'all'));
+        root.querySelectorAll('[data-zip-btn]').forEach((b) => b.classList.toggle('active', b.dataset.zipBtn === 'all'));
+        render();
+      });
+    }
+
+    render();
+  })();
+</script>

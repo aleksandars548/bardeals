@@ -1,0 +1,89 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import DealExplorer from '../DealExplorer.astro';
+import AffiliateBlock from '../AffiliateBlock.astro';
+import NewsletterBanner from '../NewsletterBanner.astro';
+import { venues } from '../../data/venues';
+import { categories, type CategoryPage } from '../../data/categories';
+import { categoryPath, type Lang } from '../../lib/i18n';
+import { buildBreadcrumbSchema, buildFaqSchema, buildItemListSchema } from '../../lib/seo';
+
+export interface Props {
+  category: CategoryPage;
+  lang: Lang;
+}
+
+const { category, lang } = Astro.props;
+const matched = venues.filter(category.filter);
+const otherCats = categories.filter((c) => c.id !== category.id);
+const faqs = category.faqs[lang];
+---
+
+<BaseLayout
+  lang={lang}
+  title={category.seoTitle[lang]}
+  description={category.seoDescription[lang]}
+  enPath={categoryPath(category.enSlug, category.deSlug, 'en')}
+  dePath={categoryPath(category.enSlug, category.deSlug, 'de')}
+  activeNav="deals"
+  loadLeaflet={true}
+  schemas={[
+    buildBreadcrumbSchema([
+      { name: 'Home', url: lang === 'de' ? '/de/' : '/' },
+      { name: category.name[lang], url: categoryPath(category.enSlug, category.deSlug, lang) },
+    ]),
+    buildItemListSchema(category.name[lang], matched, lang),
+    buildFaqSchema(faqs),
+  ]}
+>
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href={lang === 'de' ? '/de/' : '/'}>Home</a>
+        <span>/</span>
+        <span>{category.shortLabel[lang]}</span>
+      </nav>
+      <p class="kicker">{lang === 'de' ? 'Wien Deal-Kategorie' : 'Vienna Deal Category'}</p>
+      <h1 class="serif-title" style="font-size:clamp(32px,4.6vw,52px);">{category.name[lang]}</h1>
+      <p class="section-sub" style="max-width:740px;">{category.intro[lang]}</p>
+    </div>
+  </section>
+
+  <DealExplorer venues={matched} lang={lang} showDistrictFilter={true} defaultMode="all" />
+
+  <section class="section section-border">
+    <div class="container" style="display:grid;gap:28px;">
+      <div>
+        <h2 class="serif-title" style="font-size:28px;margin-bottom:14px;">
+          {lang === 'de' ? `Häufige Fragen: ${category.shortLabel.de}` : `FAQ: ${category.name.en}`}
+        </h2>
+        <div class="faq-list">
+          {faqs.map((f) => (
+            <details open>
+              <summary>{f.q}</summary>
+              <p>{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+
+      <AffiliateBlock lang={lang} query={category.affiliateQuery} />
+
+      <div>
+        <h2 class="serif-title" style="font-size:26px;margin-bottom:14px;">
+          {lang === 'de' ? 'Weitere Kategorien in Wien' : 'More Vienna Deal Categories'}
+        </h2>
+        <div class="category-strip">
+          {otherCats.map((c) => (
+            <a class="category-tile" href={categoryPath(c.enSlug, c.deSlug, lang)}>
+              <strong>{c.shortLabel[lang]}</strong>
+              <span>{c.name[lang]}</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <NewsletterBanner lang={lang} />
+</BaseLayout>

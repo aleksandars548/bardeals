@@ -1,0 +1,17 @@
+---
+import CategoryView from '../../components/pages/CategoryView.astro';
+import { categories, type CategoryPage } from '../../data/categories';
+
+export function getStaticPaths() {
+  return categories.map((category) => ({
+    params: { category: category.enSlug },
+    props: { category },
+  }));
+}
+
+interface Props {
+  category: CategoryPage;
+}
+const { category } = Astro.props;
+---
+<CategoryView category={category} lang="en" />

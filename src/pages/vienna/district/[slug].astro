@@ -1,0 +1,17 @@
+---
+import DistrictView from '../../../components/pages/DistrictView.astro';
+import { districts, type District } from '../../../data/districts';
+
+export function getStaticPaths() {
+  return districts.map((district) => ({
+    params: { slug: district.slug },
+    props: { district },
+  }));
+}
+
+interface Props {
+  district: District;
+}
+const { district } = Astro.props;
+---
+<DistrictView district={district} lang="en" />

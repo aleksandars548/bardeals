@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  lang="en"
+  title="Page Not Found | BarDeals.at"
+  description="The page you requested could not be found."
+  enPath="/"
+  dePath="/de/"
+  noindex={true}
+>
+  <section class="section" style="text-align:center;padding-block:80px;">
+    <div class="container">
+      <p class="kicker">404</p>
+      <h1 class="serif-title" style="font-size:clamp(34px,5vw,52px);">
+        Last call — this page doesn’t exist
+      </h1>
+      <p style="margin:14px auto 24px;max-width:520px;color:var(--muted);">
+        Head back to today’s verified Vienna happy hours and bar deals.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="/">View Vienna Deals (EN)</a>
+        <a class="btn btn-outline" href="/de/">Wiener Deals ansehen (DE)</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

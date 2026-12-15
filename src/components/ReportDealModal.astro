@@ -1,0 +1,104 @@
+---
+import { FORM_ENDPOINT, type Lang } from '../lib/i18n';
+
+export interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+---
+
+<div class="modal-backdrop" id="reportDealModal" role="dialog" aria-modal="true" aria-labelledby="reportModalTitle">
+  <div class="modal-card">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;">
+      <h2 id="reportModalTitle" class="serif-title" style="font-size:24px;">
+        {lang === 'de' ? 'Deal melden oder vorschlagen' : 'Report or Submit a Deal'}
+      </h2>
+      <button type="button" class="btn btn-outline btn-sm" id="closeReportModal" aria-label="Close">✕</button>
+    </div>
+
+    <p style="margin:0 0 16px;font-size:14px;color:var(--muted);">
+      {lang === 'de'
+        ? 'Hat sich eine Happy Hour geändert oder kennst du einen starken Deal in Wien? Sag uns kurz Bescheid — wir prüfen jede Meldung.'
+        : 'Has a happy hour time or price changed, or do you know a great Vienna bar deal? Let us know and we will verify it.'}
+    </p>
+
+    <form class="form-grid" id="reportDealForm" data-endpoint={FORM_ENDPOINT}>
+      <input type="hidden" name="lead_type" value="Community Deal Report" />
+      <input type="hidden" name="lang" value={lang} />
+      <div class="form-status" id="reportFormStatus"></div>
+
+      <div class="field">
+        <label for="rep_venue">{lang === 'de' ? 'Name der Bar *' : 'Bar name *'}</label>
+        <input id="rep_venue" name="venue_name" type="text" required placeholder="e.g. Santos Wieden / Travelshack" />
+      </div>
+
+      <div class="field">
+        <label for="rep_type">{lang === 'de' ? 'Art der Meldung *' : 'Type *'}</label>
+        <select id="rep_type" name="listing_request" required>
+          <option value="New deal tip">{lang === 'de' ? 'Neuen Bar-Deal vorschlagen' : 'Submit a new bar deal'}</option>
+          <option value="Outdated deal">{lang === 'de' ? 'Preis oder Uhrzeit veraltet' : 'Report outdated price / time'}</option>
+          <option value="Bar closed">{lang === 'de' ? 'Lokal dauerhaft geschlossen' : 'Venue permanently closed'}</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="rep_details">{lang === 'de' ? 'Details (Tage, Uhrzeit, Preis) *' : 'Details (days, time, price) *'}</label>
+        <textarea id="rep_details" name="current_deals" required placeholder={lang === 'de' ? 'z. B. Mo–Fr 17:00–19:00, alle Cocktails €7,50' : 'e.g. Mon–Fri 17:00–19:00, all cocktails €7.50'}></textarea>
+      </div>
+
+      <div class="field">
+        <label for="rep_email">{lang === 'de' ? 'Deine E-Mail (optional)' : 'Your email (optional)'}</label>
+        <input id="rep_email" name="email" type="email" placeholder="optional@email.at" />
+      </div>
+
+      <button type="submit" class="btn btn-primary">
+        {lang === 'de' ? 'Meldung senden' : 'Send Update'}
+      </button>
+    </form>
+  </div>
+</div>
+
+<script is:inline>
+  (function () {
+    const modal = document.getElementById('reportDealModal');
+    const closeBtn = document.getElementById('closeReportModal');
+    const form = document.getElementById('reportDealForm');
+    const status = document.getElementById('reportFormStatus');
+    const venueInput = document.getElementById('rep_venue');
+    if (!modal || !form) return;
+
+    document.querySelectorAll('[data-open-report]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (btn.dataset.venueName && venueInput) venueInput.value = btn.dataset.venueName;
+        modal.classList.add('open');
+      });
+    });
+
+    closeBtn?.addEventListener('click', () => modal.classList.remove('open'));
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) modal.classList.remove('open');
+    });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const submit = form.querySelector('button[type="submit"]');
+      const fd = new FormData(form);
+      fd.append('submitted_at', new Date().toISOString());
+      fd.append('page_url', window.location.href);
+      submit.disabled = true;
+      try {
+        await fetch(form.dataset.endpoint, { method: 'POST', mode: 'no-cors', body: fd });
+        status.className = 'form-status success';
+        status.textContent = 'Thank you! We received your update.';
+        form.reset();
+        setTimeout(() => modal.classList.remove('open'), 1500);
+      } catch {
+        status.className = 'form-status error';
+        status.textContent = 'Could not send right now. Please email hello@bardeals.at.';
+      } finally {
+        submit.disabled = false;
+      }
+    });
+  })();
+</script>

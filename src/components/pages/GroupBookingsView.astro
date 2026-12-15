@@ -1,0 +1,268 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import VenueCard from '../VenueCard.astro';
+import { venues } from '../../data/venues';
+import { districts } from '../../data/districts';
+import { FORM_ENDPOINT, groupBookingPath, type Lang } from '../../lib/i18n';
+import { buildBreadcrumbSchema, buildFaqSchema } from '../../lib/seo';
+
+export interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const groupVenues = venues.filter((v) => v.groupFriendly);
+
+const title =
+  lang === 'de'
+    ? 'Bar für Gruppe, Geburtstag & Afterwork in Wien anfragen | BarDeals.at'
+    : 'Group Bar Bookings, Birthdays & After-Work in Vienna | BarDeals.at';
+const description =
+  lang === 'de'
+    ? 'Plane eine Geburtstagsfeier, Firmen-Afterwork oder Studentenparty für 10–150 Personen in Wien. Kostenlose Vermittlung an passende Wiener Bars.'
+    : 'Reserve a bar area in Vienna for birthdays, corporate after-work, sports nights or Erasmus parties (10–150 guests). Free matching via BarDeals.at.';
+
+const faqs =
+  lang === 'de'
+    ? [
+        {
+          q: 'Ist die Gruppenanfrage über BarDeals wirklich kostenlos?',
+          a: 'Ja, für Gäste ist unser Gruppen-Concierge 100% kostenlos und unverbindlich. Du buchst am Ende direkt beim passenden Lokal.',
+        },
+        {
+          q: 'Wie schnell erhalte ich Rückmeldungen?',
+          a: 'Wir leiten passende Anfragen direkt an 3–5 geeignete Wiener Bars im gewünschten Bezirk weiter. Erste Rückmeldungen kommen meist innerhalb von 24 Stunden.',
+        },
+      ]
+    : [
+        {
+          q: 'Is the BarDeals group booking service free?',
+          a: 'Yes — 100% free and non-binding for guests. Suitable Vienna bars reply directly with availability, reserved area options and drink packages.',
+        },
+        {
+          q: 'What group sizes work best?',
+          a: 'Anything from 10 to 150+ people: birthday drinks, work after-works, Champions League nights, farewell parties and Erasmus socials.',
+        },
+      ];
+---
+
+<BaseLayout
+  lang={lang}
+  title={title}
+  description={description}
+  enPath={groupBookingPath('en')}
+  dePath={groupBookingPath('de')}
+  activeNav="groups"
+  schemas={[
+    buildBreadcrumbSchema([
+      { name: 'Home', url: lang === 'de' ? '/de/' : '/' },
+      { name: lang === 'de' ? 'Gruppenbuchung' : 'Group Bookings', url: groupBookingPath(lang) },
+    ]),
+    buildFaqSchema(faqs),
+  ]}
+>
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href={lang === 'de' ? '/de/' : '/'}>Home</a>
+        <span>/</span>
+        <span>{lang === 'de' ? 'Gruppenbuchung Wien' : 'Group Bookings Vienna'}</span>
+      </nav>
+      <p class="kicker" style="color:var(--orange);">
+        {lang === 'de' ? '10 bis 150+ Personen · 100% Kostenlos' : '10 to 150+ Guests · 100% Free Concierge'}
+      </p>
+      <h1 class="serif-title" style="font-size:clamp(32px,4.8vw,54px);max-width:820px;">
+        {lang === 'de'
+          ? 'Die perfekte Bar in Wien für deine Gruppe finden'
+          : 'Find the Right Vienna Bar for Your Group Night'}
+      </h1>
+      <p class="section-sub" style="max-width:700px;">
+        {lang === 'de'
+          ? 'Geburtstag, Firmenfeier, Afterwork oder Erasmus-Abend? Sende eine kurze Anfrage — wir matchen dich kostenlos mit passenden Wiener Bars inkl. Bereichsreservierung & Drink-Deals.'
+          : 'Birthday, work after-work, sports night or student party? Submit one quick enquiry — we connect you with Vienna bars offering reserved areas and drink packages.'}
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container venue-detail-grid">
+      <div class="panel-card">
+        <h2 class="serif-title" style="font-size:28px;margin-bottom:6px;">
+          {lang === 'de' ? 'Kostenlose Gruppenanfrage senden' : 'Send a Free Group Enquiry'}
+        </h2>
+        <p style="margin:0 0 18px;font-size:14px;color:var(--muted);">
+          {lang === 'de'
+            ? 'Dauert 60 Sekunden · Unverbindlich · Direkte Antwort von passenden Lokalen'
+            : 'Takes 60 seconds · Non-binding · Direct replies from matching Vienna venues'}
+        </p>
+
+        <form class="form-grid" id="groupBookingForm" data-endpoint={FORM_ENDPOINT} data-lang={lang}>
+          <input type="hidden" name="lead_type" value="Group Booking Enquiry" />
+          <input type="hidden" name="lang" value={lang} />
+          <div class="form-status" id="groupFormStatus"></div>
+
+          <div class="form-row-2">
+            <div class="field">
+              <label for="gb_name">{lang === 'de' ? 'Dein Name *' : 'Your name *'}</label>
+              <input id="gb_name" name="contact_name" type="text" required placeholder="Alex Muster" />
+            </div>
+            <div class="field">
+              <label for="gb_email">{lang === 'de' ? 'E-Mail *' : 'Email *'}</label>
+              <input id="gb_email" name="email" type="email" required placeholder="alex@email.at" />
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="field">
+              <label for="gb_phone">{lang === 'de' ? 'Telefon / WhatsApp (für schnelle Rückmeldung)' : 'Phone / WhatsApp (fastest reply)'}</label>
+              <input id="gb_phone" name="phone" type="text" placeholder="+43 ..." />
+            </div>
+            <div class="field">
+              <label for="gb_date">{lang === 'de' ? 'Wunschdatum *' : 'Preferred date *'}</label>
+              <input id="gb_date" name="event_date" type="date" required />
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="field">
+              <label for="gb_size">{lang === 'de' ? 'Personenanzahl *' : 'Group size *'}</label>
+              <select id="gb_size" name="group_size" required>
+                <option value="">{lang === 'de' ? 'Bitte wählen' : 'Select group size'}</option>
+                <option value="10-20">10–20</option>
+                <option value="20-35">20–35</option>
+                <option value="35-60">35–60</option>
+                <option value="60-100">60–100</option>
+                <option value="100+">100+</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="gb_occasion">{lang === 'de' ? 'Anlass *' : 'Occasion *'}</label>
+              <select id="gb_occasion" name="occasion" required>
+                <option value="Birthday">{lang === 'de' ? 'Geburtstagsfeier' : 'Birthday party'}</option>
+                <option value="Corporate Afterwork">{lang === 'de' ? 'Firmen-Afterwork / Team-Event' : 'Corporate after-work / team event'}</option>
+                <option value="Student / Erasmus">{lang === 'de' ? 'Studenten- / Erasmus-Abend' : 'Student / Erasmus night'}</option>
+                <option value="Sports Night">{lang === 'de' ? 'Fußball / Sports-Abend' : 'Live sports night'}</option>
+                <option value="Farewell / Private">{lang === 'de' ? 'Abschiedsfeier / Private Party' : 'Farewell / private drinks'}</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="field">
+              <label for="gb_district">{lang === 'de' ? 'Bevorzugter Bezirk' : 'Preferred district'}</label>
+              <select id="gb_district" name="district">
+                <option value="Any central Vienna">{lang === 'de' ? 'Egal / Zentrales Wien' : 'Flexible / Central Vienna'}</option>
+                {districts.map((d) => (
+                  <option value={d.zip}>{d.zip} {d.name}</option>
+                ))}
+              </select>
+            </div>
+            <div class="field">
+              <label for="gb_venue">{lang === 'de' ? 'Wunsch-Bar (optional)' : 'Specific bar in mind (optional)'}</label>
+              <input id="gb_venue" name="venue_name" type="text" placeholder={lang === 'de' ? 'z. B. Belushi’s, Charlie P’s, Santos…' : 'e.g. Belushi’s, Charlie P’s, Santos…'} />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="gb_notes">{lang === 'de' ? 'Wünsche (Budget, Drink-Pakete, eigener Raum, Musik…)' : 'Preferences (budget, drink packages, semi-private area, food…)'}</label>
+            <textarea id="gb_notes" name="notes" placeholder={lang === 'de' ? 'z. B. Start 19:00 Uhr, gerne Happy-Hour-Drinks oder Fingerfood, kein Mindestumsatz bevorzugt…' : 'e.g. Starting around 19:00, semi-private area preferred, beer & cocktail deals…'}></textarea>
+          </div>
+
+          <label style="display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--ink-2);">
+            <input type="checkbox" name="permission" required style="margin-top:3px;" />
+            <span>
+              {lang === 'de'
+                ? 'Ich bin einverstanden, dass BarDeals meine Anfrage zur Angebotserstellung an passende Wiener Partner-Lokale weiterleitet.'
+                : 'I agree that BarDeals may share this enquiry with matching Vienna partner bars so they can send availability and offers.'}
+            </span>
+          </label>
+
+          <button type="submit" class="btn btn-orange">
+            🎉 {lang === 'de' ? 'Kostenlose Gruppenanfrage absenden' : 'Send Free Group Request'}
+          </button>
+        </form>
+      </div>
+
+      <aside style="display:grid;gap:18px;">
+        <div class="panel-card">
+          <h3 style="margin:0 0 10px;font-size:18px;">
+            {lang === 'de' ? 'So funktioniert es' : 'How It Works'}
+          </h3>
+          <ul class="check-list">
+            <li>{lang === 'de' ? '1. Datum, Bezirk & Gruppengröße angeben' : '1. Share your date, district & guest count'}</li>
+            <li>{lang === 'de' ? '2. Wir matchen passende Wiener Bars (oft ohne Raummiete)' : '2. We match suitable Vienna bars (often €0 room hire)'}</li>
+            <li>{lang === 'de' ? '3. Du vergleichst Angebote und bestätigst direkt beim Lokal' : '3. Compare options and confirm directly with the bar'}</li>
+          </ul>
+        </div>
+
+        <div class="faq-list">
+          {faqs.map((f) => (
+            <details open>
+              <summary>{f.q}</summary>
+              <p>{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section section-border">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="kicker">{lang === 'de' ? 'Beliebt bei Gruppen' : 'Group-Ready Venues'}</p>
+          <h2 class="serif-title">
+            {lang === 'de' ? 'Gruppenfreundliche Bars in Wien' : 'Group-Friendly Bars in Vienna'}
+          </h2>
+        </div>
+      </div>
+      <div class="venue-grid">
+        {groupVenues.slice(0, 9).map((v) => (
+          <VenueCard venue={v} lang={lang} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const vInput = document.getElementById('gb_venue');
+      const dSelect = document.getElementById('gb_district');
+      if (params.get('venue') && vInput) vInput.value = params.get('venue');
+      if (params.get('zip') && dSelect) {
+        const opt = Array.from(dSelect.options).find((o) => o.value === params.get('zip'));
+        if (opt) dSelect.value = opt.value;
+      }
+
+      const form = document.getElementById('groupBookingForm');
+      const status = document.getElementById('groupFormStatus');
+      if (!form) return;
+      const lang = form.dataset.lang || 'en';
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const btn = form.querySelector('button[type="submit"]');
+        const fd = new FormData(form);
+        fd.append('submitted_at', new Date().toISOString());
+        fd.append('page_url', window.location.href);
+        btn.disabled = true;
+        try {
+          await fetch(form.dataset.endpoint, { method: 'POST', mode: 'no-cors', body: fd });
+          status.className = 'form-status success';
+          status.textContent =
+            lang === 'de'
+              ? 'Danke! Deine Gruppenanfrage ist eingegangen. Passende Wiener Bars melden sich in Kürze.'
+              : 'Thanks! Your group request was sent. Matching Vienna bars will reply shortly.';
+          form.reset();
+        } catch {
+          status.className = 'form-status error';
+          status.textContent = 'Error sending request. Please email hello@bardeals.at.';
+        } finally {
+          btn.disabled = false;
+        }
+      });
+    })();
+  </script>
+</BaseLayout>

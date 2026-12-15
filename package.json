@@ -1,0 +1,21 @@
+{
+  "name": "bardeals-at",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "bot:discover": "node scripts/discover-bars.mjs",
+    "bot:crawl": "node scripts/crawl-deals.mjs",
+    "bot:update": "node scripts/discover-bars.mjs && node scripts/crawl-deals.mjs",
+    "bot:merge": "node scripts/merge-crawl-shards.mjs",
+    "test:parser": "node scripts/test-deal-parser.mjs"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.2.1",
+    "astro": "^5.5.0"
+  }
+}

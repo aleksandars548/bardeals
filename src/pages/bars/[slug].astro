@@ -1,0 +1,17 @@
+---
+import VenueDetailView from '../../components/pages/VenueDetailView.astro';
+import { venues, type Venue } from '../../data/venues';
+
+export function getStaticPaths() {
+  return venues.map((venue) => ({
+    params: { slug: venue.slug },
+    props: { venue },
+  }));
+}
+
+interface Props {
+  venue: Venue;
+}
+const { venue } = Astro.props;
+---
+<VenueDetailView venue={venue} lang="en" />

@@ -1,0 +1,290 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import DealExplorer from '../DealExplorer.astro';
+import NewsletterBanner from '../NewsletterBanner.astro';
+import AffiliateBlock from '../AffiliateBlock.astro';
+import { venues } from '../../data/venues';
+import { districts } from '../../data/districts';
+import { categories } from '../../data/categories';
+import { guides } from '../../data/guides';
+import {
+  categoryPath,
+  districtPath,
+  forBarsPath,
+  groupBookingPath,
+  guidePath,
+  ui,
+  type Lang,
+} from '../../lib/i18n';
+import { buildItemListSchema, buildWebSiteSchema } from '../../lib/seo';
+
+export interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = ui[lang];
+
+const title =
+  lang === 'de'
+    ? 'Happy Hour in Wien heute | Geprüfte Bar-Deals & Karte | BarDeals.at'
+    : 'Happy Hour Near Me in Vienna | Verified Bar Deals & Map | BarDeals.at';
+const description =
+  lang === 'de'
+    ? 'Entdecke heute geprüfte Happy Hours, €5,50 Cocktails, 1+1 Longdrinks und Bier-Deals in Wien — mit Bar-Fotos, Bezirksfiltern und Live-Karte.'
+    : 'Discover verified happy hours, €5.50 cocktails, 2-for-1 long drinks and beer specials in Vienna — with photography, district filters and live map.';
+---
+
+<BaseLayout
+  lang={lang}
+  title={title}
+  description={description}
+  enPath="/"
+  dePath="/de/"
+  activeNav="deals"
+  loadLeaflet={true}
+  schemas={[
+    buildWebSiteSchema(lang),
+    buildItemListSchema(
+      lang === 'de' ? 'Geprüfte Happy Hours in Wien' : 'Verified Happy Hours in Vienna',
+      venues,
+      lang
+    ),
+  ]}
+>
+  <!-- Happiest Hour Inspired Split Photography Collage Hero -->
+  <section class="hh-hero">
+    <div class="container hh-hero-grid">
+      <div>
+        <div class="hero-eyebrow">
+          <span>✨</span>
+          <span>{lang === 'de' ? 'Österreichs Happy-Hour Guide · Wien' : 'Austria’s Happy Hour Discovery Platform · Vienna'}</span>
+        </div>
+
+        <h1>
+          {lang === 'de' ? (
+            <>
+              Wiener Abende schmecken besser mit einem{' '}
+              <span class="smile-word">
+                BarDeal.
+                <svg class="smile-arc" viewBox="0 0 220 20" fill="none" aria-hidden="true">
+                  <path d="M6 12 C 62 22, 158 22, 214 6" stroke="#ffffff" stroke-width="5" stroke-linecap="round" />
+                </svg>
+              </span>
+            </>
+          ) : (
+            <>
+              Vienna nights feel better with a little more{' '}
+              <span class="smile-word">
+                Happy.
+                <svg class="smile-arc" viewBox="0 0 220 20" fill="none" aria-hidden="true">
+                  <path d="M6 12 C 62 22, 158 22, 214 6" stroke="#ffffff" stroke-width="5" stroke-linecap="round" />
+                </svg>
+              </span>
+            </>
+          )}
+        </h1>
+
+        <p class="hh-hero-lead">
+          {lang === 'de'
+            ? 'Finde heute Abend geprüfte Cocktail Happy Hours ab €5,50, 1+1 Longdrinks, €2,50 Bier & Sportsbars in allen Wiener Bezirken — 100% kostenlos und ohne App-Zwang.'
+            : 'Find verified Vienna cocktail happy hours from €5.50, 2-for-1 long drinks, €2.50 beers and sports bar specials tonight — 100% free with live map and daily verification.'}
+        </p>
+
+        <div class="hh-stats">
+          <div class="hh-stat">
+            <strong>{venues.length}+</strong>
+            <span>{lang === 'de' ? 'Geprüfte Wiener Bars' : 'Verified Vienna Bars'}</span>
+          </div>
+          <div class="hh-stat">
+            <strong>{districts.length}</strong>
+            <span>{lang === 'de' ? 'Top-Ausgehbezirke' : 'Top Nightlife Districts'}</span>
+          </div>
+          <div class="hh-stat">
+            <strong>€2.50+</strong>
+            <span>{lang === 'de' ? 'Bier, Spritzer & Cocktails' : 'Beers, Spritzers & Cocktails'}</span>
+          </div>
+        </div>
+
+        <div class="hh-hero-ctas">
+          <a class="btn btn-white" href="#live-deals">
+            🍸 {lang === 'de' ? 'Deals entdecken' : 'Explore Live Deals'}
+          </a>
+          <button type="button" class="btn btn-ghost-white" id="heroNearMeBtn">
+            📍 {lang === 'de' ? 'In meiner Nähe' : 'Deals Near Me'}
+          </button>
+        </div>
+      </div>
+
+      <!-- Photography Collage + Floating Deal Price Pins -->
+      <div class="hero-collage" aria-hidden="true">
+        <div class="collage-ring"></div>
+
+        <div class="collage-photo collage-main">
+          <img src="/assets/img/bars/santos-wieden.webp" alt="" />
+        </div>
+        <div class="collage-photo collage-secondary">
+          <img src="/assets/img/bars/Charlie-Ps-Irish-Pub-Vienna.webp" alt="" />
+        </div>
+        <div class="collage-photo collage-circle">
+          <img src="/assets/img/bars/jojoe-vienna-restaurant-bar.webp" alt="" />
+        </div>
+
+        <div class="deal-pin deal-pin-1">🍺 <span>€2.50</span> Beer &amp; Spritzer</div>
+        <div class="deal-pin deal-pin-2">🍸 <span>€5.50</span> Cocktails</div>
+        <div class="deal-pin deal-pin-3">✨ <span>1+1</span> Longdrinks</div>
+        <div class="deal-pin deal-pin-4">🍗 <span>€0.50</span> Wings &amp; Pints</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3-Step Interactive Search Builder + Live Specials Grid + OpenStreetMap -->
+  <DealExplorer venues={venues} lang={lang} showDistrictFilter={true} defaultMode="all" />
+
+  <!-- Browse by Deal Type -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="kicker">{lang === 'de' ? 'Nach Kategorie entdecken' : 'Browse by Craving'}</p>
+          <h2 class="section-title">
+            {lang === 'de' ? 'Beliebte Deal-Kategorien in Wien' : 'Popular Deal Categories in Vienna'}
+          </h2>
+        </div>
+      </div>
+
+      <div class="category-strip">
+        {categories.map((cat) => (
+          <a class="category-tile" href={categoryPath(cat.enSlug, cat.deSlug, lang)}>
+            <strong>{cat.shortLabel[lang]}</strong>
+            <span>{cat.name[lang]}</span>
+          </a>
+        ))}
+        <a class="category-tile" href={groupBookingPath(lang)} style="border-color:var(--brand-yellow);background:var(--bg-warm);">
+          <strong style="color:var(--brand-orange-deep);">🎉 {lang === 'de' ? 'Gruppen & Geburtstage' : 'Groups & Birthdays'}</strong>
+          <span>{lang === 'de' ? '10–150 Personen kostenlos anfragen' : 'Free venue matching for 10–150 guests'}</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Popular Vienna Districts (SEO Internal Links with Real Venue Photos) -->
+  <section class="section section-alt section-border">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="kicker">{lang === 'de' ? 'Beliebte Viertel & Bezirke' : 'Popular Vienna Locations'}</p>
+          <h2 class="section-title">
+            {lang === 'de' ? 'Happy Hours nach Wiener Bezirk' : 'Explore Vienna by District'}
+          </h2>
+        </div>
+        <a class="text-link" href={lang === 'de' ? '/de/bars/' : '/bars/'}>
+          {lang === 'de' ? 'Alle Bars ansehen →' : 'See all venues →'}
+        </a>
+      </div>
+
+      <div class="district-grid">
+        {districts.map((d) => {
+          const count = venues.filter((v) => v.zip === d.zip).length;
+          return (
+            <a class="district-card" href={districtPath(d.slug, lang)}>
+              <div class="district-card-thumb">
+                <img src={d.image} alt={`${d.zip} ${d.name} bars`} loading="lazy" decoding="async" />
+                <span class="suburb-count-badge">{count}</span>
+              </div>
+              <div>
+                <span class="district-zip">{d.zip} WIEN</span>
+                <h3>{d.name}</h3>
+                <p>{d.areaNote[lang]}</p>
+              </div>
+            </a>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <!-- Group Booking Concierge Banner -->
+  <section class="section">
+    <div class="container">
+      <div class="cta-banner warm">
+        <div>
+          <p class="kicker">{lang === 'de' ? 'Kostenloser Gruppen-Concierge' : 'Free Group Booking Concierge'}</p>
+          <h2 class="section-title" style="font-size:clamp(24px,3vw,34px);">{t.groupCtaTitle}</h2>
+          <p style="margin:10px 0 0;color:var(--ink-2);">{t.groupCtaSub}</p>
+        </div>
+        <div style="display:flex;justify-content:flex-end;">
+          <a class="btn btn-primary" href={groupBookingPath(lang)}>{t.groupCtaBtn}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Recent Nightlife Guides + Contextual Affiliate -->
+  <section class="section section-alt section-border">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="kicker">{lang === 'de' ? 'Wien Nightlife Magazin' : 'Recent Vienna Bar Guides'}</p>
+          <h2 class="section-title">
+            {lang === 'de' ? 'Guides, die sich lohnen' : 'Deals & Guides Worth Discovering'}
+          </h2>
+        </div>
+        <a class="text-link" href={lang === 'de' ? '/de/blog/' : '/blog/'}>
+          {lang === 'de' ? 'Alle Guides →' : 'More guides →'}
+        </a>
+      </div>
+
+      <div class="venue-grid-3" style="margin-bottom:26px;">
+        {guides.map((g, idx) => {
+          const guideImages = [
+            '/assets/img/bars/hard-rock-cafe.webp',
+            '/assets/img/bars/admiral-arena.webp',
+            '/assets/img/bars/belushis1.jpg',
+          ];
+          return (
+            <article class="venue-card">
+              <a class="venue-media" href={guidePath(g.enSlug, g.deSlug, lang)}>
+                <img src={guideImages[idx] || guideImages[0]} alt={g.title[lang]} loading="lazy" />
+                <span class="status-pill" style="background:var(--brand-yellow);">{g.kicker[lang]}</span>
+              </a>
+              <div class="venue-body">
+                <h3 style="margin:0;font-size:17px;line-height:1.3;">
+                  <a href={guidePath(g.enSlug, g.deSlug, lang)} style="text-decoration:none;">
+                    {g.title[lang]}
+                  </a>
+                </h3>
+                <p style="margin:4px 0 0;font-size:13.5px;color:var(--muted);">{g.description[lang]}</p>
+                <a class="text-link" href={guidePath(g.enSlug, g.deSlug, lang)} style="margin-top:auto;padding-top:8px;">
+                  {lang === 'de' ? 'Guide lesen →' : 'Read guide →'}
+                </a>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+
+      <AffiliateBlock lang={lang} />
+    </div>
+  </section>
+
+  <NewsletterBanner lang={lang} />
+
+  <!-- For Bars B2B Partner Banner -->
+  <section class="section">
+    <div class="container">
+      <div class="cta-banner golden">
+        <div>
+          <p class="kicker" style="color:rgba(255,255,255,0.92);">
+            {lang === 'de' ? 'Für Wiener Bars, Pubs & Lokale' : 'Own a Venue in Vienna?'}
+          </p>
+          <h2 class="section-title" style="color:#ffffff;font-size:clamp(24px,3vw,34px);">{t.forBarsTitle}</h2>
+          <p style="margin:10px 0 0;color:rgba(255,255,255,0.92);">{t.forBarsSub}</p>
+        </div>
+        <div style="display:flex;justify-content:flex-end;">
+          <a class="btn btn-white" href={forBarsPath(lang)}>{t.forBarsBtn}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

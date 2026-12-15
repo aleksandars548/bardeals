@@ -1,0 +1,335 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import {
+  FORM_ENDPOINT,
+  STRIPE_PARTNER_49_URL,
+  STRIPE_SPOTLIGHT_129_URL,
+  forBarsPath,
+  type Lang,
+} from '../../lib/i18n';
+import { buildBreadcrumbSchema, buildFaqSchema } from '../../lib/seo';
+
+export interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+
+const title =
+  lang === 'de'
+    ? 'Für Bars in Wien | Mehr Gäste & Gruppenbuchungen | BarDeals'
+    : 'For Vienna Bars | Promote Happy Hours & Groups | BarDeals';
+const description =
+  lang === 'de'
+    ? 'Trage deine Wiener Bar kostenlos ein oder buche ein Partner-Paket ab €49/Monat für mehr Happy-Hour-Gäste und qualifizierte Gruppenanfragen.'
+    : 'List your Vienna bar for free or upgrade to a Verified Partner listing from €49/month for featured placement and qualified group booking leads.';
+
+const faqs =
+  lang === 'de'
+    ? [
+        {
+          q: 'Warum BarDeals statt einer reinen Rabatt-App wie NeoTaste?',
+          a: 'BarDeals hat keine Paywall für Gäste und erfordert keinen App-Download. Wir fangen hochkaufbereite Google-Suchende („Happy Hour Wien“, „Cocktail Bar 1070“, „Geburtstagsfeier Bar Wien“) ab und schicken sie direkt über Google Maps oder Gruppenanfragen in dein Lokal.',
+        },
+        {
+          q: 'Gibt es eine Mindestvertragslaufzeit?',
+          a: 'Nein. Alle Partner-Pakete sind monatlich kündbar. Zudem bieten wir ausgewählten Wiener Gründungspartnern 30 Tage kostenlos zum Testen.',
+        },
+        {
+          q: 'Rechnet sich ein €49/Monat-Paket für meine Bar?',
+          a: 'Bereits ein einziger zusätzlicher Tisch mit 4–6 Gästen pro Monat (€150–€250 Umsatz) oder eine vermittelte Geburtstagsgruppe deckt die gesamte Monatsgebühr mehrfach ab.',
+        },
+      ]
+    : [
+        {
+          q: 'How is BarDeals different from subscription apps like NeoTaste?',
+          a: 'BarDeals is 100% free for drinkers with no app download or paywall. We capture high-intent Google searches ("happy hour vienna", "bars near me") and send guests straight to your venue or group booking inbox.',
+        },
+        {
+          q: 'Is there any long-term contract?',
+          a: 'No. Paid partner tiers are month-to-month and cancelable anytime — plus qualifying Vienna Founding Partners get the first 30 days free.',
+        },
+        {
+          q: 'What is the ROI on a €49/month Verified Partner listing?',
+          a: 'Just one extra table of 5–6 guests per month (€150–€250 bar tab) pays for the entire listing several times over.',
+        },
+      ];
+---
+
+<BaseLayout
+  lang={lang}
+  title={title}
+  description={description}
+  enPath={forBarsPath('en')}
+  dePath={forBarsPath('de')}
+  activeNav="for-bars"
+  schemas={[
+    buildBreadcrumbSchema([
+      { name: 'Home', url: lang === 'de' ? '/de/' : '/' },
+      { name: lang === 'de' ? 'Für Bars' : 'For Bars', url: forBarsPath(lang) },
+    ]),
+    buildFaqSchema(faqs),
+  ]}
+>
+  <section class="page-hero">
+    <div class="container">
+      <p class="kicker">{lang === 'de' ? 'Für Gastronomie, Bars & Pubs in Wien' : 'For Vienna Bars, Pubs & Lounges'}</p>
+      <h1 class="serif-title" style="font-size:clamp(34px,5vw,56px);max-width:860px;">
+        {lang === 'de'
+          ? 'Fülle ruhige Abende & gewinne zahlungskräftige Gruppen'
+          : 'Fill Off-Peak Tables & Win High-Value Group Bookings'}
+      </h1>
+      <p class="section-sub" style="max-width:740px;">
+        {lang === 'de'
+          ? 'BarDeals.at erreicht Einheimische, Studierende und internationale Wien-Besucher genau in dem Moment, in dem sie entscheiden, wo sie heute Abend trinken gehen. Keine Provision pro Gast.'
+          : 'BarDeals.at reaches Vienna locals, students and international visitors right when they decide where to drink tonight. Zero per-cover commissions.'}
+      </p>
+      <div class="hero-actions" style="justify-content:flex-start;margin-top:22px;">
+        <a class="btn btn-primary" href="#partner-pricing">
+          {lang === 'de' ? 'Pakete & Preise ansehen' : 'View Partner Pricing'}
+        </a>
+        <a class="btn btn-outline" href="#partner-form">
+          {lang === 'de' ? 'Bar kostenlos eintragen' : 'List Your Bar Free'}
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing Tiers -->
+  <section class="section" id="partner-pricing">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="kicker">{lang === 'de' ? 'Transparente Preise · Monatlich kündbar' : 'Transparent Pricing · Cancel Anytime'}</p>
+          <h2 class="serif-title">
+            {lang === 'de' ? 'Einfache Pakete für Wiener Bars' : 'Simple Packages for Vienna Venues'}
+          </h2>
+          <p class="section-sub">
+            {lang === 'de'
+              ? 'Gründungspartner-Aktion: Erste 30 Tage kostenlos testen, danach unverbindlich entscheiden.'
+              : 'Founding Partner Offer: First 30 days free — zero risk, cancel anytime.'}
+          </p>
+        </div>
+      </div>
+
+      <div class="pricing-grid">
+        <!-- Basic -->
+        <article class="pricing-card">
+          <span class="tag-pill" style="width:max-content;">Basic</span>
+          <div class="price-amount">€0 <small>/{lang === 'de' ? 'Monat' : 'month'}</small></div>
+          <p style="margin:0;color:var(--muted);font-size:14px;">
+            {lang === 'de'
+              ? 'Standard-Eintrag im BarDeals-Verzeichnis nach redaktioneller Prüfung.'
+              : 'Standard listing in the BarDeals directory after editorial verification.'}
+          </p>
+          <ul class="check-list">
+            <li>{lang === 'de' ? 'Eigene SEO-Bar-Seite (DE & EN)' : 'Dedicated bilingual bar page (EN & DE)'}</li>
+            <li>{lang === 'de' ? 'Anzeige deiner Happy-Hour-Zeiten' : 'Display your core happy-hour times'}</li>
+            <li>{lang === 'de' ? 'Google-Maps-Route & Kartenpin' : 'Google Maps link & map pin'}</li>
+          </ul>
+          <a class="btn btn-outline" href="#partner-form" style="margin-top:auto;">
+            {lang === 'de' ? 'Kostenlos einreichen' : 'Submit free listing'}
+          </a>
+        </article>
+
+        <!-- Verified Partner -->
+        <article class="pricing-card featured">
+          <span class="tag-pill" style="width:max-content;background:var(--green);color:#fff;border-color:var(--green);">
+            {lang === 'de' ? 'Beliebtestes Paket · 30 Tage gratis' : 'Most Popular · 30 Days Free'}
+          </span>
+          <div class="price-amount">€49 <small>/{lang === 'de' ? 'Monat' : 'month'}</small></div>
+          <p style="margin:0;color:var(--muted);font-size:14px;">
+            {lang === 'de'
+              ? 'Maximale Sichtbarkeit im Bezirk & unbegrenzte Deal-Updates.'
+              : 'Top visibility in your district plus unlimited deal and event updates.'}
+          </p>
+          <ul class="check-list">
+            <li>{lang === 'de' ? '„Top-Tipp / Verified Partner“-Badge' : 'Featured "Verified Partner" badge'}</li>
+            <li>{lang === 'de' ? 'Top-3 Platzierung im Bezirk & auf der Startseite' : 'Pinned top-3 in your district & homepage'}</li>
+            <li>{lang === 'de' ? 'Unbegrenzte Updates für Deals, Events & Fotos' : 'Unlimited deal, event & photo updates'}</li>
+            <li>{lang === 'de' ? 'Direkter Reservierungs- & Instagram-Button' : 'Direct booking & Instagram CTA button'}</li>
+            <li>{lang === 'de' ? 'Zugang zu Gruppenanfragen (10+ Gäste)' : 'Receive Vienna group booking enquiries'}</li>
+          </ul>
+          <a class="btn btn-primary" href={STRIPE_PARTNER_49_URL} style="margin-top:auto;" data-select-plan="Verified Partner (€49/mo - 30d Trial)">
+            {lang === 'de' ? '30 Tage gratis testen →' : 'Start 30-day free trial →'}
+          </a>
+        </article>
+
+        <!-- Spotlight + Groups -->
+        <article class="pricing-card">
+          <span class="tag-pill" style="width:max-content;background:var(--orange-soft);color:var(--orange);border-color:#f5cabd;">
+            Spotlight + Groups
+          </span>
+          <div class="price-amount">€129 <small>/{lang === 'de' ? 'Monat' : 'month'}</small></div>
+          <p style="margin:0;color:var(--muted);font-size:14px;">
+            {lang === 'de'
+              ? 'Für große Pubs, Sportsbars & Cocktailbars, die wöchentlich Gruppen & Event-Gäste wollen.'
+              : 'For larger pubs, sports bars & cocktail bars targeting weekly groups and event nights.'}
+          </p>
+          <ul class="check-list">
+            <li>{lang === 'de' ? 'Alle Vorteile aus „Verified Partner“' : 'Everything in Verified Partner'}</li>
+            <li>{lang === 'de' ? 'Priorisierte Weiterleitung von Gruppen- & Geburtstagsanfragen' : 'Priority routing for birthday & corporate group leads'}</li>
+            <li>{lang === 'de' ? '2× monatliche Erwähnung im Wiener BarDeals-Newsletter' : '2× monthly feature in the Thursday Vienna newsletter'}</li>
+            <li>{lang === 'de' ? 'Platzierung in unseren Top-SEO-Guides (DE & EN)' : 'Featured spot in our top-ranking Vienna guides'}</li>
+          </ul>
+          <a class="btn btn-dark" href={STRIPE_SPOTLIGHT_129_URL} style="margin-top:auto;" data-select-plan="Spotlight + Groups (€129/mo)">
+            {lang === 'de' ? 'Spotlight anfragen →' : 'Request Spotlight →'}
+          </a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Submission Form -->
+  <section class="section section-border" id="partner-form">
+    <div class="container venue-detail-grid">
+      <div class="panel-card">
+        <p class="kicker">{lang === 'de' ? 'Bar eintragen oder upgraden' : 'Add or Upgrade Your Bar'}</p>
+        <h2 class="serif-title" style="font-size:28px;margin-bottom:16px;">
+          {lang === 'de' ? 'Sende uns die Daten deines Lokals' : 'Send Your Venue Details'}
+        </h2>
+
+        <form class="form-grid" id="barPartnerForm" data-endpoint={FORM_ENDPOINT} data-lang={lang}>
+          <input type="hidden" name="lead_type" value="Bar Partner Request" />
+          <input type="hidden" name="lang" value={lang} />
+          <div class="form-status" id="partnerFormStatus"></div>
+
+          <div class="form-row-2">
+            <div class="field">
+              <label for="bp_venue">{lang === 'de' ? 'Name des Lokals *' : 'Venue name *'}</label>
+              <input id="bp_venue" name="venue_name" type="text" required placeholder="z. B. Deine Bar Wien" />
+            </div>
+            <div class="field">
+              <label for="bp_plan">{lang === 'de' ? 'Gewünschtes Paket *' : 'Package interest *'}</label>
+              <select id="bp_plan" name="listing_request" required>
+                <option value="Basic Free Listing">{lang === 'de' ? 'Basic Eintrag (€0 / kostenlos)' : 'Basic Listing (€0 / free)'}</option>
+                <option value="Verified Partner (€49/mo - 30d Trial)" selected>{lang === 'de' ? 'Verified Partner (€49/Mo — 30 Tage gratis testen)' : 'Verified Partner (€49/mo — 30-day free trial)'}</option>
+                <option value="Spotlight + Groups (€129/mo)">{lang === 'de' ? 'Spotlight + Gruppen-Priorität (€129/Mo)' : 'Spotlight + Group Priority (€129/mo)'}</option>
+                <option value="Update existing listing">{lang === 'de' ? 'Bestehenden Eintrag aktualisieren' : 'Update existing listing'}</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="field">
+              <label for="bp_name">{lang === 'de' ? 'Ansprechperson *' : 'Contact person *'}</label>
+              <input id="bp_name" name="contact_name" type="text" required />
+            </div>
+            <div class="field">
+              <label for="bp_email">{lang === 'de' ? 'E-Mail *' : 'Email *'}</label>
+              <input id="bp_email" name="email" type="email" required placeholder="office@deinebar.at" />
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="field">
+              <label for="bp_phone">{lang === 'de' ? 'Telefon / WhatsApp' : 'Phone / WhatsApp'}</label>
+              <input id="bp_phone" name="phone" type="text" placeholder="+43 ..." />
+            </div>
+            <div class="field">
+              <label for="bp_address">{lang === 'de' ? 'Adresse & Bezirk *' : 'Address & district *'}</label>
+              <input id="bp_address" name="address" type="text" required placeholder="Straße, PLZ Wien" />
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="field">
+              <label for="bp_web">Website / Instagram</label>
+              <input id="bp_web" name="website" type="text" placeholder="https://..." />
+            </div>
+            <div class="field">
+              <label for="bp_groups">{lang === 'de' ? 'Nehmt ihr Gruppen ab 10 Personen?' : 'Accept groups of 10+?'}</label>
+              <select id="bp_groups" name="group_bookings">
+                <option value="Yes">{lang === 'de' ? 'Ja, sehr gerne' : 'Yes'}</option>
+                <option value="Sometimes">{lang === 'de' ? 'Je nach Tag / Größe' : 'Depends on date/size'}</option>
+                <option value="No">{lang === 'de' ? 'Nein' : 'No'}</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="bp_deals">{lang === 'de' ? 'Aktuelle Happy Hours, Drink-Deals & Events *' : 'Current happy hours, drink deals & events *'}</label>
+            <textarea id="bp_deals" name="current_deals" required placeholder={lang === 'de' ? 'z. B. Mo–Fr 17:00–20:00 alle Cocktails €7,90, Dienstag Pub-Quiz, Gruppenpakete für Geburtstage…' : 'e.g. Mon–Fri 17:00–20:00 all cocktails €7.90, Tuesday Pub Quiz, birthday shot trays…'}></textarea>
+          </div>
+
+          <label style="display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--ink-2);">
+            <input type="checkbox" name="permission" required style="margin-top:3px;" />
+            <span>
+              {lang === 'de'
+                ? 'Ich bin berechtigt, diese Lokalangaben zu übermitteln, und stimme der Kontaktaufnahme durch BarDeals.at zu.'
+                : 'I confirm I am authorised to submit this venue and agree that BarDeals.at may contact me regarding this listing.'}
+            </span>
+          </label>
+
+          <button type="submit" class="btn btn-primary">
+            {lang === 'de' ? 'Anfrage absenden' : 'Submit Bar Request'}
+          </button>
+        </form>
+      </div>
+
+      <aside style="display:grid;gap:16px;">
+        <div class="panel-card" style="background:var(--green-soft);border-color:var(--green-border);">
+          <h3 style="margin:0 0 8px;font-size:18px;color:var(--green-dark);">
+            {lang === 'de' ? 'Direkter Kontakt für Wiener Lokale' : 'Direct Contact for Vienna Bars'}
+          </h3>
+          <p style="margin:0 0 10px;font-size:14px;color:var(--ink-2);">
+            {lang === 'de'
+              ? 'Du möchtest mehrere Standorte eintragen oder eine Newsletter-Aktion buchen? Schreib uns direkt:'
+              : 'Managing multiple venues or interested in a newsletter sponsorship? Email us directly:'}
+          </p>
+          <a class="text-link" href="mailto:hello@bardeals.at">hello@bardeals.at →</a>
+        </div>
+
+        <div class="faq-list">
+          {faqs.map((f) => (
+            <details open>
+              <summary>{f.q}</summary>
+              <p>{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <script is:inline>
+    (function () {
+      const planSelect = document.getElementById('bp_plan');
+      document.querySelectorAll('[data-select-plan]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (planSelect && btn.dataset.selectPlan) {
+            planSelect.value = btn.dataset.selectPlan;
+          }
+        });
+      });
+
+      const form = document.getElementById('barPartnerForm');
+      const status = document.getElementById('partnerFormStatus');
+      if (!form) return;
+      const lang = form.dataset.lang || 'en';
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const btn = form.querySelector('button[type="submit"]');
+        const fd = new FormData(form);
+        fd.append('submitted_at', new Date().toISOString());
+        fd.append('page_url', window.location.href);
+        btn.disabled = true;
+        try {
+          await fetch(form.dataset.endpoint, { method: 'POST', mode: 'no-cors', body: fd });
+          status.className = 'form-status success';
+          status.textContent =
+            lang === 'de'
+              ? 'Vielen Dank! Wir prüfen deine Angaben und melden uns kurzfristig per E-Mail.'
+              : 'Thanks! We received your venue details and will follow up shortly.';
+          form.reset();
+        } catch {
+          status.className = 'form-status error';
+          status.textContent = 'Error sending form. Please email hello@bardeals.at.';
+        } finally {
+          btn.disabled = false;
+        }
+      });
+    })();
+  </script>
+</BaseLayout>

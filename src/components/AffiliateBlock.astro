@@ -1,0 +1,32 @@
+---
+import { GYG_AFFILIATE_URL, type Lang } from '../lib/i18n';
+
+export interface Props {
+  lang: Lang;
+  query?: string;
+}
+
+const { lang } = Astro.props;
+const gygUrl = GYG_AFFILIATE_URL;
+---
+
+<aside class="affiliate-box" aria-label={lang === 'de' ? 'Empfohlene Wien-Erlebnisse' : 'Recommended Vienna experiences'}>
+  <div>
+    <p class="kicker" style="color:var(--orange);margin-bottom:4px;">
+      {lang === 'de' ? 'Tipp für Besucher & Gruppen' : 'Visiting Vienna or celebrating?'}
+    </p>
+    <strong style="font-size:17px;display:block;">
+      {lang === 'de'
+        ? 'Geführte Pub Crawls, Craft-Beer- & Wein-Tastings in Wien entdecken'
+        : 'Book top-rated Vienna Pub Crawls, Craft Beer & Wine Cellar Tastings'}
+    </strong>
+    <p class="affiliate-disclosure">
+      {lang === 'de'
+        ? 'Anzeige / Partnerlink: Bei Buchung über GetYourGuide erhält BarDeals eine kleine Provision ohne Mehrkosten für dich.'
+        : 'Affiliate link: If you book via GetYourGuide, BarDeals earns a small commission at zero extra cost to you.'}
+    </p>
+  </div>
+  <a class="btn btn-orange btn-sm" href={gygUrl} target="_blank" rel="sponsored noopener noreferrer">
+    {lang === 'de' ? 'Touren ansehen →' : 'Browse Vienna Tours →'}
+  </a>
+</aside>

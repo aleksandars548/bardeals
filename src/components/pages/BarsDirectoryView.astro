@@ -1,0 +1,61 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import DealExplorer from '../DealExplorer.astro';
+import NewsletterBanner from '../NewsletterBanner.astro';
+import { venues } from '../../data/venues';
+import { buildBreadcrumbSchema, buildItemListSchema } from '../../lib/seo';
+import type { Lang } from '../../lib/i18n';
+
+export interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const title =
+  lang === 'de'
+    ? `Alle ${venues.length} Bars & Happy Hours in Wien | BarDeals.at`
+    : `All ${venues.length} Vienna Bars & Happy Hours | BarDeals.at`;
+const description =
+  lang === 'de'
+    ? `Durchsuche alle ${venues.length} geprüften Bars, Irish Pubs, Cocktailbars und Sportsbars in Wien mit Happy-Hour-Zeiten, Preisen und Karte.`
+    : `Browse all ${venues.length} verified bars, Irish pubs, cocktail bars and sports bars in Vienna with happy-hour schedules, prices and map.`;
+---
+
+<BaseLayout
+  lang={lang}
+  title={title}
+  description={description}
+  enPath="/bars/"
+  dePath="/de/bars/"
+  activeNav="bars"
+  loadLeaflet={true}
+  schemas={[
+    buildBreadcrumbSchema([
+      { name: 'BarDeals', url: lang === 'de' ? '/de/' : '/' },
+      { name: lang === 'de' ? 'Alle Bars' : 'All Bars', url: lang === 'de' ? '/de/bars/' : '/bars/' },
+    ]),
+    buildItemListSchema(title, venues, lang),
+  ]}
+>
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href={lang === 'de' ? '/de/' : '/'}>Home</a>
+        <span>/</span>
+        <span>{lang === 'de' ? 'Alle Bars' : 'All Bars'}</span>
+      </nav>
+      <p class="kicker">{lang === 'de' ? 'Komplettes Verzeichnis' : 'Complete Vienna Directory'}</p>
+      <h1 class="serif-title" style="font-size:clamp(32px,4.5vw,52px);">
+        {lang === 'de' ? `Alle ${venues.length} Bars in Wien` : `All ${venues.length} Bars in Vienna`}
+      </h1>
+      <p class="section-sub">
+        {lang === 'de'
+          ? 'Filtere nach Uhrzeit, Bezirk oder Deal-Typ — oder wechsle direkt in die Kartenansicht.'
+          : 'Filter by live happy hour time, Vienna district or drink deal — or switch straight to the interactive map.'}
+      </p>
+    </div>
+  </section>
+
+  <DealExplorer venues={venues} lang={lang} showDistrictFilter={true} defaultMode="all" />
+  <NewsletterBanner lang={lang} />
+</BaseLayout>

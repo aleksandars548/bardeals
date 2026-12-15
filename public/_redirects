@@ -1,0 +1,50 @@
+# Cloudflare Pages 301 Redirects — Preserve 100% of Legacy BarDeals.at SEO Equity
+
+# Legacy main pages
+/bars.html /bars/ 301
+/de/bars.html /de/bars/ 301
+/blog.html /blog/ 301
+/de/blog.html /de/blog/ 301
+/for-bars.html /for-bars/ 301
+/de/for-bars.html /de/fuer-bars/ 301
+/clubs.html /vienna/late-night-happy-hour/ 301
+/de/clubs.html /de/wien/late-night-bars/ 301
+/belushis.html /bars/belushis/ 301
+/bars/bar-template.html /bars/ 301
+
+# Legacy individual bar pages (.html -> clean slash URLs)
+/bars/belushis.html /bars/belushis/ 301
+/bars/the-long-hall.html /bars/the-long-hall/ 301
+/bars/the-short-hall.html /bars/the-short-hall/ 301
+/bars/bukowski-the-pub.html /bars/bukowski-the-pub/ 301
+/bars/charlie-ps.html /bars/charlie-ps/ 301
+/bars/jo-and-joe-vienna.html /bars/jo-and-joe-vienna/ 301
+/bars/hard-rock-cafe-vienna.html /bars/hard-rock-cafe-vienna/ 301
+/bars/meinz-sportsbar.html /bars/meinz-sportsbar/ 301
+/bars/daiquiri-shotothek.html /bars/daiquiri-shotothek/ 301
+/bars/santos-wieden.html /bars/santos-wieden/ 301
+/bars/admiral-arena-prater.html /bars/admiral-arena-prater/ 301
+/bars/matiki-bar.html /bars/matiki-bar/ 301
+
+/de/bars/belushis.html /de/bars/belushis/ 301
+/de/bars/the-long-hall.html /de/bars/the-long-hall/ 301
+/de/bars/the-short-hall.html /de/bars/the-short-hall/ 301
+/de/bars/bukowski-the-pub.html /de/bars/bukowski-the-pub/ 301
+/de/bars/charlie-ps.html /de/bars/charlie-ps/ 301
+/de/bars/jo-and-joe-vienna.html /de/bars/jo-and-joe-vienna/ 301
+/de/bars/hard-rock-cafe-vienna.html /de/bars/hard-rock-cafe-vienna/ 301
+/de/bars/meinz-sportsbar.html /de/bars/meinz-sportsbar/ 301
+/de/bars/daiquiri-shotothek.html /de/bars/daiquiri-shotothek/ 301
+/de/bars/santos-wieden.html /de/bars/santos-wieden/ 301
+/de/bars/admiral-arena-prater.html /de/bars/admiral-arena-prater/ 301
+/de/bars/matiki-bar.html /de/bars/matiki-bar/ 301
+
+# Legacy blog & broken DE sitemap URLs
+/blog/best-happy-hours-vienna.html /blog/best-happy-hours-vienna/ 301
+/de/blog/beste-happy-hours-wien.html /de/blog/beste-happy-hours-wien/ 301
+/blog/best-sports-bars-vienna-world-cup-2026.html /blog/best-sports-bars-vienna/ 301
+/de/blog/beste-sportsbars-wien-world-cup-2026.html /de/blog/beste-sportsbars-wien/ 301
+/de/blog/best-sports-bars-vienna-world-cup-2026.html /de/blog/beste-sportsbars-wien/ 301
+/blog/where-to-watch-eurovision-2026-vienna.html /blog/best-happy-hours-vienna/ 301
+/de/blog/wo-eurovision-2026-in-wien-schauen.html /de/blog/beste-happy-hours-wien/ 301
+/de/blog/where-to-watch-eurovision-2026-vienna.html /de/blog/beste-happy-hours-wien/ 301

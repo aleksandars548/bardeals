@@ -1,0 +1,294 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import VenueCard from '../VenueCard.astro';
+import AffiliateBlock from '../AffiliateBlock.astro';
+import {
+  formatDays,
+  formatVerifiedDate,
+  getNearbyVenues,
+  getVenuePhoto,
+  type Venue,
+} from '../../data/venues';
+import { getDistrictByZip } from '../../data/districts';
+import {
+  districtPath,
+  forBarsPath,
+  groupBookingPath,
+  ui,
+  venuePath,
+  type Lang,
+} from '../../lib/i18n';
+import { buildBreadcrumbSchema, buildVenueSchema } from '../../lib/seo';
+
+export interface Props {
+  venue: Venue;
+  lang: Lang;
+}
+
+const { venue, lang } = Astro.props;
+const t = ui[lang];
+const hasPhoto = Boolean(venue.image);
+const photoUrl = venue.image || '/assets/img/bars/hard-rock-cafe.webp';
+const district = getDistrictByZip(venue.zip);
+const nearby = getNearbyVenues(venue, 4);
+const mapsUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${venue.lat},${venue.lng}`)}`;
+const groupHref = `${groupBookingPath(lang)}?venue=${encodeURIComponent(venue.name)}&zip=${venue.zip}`;
+
+const weekOrder = [1, 2, 3, 4, 5, 6, 0];
+const dayLetters =
+  lang === 'de' ? ['M', 'D', 'M', 'D', 'F', 'S', 'S'] : ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
+
+const title =
+  lang === 'de'
+    ? `${venue.name} Wien (${venue.zip}) | Happy Hour, Deals & Öffnungszeiten`
+    : `${venue.name} Vienna (${venue.zip}) | Happy Hour, Deals & Map`;
+const description =
+  lang === 'de'
+    ? `${venue.name} in ${venue.zip} Wien: ${venue.deals[0]?.text.de || venue.description.de}. Adresse, Zeiten, Karte und Gruppenanfrage auf BarDeals.at.`
+    : `${venue.name} in ${venue.zip} Vienna: ${venue.deals[0]?.text.en || venue.description.en}. Address, schedule, map & group booking on BarDeals.at.`;
+
+const crumbs = [
+  { name: 'Home', url: lang === 'de' ? '/de/' : '/' },
+  { name: 'Bars', url: lang === 'de' ? '/de/bars/' : '/bars/' },
+  ...(district
+    ? [{ name: `${district.zip} ${district.name}`, url: districtPath(district.slug, lang) }]
+    : []),
+  { name: venue.name, url: venuePath(venue.slug, lang) },
+];
+---
+
+<BaseLayout
+  lang={lang}
+  title={title}
+  description={description}
+  enPath={venuePath(venue.slug, 'en')}
+  dePath={venuePath(venue.slug, 'de')}
+  activeNav="bars"
+  ogImage={photoUrl}
+  loadLeaflet={true}
+  schemas={[buildBreadcrumbSchema(crumbs), buildVenueSchema(venue, lang)]}
+>
+  <section class="section" style="padding-top:26px;">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        {crumbs.map((c, idx) => (
+          <>
+            {idx > 0 && <span>/</span>}
+            {idx < crumbs.length - 1 ? <a href={c.url}>{c.name}</a> : <span>{c.name}</span>}
+          </>
+        ))}
+      </nav>
+
+      <div class="venue-detail-grid">
+        <!-- Main Column -->
+        <div style="display:grid;gap:22px;">
+          <div class="panel-card" style="padding:0;overflow:hidden;">
+            <div class={`venue-media ${hasPhoto ? '' : 'is-warm-card'}`} style="aspect-ratio:16/9;">
+              {hasPhoto ? (
+                <img src={photoUrl} alt={`${venue.name} Vienna`} />
+              ) : (
+                <div class="warm-card-art">
+                  <span class="warm-card-icon" style="width:68px;height:68px;font-size:30px;" aria-hidden="true">🍸</span>
+                  <span class="warm-card-cat" style="font-size:14px;">{lang === 'de' ? venue.categoryDe : venue.category}</span>
+                  <span class="warm-card-area" style="font-size:13px;">{venue.zip} · {venue.districtLabel}</span>
+                  <a
+                    href={forBarsPath(lang)}
+                    class="btn btn-outline btn-sm"
+                    style="margin-top:8px;background:#fff;"
+                  >
+                    📷 {lang === 'de' ? 'Lokal-Betreiber? Offizielles Foto senden →' : 'Own this bar? Send your official photo →'}
+                  </a>
+                </div>
+              )}
+              {venue.featuredPartner && (
+                <span class="partner-pill">{lang === 'de' ? '★ Top-Partner' : '★ Featured Venue'}</span>
+              )}
+            </div>
+
+            <div style="padding:24px;">
+              <p class="kicker">{venue.zip} · {venue.districtLabel}</p>
+              <h1 class="section-title" style="font-size:clamp(28px,4vw,42px);">{venue.name}</h1>
+              <p style="margin:12px 0 18px;color:var(--ink-2);font-size:15.5px;">{venue.description[lang]}</p>
+
+              <div class="chip-row" style="margin-bottom:18px;">
+                {venue.tags[lang].map((tag) => (
+                  <span class="tag-pill">{tag}</span>
+                ))}
+              </div>
+
+              <div class="chip-row">
+                <a class="btn btn-primary" href={mapsUrl} target="_blank" rel="noopener noreferrer">
+                  📍 {lang === 'de' ? 'Route in Google Maps' : 'Directions in Google Maps'}
+                </a>
+                {venue.website && (
+                  <a class="btn btn-outline" href={venue.website} target="_blank" rel="noopener noreferrer">
+                    {lang === 'de' ? 'Offizielle Website ↗' : 'Official Website ↗'}
+                  </a>
+                )}
+                <button
+                  type="button"
+                  class="btn btn-outline btn-sm"
+                  data-open-report
+                  data-venue-name={venue.name}
+                >
+                  ✎ {lang === 'de' ? 'Änderung melden' : 'Suggest an edit'}
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Weekly Deals Schedule (Happiest Hour Day Dots + WhatDo Verification Bar) -->
+          <div class="panel-card">
+            <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:16px;">
+              <h2 class="section-title" style="font-size:24px;">
+                {lang === 'de' ? 'Aktuelle Happy Hours & Specials' : 'Weekly Happy Hours & Specials'}
+              </h2>
+              <span class="venue-verified">
+                ✓ {lang === 'de' ? 'Zuletzt geprüft' : 'Last Verified'}: {formatVerifiedDate(venue.lastVerified)}
+              </span>
+            </div>
+
+            <ul class="deal-list">
+              {venue.deals.map((deal) => (
+                <li class="deal-item">
+                  <div class="deal-item-schedule">
+                    {deal.label[lang]} · {formatDays(deal.days, lang)} · {deal.from}–{deal.to}
+                  </div>
+                  <p class="deal-item-text">{deal.text[lang]}</p>
+                  <div class="day-dots-row" style="margin-top:10px;">
+                    {weekOrder.map((dayNum, idx) => (
+                      <span class={`day-dot ${deal.days.includes(dayNum) ? 'on' : ''}`}>
+                        {dayLetters[idx]}
+                      </span>
+                    ))}
+                  </div>
+                </li>
+              ))}
+            </ul>
+
+            <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+              <span style="font-size:12px;color:var(--muted);">{t.disclaimer}</span>
+              <button type="button" class="btn btn-outline btn-sm" data-open-report data-venue-name={venue.name}>
+                {lang === 'de' ? 'Preis geändert? Melden' : 'Something changed? Report it'}
+              </button>
+            </div>
+          </div>
+
+          <AffiliateBlock lang={lang} query={`vienna nightlife pub crawl ${venue.zip}`} />
+        </div>
+
+        <!-- Sidebar -->
+        <aside style="display:grid;gap:20px;">
+          <div class="panel-card">
+            <h2 style="margin:0 0 8px;font-size:17px;">
+              {lang === 'de' ? 'Lokal-Infos' : 'Venue Info'}
+            </h2>
+            <dl class="info-kv">
+              <div>
+                <dt>{lang === 'de' ? 'Adresse' : 'Address'}</dt>
+                <dd>{venue.street}, {venue.zip} Wien</dd>
+              </div>
+              <div>
+                <dt>{lang === 'de' ? 'Kategorie' : 'Category'}</dt>
+                <dd>{lang === 'de' ? venue.categoryDe : venue.category}</dd>
+              </div>
+              {venue.priceRange && (
+                <div>
+                  <dt>{lang === 'de' ? 'Preisniveau' : 'Price range'}</dt>
+                  <dd>{venue.priceRange}</dd>
+                </div>
+              )}
+              {venue.phone && (
+                <div>
+                  <dt>{lang === 'de' ? 'Telefon' : 'Phone'}</dt>
+                  <dd><a href={`tel:${venue.phone.replace(/\s+/g, '')}`}>{venue.phone}</a></dd>
+                </div>
+              )}
+              {venue.openingHours && (
+                <div style="flex-direction:column;gap:4px;">
+                  <dt>{lang === 'de' ? 'Öffnungszeiten' : 'Opening Hours'}</dt>
+                  <dd style="text-align:left;font-weight:600;">{venue.openingHours.join(' · ')}</dd>
+                </div>
+              )}
+              {venue.instagram && (
+                <div>
+                  <dt>Instagram</dt>
+                  <dd><a href={venue.instagram} target="_blank" rel="noopener noreferrer" class="text-link">Instagram ↗</a></dd>
+                </div>
+              )}
+            </dl>
+          </div>
+
+          <!-- Group Booking Box -->
+          <div class="panel-card" style="background:var(--bg-warm);border:1.5px solid var(--brand-yellow);">
+            <p class="kicker" style="margin-bottom:6px;">
+              {lang === 'de' ? 'Gruppen & Geburtstage' : 'Groups & Celebrations'}
+            </p>
+            <h3 style="margin:0 0 8px;font-size:18px;">
+              {lang === 'de'
+                ? `Tisch oder Bereich im ${venue.name} anfragen?`
+                : `Planning a group night at ${venue.name}?`}
+            </h3>
+            <p style="margin:0 0 14px;font-size:13.5px;color:var(--ink-2);">
+              {venue.groupCapacity
+                ? lang === 'de'
+                  ? `Ideal für ca. ${venue.groupCapacity} Personen. Sende eine kostenlose Gruppenanfrage.`
+                  : `Great for approx. ${venue.groupCapacity} guests. Send a free group enquiry.`
+                : lang === 'de'
+                  ? 'Wir verbinden Gruppen ab 10 Personen kostenlos mit passenden Wiener Bars.'
+                  : 'We match groups of 10+ with this bar and similar venues nearby for free.'}
+            </p>
+            <a class="btn btn-primary" style="width:100%;" href={groupHref}>
+              🎉 {lang === 'de' ? 'Gruppe kostenlos anfragen →' : 'Request group booking →'}
+            </a>
+          </div>
+
+          <!-- Mini OpenStreetMap -->
+          <div class="panel-card" style="padding:0;overflow:hidden;">
+            <div id="venueMiniMap" data-lat={venue.lat} data-lng={venue.lng} data-name={venue.name}></div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- Nearby Bars -->
+  <section class="section section-alt section-border">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="kicker">{lang === 'de' ? 'In der Nähe' : 'Nearby Vienna Bars'}</p>
+          <h2 class="section-title">
+            {lang === 'de' ? 'Weitere Bar-Deals in der Nähe' : 'More Specials Nearby'}
+          </h2>
+        </div>
+        {district && (
+          <a class="text-link" href={districtPath(district.slug, lang)}>
+            {lang === 'de' ? `Alle Deals in ${district.zip} ${district.name} →` : `All deals in ${district.zip} ${district.name} →`}
+          </a>
+        )}
+      </div>
+
+      <div class="venue-grid">
+        {nearby.map((nv) => (
+          <VenueCard venue={nv} lang={lang} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    (function () {
+      const el = document.getElementById('venueMiniMap');
+      if (!el || typeof L === 'undefined') return;
+      const lat = Number(el.dataset.lat);
+      const lng = Number(el.dataset.lng);
+      const map = L.map('venueMiniMap', { scrollWheelZoom: false }).setView([lat, lng], 15);
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors',
+        maxZoom: 19,
+      }).addTo(map);
+      L.marker([lat, lng]).addTo(map).bindPopup(`<strong>${el.dataset.name}</strong>`).openPopup();
+    })();
+  </script>
+</BaseLayout>
