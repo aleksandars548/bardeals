@@ -33,29 +33,22 @@ const title =
 >
   <section class="section">
     <div class="container prose">
-      <div class="legal-todo">
-        <strong>Action Required Before Go-Live (Austria ECG § 5 / MedienG § 25 / DSGVO):</strong> Replace all bracketed <code>[TODO: ...]</code> fields below with your real legal name/company name, Austrian business address, and WKO registration details.
-      </div>
-
       {type === 'impressum' ? (
         lang === 'de' ? (
           <>
             <h1 class="serif-title" style="font-size:38px;">Impressum</h1>
-            <p><strong>Informationspflicht laut § 5 E-Commerce-Gesetz (ECG), § 14 Unternehmensgesetzbuch (UGB), § 63 Gewerbeordnung (GewO) und Offenlegungspflicht laut § 25 Mediengesetz (MedienG).</strong></p>
+            <p><strong>Informationspflicht laut § 5 E-Commerce-Gesetz (ECG) und Offenlegungspflicht laut § 25 Mediengesetz (MedienG).</strong></p>
 
             <h2>Medieninhaber & Betreiber</h2>
             <p>
-              <strong>[TODO: Vor- und Nachname / Firmenname]</strong><br />
-              [TODO: Straße & Hausnummer]<br />
-              [TODO: PLZ Ort, Österreich]
+              <strong>Alex</strong><br />
+              Laxenburger Straße 2d/3<br />
+              Wien, Österreich
             </p>
             <p>
-              <strong>E-Mail:</strong> hello@bardeals.at<br />
-              <strong>Telefon:</strong> [TODO: +43 ...]<br />
-              <strong>Unternehmensgegenstand:</strong> Online-Verzeichnis, Informationsplattform & Marketing-Dienstleistungen für Gastronomiebetriebe<br />
-              <strong>UID-Nummer:</strong> [TODO: falls vorhanden, sonst „Umsatzsteuerbefreit gemäß § 6 Abs. 1 Z 27 UStG (Kleinunternehmerregelung)“]<br />
-              <strong>Mitglied bei:</strong> [TODO: Wirtschaftskammer Wien (WKO), zuständige Fachgruppe]<br />
-              <strong>Aufsichtsbehörde / Gewerbebehörde:</strong> [TODO: Magistrat der Stadt Wien]
+              <strong>E-Mail:</strong> <a href="mailto:hello@bardeals.at">hello@bardeals.at</a><br />
+              <strong>Kontaktformular:</strong> <a href="/de/fuer-bars/">bardeals.at/de/fuer-bars/</a><br />
+              <strong>Gegenstand der Website:</strong> Unabhängiges Online-Verzeichnis und Informationsplattform für Happy Hours, Bar-Deals und Nightlife-Guides in Österreich.
             </p>
 
             <h2>Haftungsausschluss & Hinweis zu Bar-Deals</h2>
@@ -75,21 +68,24 @@ const title =
 
             <h2>Operator & Media Owner</h2>
             <p>
-              <strong>[TODO: Your Full Legal Name / Company Name]</strong><br />
-              [TODO: Street & House Number]<br />
-              [TODO: Postal Code, City, Austria]
+              <strong>Alex</strong><br />
+              Laxenburger Straße 2d/3<br />
+              Vienna, Austria
             </p>
             <p>
-              <strong>Email:</strong> hello@bardeals.at<br />
-              <strong>Phone:</strong> [TODO: +43 ...]<br />
-              <strong>Business Purpose:</strong> Digital bar & happy-hour directory, nightlife guides, and hospitality marketing services<br />
-              <strong>VAT Status:</strong> [TODO: VAT ID or "VAT exempt under Austrian Small Business Regulation (§ 6 Abs. 1 Z 27 UStG)"]<br />
-              <strong>Chamber Membership:</strong> [TODO: Austrian Federal Economic Chamber (WKO)]
+              <strong>Email:</strong> <a href="mailto:hello@bardeals.at">hello@bardeals.at</a><br />
+              <strong>Contact Form:</strong> <a href="/for-bars/">bardeals.at/for-bars/</a><br />
+              <strong>Website Purpose:</strong> Independent digital directory and editorial guide for happy hours, bar specials, and nightlife in Austria.
             </p>
 
             <h2>Disclaimer on Deals & Prices</h2>
             <p>
               Happy-hour schedules, drink prices, and venue hours are researched with care and periodically verified, but venues may change promotions at short notice. Always confirm current offers directly with the venue before ordering.
+            </p>
+
+            <h2>Affiliate & Partner Disclosure</h2>
+            <p>
+              Selected outbound links (such as Vienna tours on GetYourGuide) are marked as affiliate links. If you book through them, BarDeals.at may earn a small commission at zero extra cost to you. Sponsored or featured bar listings are clearly labeled.
             </p>
           </>
         )
@@ -100,12 +96,12 @@ const title =
 
           <h2>1. Verantwortlicher</h2>
           <p>
-            [TODO: Vor- und Nachname / Firmenname], [TODO: Adresse, Österreich], E-Mail: hello@bardeals.at.
+            Alex, Laxenburger Straße 2d/3, Wien, Österreich, E-Mail: <a href="mailto:hello@bardeals.at">hello@bardeals.at</a>.
           </p>
 
           <h2>2. Hosting & Server-Logfiles</h2>
           <p>
-            Diese Website wird statisch über Cloudflare Pages / GitHub Pages ausgeliefert. Beim Aufruf werden technisch notwendige Server-Logdaten (IP-Adresse, Zeitpunkt, Browsertyp) zur Betriebssicherheit verarbeitet (Art. 6 Abs. 1 lit. f DSGVO).
+            Diese Website wird statisch über GitHub Pages ausgeliefert. Beim Aufruf werden technisch notwendige Server-Logdaten (IP-Adresse, Zeitpunkt, Browsertyp) zur Betriebssicherheit verarbeitet (Art. 6 Abs. 1 lit. f DSGVO).
           </p>
 
           <h2>3. Keine Tracking-Cookies ohne Einwilligung</h2>
@@ -118,9 +114,9 @@ const title =
             Wenn du auf „Deals in meiner Nähe“ klickst, fragt dein Browser deinen aktuellen Standort ab. Die Koordinaten werden ausschließlich lokal in deinem Browser zur Entfernungsberechnung verwendet und <strong>nicht</strong> auf unseren Servern gespeichert.
           </p>
 
-          <h2>5. Interaktive Karten (OpenStreetMap / CARTO)</h2>
+          <h2>5. Interaktive Karten (OpenStreetMap)</h2>
           <p>
-            Zur Darstellung von Bar-Standorten laden wir Kartenkacheln (OpenStreetMap / CARTO) erst beim Öffnen der Kartenansicht bzw. einer Bar-Detailseite. Dabei wird deine IP-Adresse technisch bedingt an den jeweiligen Kartenanbieter übermittelt.
+            Zur Darstellung von Bar-Standorten laden wir Kartenkacheln von OpenStreetMap erst beim Öffnen der Kartenansicht bzw. einer Bar-Detailseite. Dabei wird deine IP-Adresse technisch bedingt an den Kartenanbieter übermittelt.
           </p>
 
           <h2>6. Kontakt-, Gruppen-, Bar- & Newsletter-Formulare</h2>
@@ -139,11 +135,11 @@ const title =
           <p>We process personal data strictly in compliance with the EU General Data Protection Regulation (GDPR / DSGVO) and the Austrian Telecommunications Act (TKG 2021).</p>
 
           <h2>1. Data Controller</h2>
-          <p>[TODO: Your Legal Name / Company Name], [TODO: Address, Austria], Email: hello@bardeals.at.</p>
+          <p>Alex, Laxenburger Straße 2d/3, Vienna, Austria, Email: <a href="mailto:hello@bardeals.at">hello@bardeals.at</a>.</p>
 
-          <h2>2. Cookieless by Default</h2>
+          <h2>2. Hosting & Cookieless by Default</h2>
           <p>
-            BarDeals.at does <strong>not</strong> set third-party advertising or Google Analytics tracking cookies without explicit prior consent. Any traffic measurement uses privacy-first, cookieless analytics.
+            BarDeals.at is hosted statically on GitHub Pages and does <strong>not</strong> set third-party advertising or Google Analytics tracking cookies without explicit prior consent. Any traffic measurement uses privacy-first, cookieless analytics.
           </p>
 
           <h2>3. Location Feature ("Use my location")</h2>
@@ -151,12 +147,17 @@ const title =
             If you choose to share your browser location to sort bars by distance, coordinates are processed solely inside your browser and are <strong>never</strong> transmitted to or stored on our servers.
           </p>
 
-          <h2>4. Forms, Group Bookings & Newsletter</h2>
+          <h2>4. Interactive Maps (OpenStreetMap)</h2>
+          <p>
+            To display venue locations, map tiles are loaded from OpenStreetMap when you open the map view or a venue detail page, which technically transmits your IP address to the map tile provider.
+          </p>
+
+          <h2>5. Forms, Group Bookings & Newsletter</h2>
           <p>
             Data submitted via our Newsletter, Bar Partner, Deal Report or Group Booking forms is used solely to fulfill your request (Art. 6(1)(a)/(b) GDPR). Group booking details are shared with matching Vienna partner bars only with your explicit consent checkbox. You may request deletion at any time via <a href="mailto:hello@bardeals.at">hello@bardeals.at</a>.
           </p>
 
-          <h2>5. Your Rights</h2>
+          <h2>6. Your Rights</h2>
           <p>
             Under GDPR you have the right to access, rectify, erase, restrict or object to processing of your data, and the right to lodge a complaint with the Austrian Data Protection Authority (dsb.gv.at).
           </p>
