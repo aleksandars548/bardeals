@@ -104,7 +104,14 @@ const allSchemas = [buildOrganizationSchema(), ...schemas];
       <script type="application/ld+json" set:html={JSON.stringify(schema)} />
     ))}
 
-    <!-- Privacy-first, cookieless Cloudflare Web Analytics slot (uncomment with token) -->
+    <!-- Cloudflare Web Analytics -->
+    <script
+      is:inline
+      defer
+      src="https://static.cloudflareinsights.com/beacon.min.js"
+      data-cf-beacon='{"token": "53ec357f89114b149c79a309e0536c75"}'
+    ></script>
+    <!-- End Cloudflare Web Analytics -->
   </head>
   <body>
     <header class="site-header">
