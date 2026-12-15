@@ -95,6 +95,43 @@ export const districts: District[] = [
     },
   },
   {
+    zip: '1030',
+    slug: '1030-landstrasse',
+    name: 'Landstraße',
+    image: '/assets/img/bars/the-short-hall.webp',
+    areaNote: {
+      en: 'Wien Mitte, Belvedere & Rochusmarkt',
+      de: 'Wien Mitte, Belvedere & Rochusmarkt',
+    },
+    intro: {
+      en: 'Connecting Wien Mitte (U3/U4) to Belvedere Palace and the Donaukanal, 1030 Landstraße offers 1+1 after-work Spritz happy hours, historic monastery brewpubs and summer beach bars.',
+      de: 'Zwischen Bahnhof Wien Mitte (U3/U4), Belvedere und Donaukanal bietet 1030 Landstraße starke Afterwork-Spritz-Deals (1+1), historische Brauhäuser und Sommer-Strandbars.',
+    },
+    seoTitle: {
+      en: 'Happy Hour & Bars in 1030 Landstraße Vienna (Wien Mitte & Belvedere) | BarDeals',
+      de: 'Happy Hour & Bars in 1030 Landstraße Wien (Wien Mitte & Belvedere) | BarDeals',
+    },
+    seoDescription: {
+      en: 'Discover 1+1 Spritz Vappy Hour at Wien Mitte, Salm Bräu monastery brewery and after-work bars in 1030 Landstraße, Vienna.',
+      de: 'Entdecke 1+1 Spritz Vappy Hour bei Wien Mitte, das Salm Bräu beim Belvedere und Afterwork-Bars in 1030 Landstraße, Wien.',
+    },
+    transit: 'U3 / U4 Landstraße (Wien Mitte) · Tram O / 71 Rennweg',
+    faqs: {
+      en: [
+        {
+          q: 'Where is a good after-work happy hour near Wien Mitte (1030)?',
+          a: 'Vapiano Wien Mitte runs its Mon–Thu 16:00–19:00 Vappy Hour (1+1 free Spritz drinks) directly at Landstraßer Hauptstraße 1D, while Salm Bräu pours house-brewed beers beside Belvedere.',
+        },
+      ],
+      de: [
+        {
+          q: 'Wo gibt es eine gute Afterwork Happy Hour bei Wien Mitte (1030)?',
+          a: 'Bei Vapiano Wien Mitte läuft Mo–Do von 16:00–19:00 Uhr die Vappy Hour (1+1 gratis Spritz), und beim Belvedere lockt die Hausbrauerei Salm Bräu.',
+        },
+      ],
+    },
+  },
+  {
     zip: '1040',
     slug: '1040-wieden',
     name: 'Wieden',
@@ -127,6 +164,43 @@ export const districts: District[] = [
         {
           q: 'Welche Bars in 1040 Wieden haben eine Cocktail Happy Hour?',
           a: 'Das Santos Wieden ist bekannt für seine tägliche Happy Hora (alle Cocktails €9,90) und die Gravity Bar an der Rechten Wienzeile bietet Wochenend-Deals ab €6,50.',
+        },
+      ],
+    },
+  },
+  {
+    zip: '1050',
+    slug: '1050-margareten',
+    name: 'Margareten',
+    image: '/assets/img/bars/cocktailbarmeeru.png',
+    areaNote: {
+      en: 'Margaretenplatz, Pilgramgasse & Schlossquadrat',
+      de: 'Margaretenplatz, Pilgramgasse & Schlossquadrat',
+    },
+    intro: {
+      en: 'Trendy yet unpretentious, 1050 Margareten around Margaretenplatz and Pilgramgasse (U4) packs Italian aperitivo bars, daily Mexican cocktail happy hours and charming neighbourhood Beisls.',
+      de: 'Lässig, urban und authentisch: 1050 Margareten rund um Margaretenplatz und Pilgramgasse (U4) verbindet italienische Aperitivo-Kultur, tägliche Cocktail-Happy-Hours und klassische Wiener Beisln.',
+    },
+    seoTitle: {
+      en: 'Happy Hour & Bars in 1050 Margareten Vienna (Margaretenplatz) | BarDeals',
+      de: 'Happy Hour & Bars in 1050 Margareten Wien (Margaretenplatz) | BarDeals',
+    },
+    seoDescription: {
+      en: 'Find aperitivo bars, daily Mexican cocktail happy hours and affordable neighbourhood drinks in 1050 Margareten, Vienna.',
+      de: 'Finde Aperitivo-Bars, tägliche Cocktail-Happy-Hours und faire Grätzl-Lokale in 1050 Margareten in Wien.',
+    },
+    transit: 'U4 Pilgramgasse · U4 Margaretengürtel · Bus 13A / 59A',
+    faqs: {
+      en: [
+        {
+          q: 'Where can I get good cocktails or aperitivos in 1050 Margareten?',
+          a: 'Mosquito on Margaretenstraße 76 runs a daily Cocktail Happy Hour, while Bitterbar right at Margaretenplatz serves fair-priced Vermouth Spritzes (~€7.50) and Pils (~€4.50) from 17:00.',
+        },
+      ],
+      de: [
+        {
+          q: 'Wo gibt es gute Cocktails & Aperitivos in 1050 Margareten?',
+          a: 'Das Mosquito in der Margaretenstraße 76 bietet eine tägliche Cocktail-Happy-Hour, und die Bitterbar am Margaretenplatz punktet mit fairen Aperitivo-Preisen ab 17:00 Uhr.',
         },
       ],
     },
