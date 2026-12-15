@@ -25,12 +25,12 @@ export const categories: CategoryPage[] = [
     name: { en: 'Cocktail Happy Hours in Vienna', de: 'Cocktail Happy Hour in Wien' },
     shortLabel: { en: 'Cocktail Deals', de: 'Cocktail-Deals' },
     seoTitle: {
-      en: 'Best Cocktail Happy Hours in Vienna (From €5.50) | BarDeals',
-      de: 'Beste Cocktail Happy Hours in Wien (ab €5,50) | BarDeals',
+      en: 'Cocktail Happy Hour Vienna (From €5.50) | Best Deals & Map | BarDeals',
+      de: 'Cocktail Happy Hour Wien (ab €5,50) | Beste Cocktailbars & Angebote',
     },
     seoDescription: {
       en: 'Find verified cocktail happy hours across Vienna from €5.50 to €9.90 — updated times, districts and interactive map.',
-      de: 'Finde geprüfte Cocktail Happy Hours in Wien ab €5,50 — aktuelle Zeiten, Bezirke und interaktive Karte.',
+      de: 'Cocktail Happy Hour & günstige Cocktails in Wien ab €5,50: aktuelle Zeiten, beste Cocktailbars pro Bezirk und interaktive Karte.',
     },
     intro: {
       en: 'From €5.50 city-centre cocktails near Schwedenplatz to €6.50 Neubau favourites and Santos’ famous €9.90 Happy Hora — here are Vienna’s best verified cocktail deals.',
@@ -67,15 +67,15 @@ export const categories: CategoryPage[] = [
     id: 'cheap-drinks',
     enSlug: 'cheap-drinks',
     deSlug: 'guenstig-trinken',
-    name: { en: 'Cheap Drinks & Student Bars in Vienna', de: 'Günstig Trinken & Studentenbars in Wien' },
-    shortLabel: { en: 'Cheap & Student', de: 'Günstig & Studi' },
+    name: { en: 'Cheap Bars & Drinks in Vienna', de: 'Günstige & Billige Bars in Wien' },
+    shortLabel: { en: 'Cheap Bars & Drinks', de: 'Günstige Bars' },
     seoTitle: {
-      en: 'Cheap Drinks & Student Bars in Vienna (Beer from €2.50) | BarDeals',
-      de: 'Günstig Trinken & Studentenbars in Wien (Bier ab €2,50) | BarDeals',
+      en: 'Cheap Bars & Drinks in Vienna (Beer €2.50, Cocktails €5.50) | BarDeals',
+      de: 'Günstige & Billige Bars in Wien | Bier ab €2,50 & Happy Hours | BarDeals',
     },
     seoDescription: {
-      en: 'Where to drink cheap in Vienna: €2.50 beers & spritzers, 2-for-1 long drinks, €5.50 cocktails and Erasmus student bars.',
-      de: 'Günstig trinken in Wien: Bier & Spritzer ab €2,50, 1+1 Longdrinks, günstige Cocktails und die besten Studentenbars.',
+      en: 'Best cheap bars, affordable pubs & student drinks in Vienna: €2.50 beers & spritzers, 2-for-1 long drinks, €5.50 cocktails and budget happy hours near you.',
+      de: 'Günstig & billig trinken in Wien: Bier & Spritzer ab €2,50, günstige Cocktails ab €5,50, 1+1 Longdrinks und die besten Studentenbars.',
     },
     intro: {
       en: 'Going out in Vienna doesn’t have to drain your wallet. These student-friendly bars, hostel pubs and neighbourhood spots offer verified beers from €2.50, spritzers from €3.50 and affordable shots.',
@@ -281,6 +281,94 @@ export const categories: CategoryPage[] = [
         {
           q: 'Welche Pubs in Wien verbinden Bier-Deals mit gutem Essen?',
           a: 'Belushi’s Vienna (1100), The Short Hall (1070), The Long Hall (1080), Crossfield’s Australian Pub (1010) und Flanagan’s Irish Pub (1010) bieten starke Pub-Küche samt Drinks.',
+        },
+      ],
+    },
+  },
+  {
+    id: 'open-now',
+    enSlug: 'bars-open-now',
+    deSlug: 'bars-jetzt-geoeffnet',
+    name: { en: 'Bars & Happy Hours Open Now Near You in Vienna', de: 'Happy Hours & Bars in Wien jetzt geöffnet' },
+    shortLabel: { en: '● Open Now', de: '● Jetzt geöffnet' },
+    seoTitle: {
+      en: 'Bars & Happy Hours Open Now Near Me in Vienna | Live Deals & Map',
+      de: 'Happy Hour & Bars in der Nähe jetzt geöffnet in Wien | Live-Karte',
+    },
+    seoDescription: {
+      en: 'See which Vienna bars have happy hour or drink specials open right now — sorted by distance with live OpenStreetMap directions.',
+      de: 'Welche Wiener Bars haben gerade jetzt Happy Hour oder Drink-Deals? Live-Status nach Wiener Uhrzeit, Entfernungs-Sortierung & Karte.',
+    },
+    intro: {
+      en: 'Looking for a bar near you open right now with active drink deals? Use the live Vienna clock filter below or tap "Nearest to me" to see the closest active happy hours.',
+      de: 'Du suchst gerade jetzt eine offene Bar mit aktiver Happy Hour in deiner Nähe in Wien? Nutze den Live-Filter und die Standort-Sortierung unten.',
+    },
+    filter: () => true,
+    affiliateQuery: 'vienna evening pub crawl',
+    faqs: {
+      en: [
+        {
+          q: 'How can I find a happy hour open right now near me in Vienna?',
+          a: 'Tap "On now" and "Nearest to me" on BarDeals.at. Our live Vienna clock automatically highlights active drink deals and sorts them by walking distance from your location.',
+        },
+        {
+          q: 'Which Vienna bars have happy hours open late at night?',
+          a: 'Casablanca (1010, €4.10 beer until 01:00), Loop (1080, €8 longdrinks until 23:00), Santos (1040/1070, 23:00–00:00), Bukowski The Pub (1070, 23:00–00:00) and Travelshack (1150, open until 04:00) all run late specials.',
+        },
+      ],
+      de: [
+        {
+          q: 'Wie finde ich eine Happy Hour, die gerade jetzt in Wien geöffnet ist?',
+          a: 'Klicke auf „Jetzt aktiv“ und „In meiner Nähe“ — BarDeals.at prüft automatisch die aktuelle Wiener Uhrzeit und sortiert aktive Deals nach Entfernung.',
+        },
+        {
+          q: 'Welche Wiener Bars haben spät abends noch Happy Hour?',
+          a: 'Casablanca (1010, bis 01:00), Loop (1080, bis 23:00), Santos (1040/1070, 23:00–00:00), Bukowski (1070, 23:00–00:00) und das Travelshack (1150, bis 04:00) bieten späte Specials.',
+        },
+      ],
+    },
+  },
+  {
+    id: 'student-bars',
+    enSlug: 'student-bars',
+    deSlug: 'studentenbars',
+    name: { en: 'Best Student & Erasmus Bars in Vienna', de: 'Die besten Studentenbars in Wien' },
+    shortLabel: { en: 'Student Bars', de: 'Studentenbars' },
+    seoTitle: {
+      en: 'Best Student & Erasmus Bars in Vienna (Cheap Drinks & Specials)',
+      de: 'Beste Studentenbars in Wien | Günstige Drinks, Uni Wien & Gürtel',
+    },
+    seoDescription: {
+      en: 'Top Vienna student bars near Uni Wien, TU Wien, BOKU & the Gürtel: Loco Bar, Travelshack, Charlie P’s Medical Tuesday, Debakel, Clash, Polkadot & Sägewerk.',
+      de: 'Die besten Studentenbars in Wien rund um Uni Wien, TU, BOKU & Gürtel: Loco Bar, Travelshack, Charlie P’s Medical Tuesday, Debakel, Polkadot & Clash.',
+    },
+    intro: {
+      en: 'From Loco Bar’s staggered €0.90–€2.90 drinks and Charlie P’s Medical Tuesday to Travelshack’s 1+1 long drinks and Josefstadt legends like Debakel & Polkadot — here are Vienna’s top student bars.',
+      de: 'Von der Loco Bar über Charlie P’s Medical Tuesday und das Travelshack bis zu Kult-Lokalen wie Debakel, Clash, Polkadot und Das Sägewerk.',
+    },
+    filter: (v) =>
+      v.category === 'Student Bar' ||
+      v.deals.some((d) => d.types.includes('student' as DealType)),
+    affiliateQuery: 'vienna pub crawl',
+    faqs: {
+      en: [
+        {
+          q: 'What are the cheapest student bars in Vienna?',
+          a: 'Loco Bar (1090 Gürtel, staggered drinks from €0.90 at 19:00), Travelshack (1150, €2.50 beer/spritzer & 1+1 longdrinks), Debakel (1080), Clash (1090) and Polkadot (1080) are Vienna’s most budget-friendly student bars.',
+        },
+        {
+          q: 'Where do Erasmus students go out in Vienna?',
+          a: 'Travelshack (Mariahilfer Gürtel), Loco Bar (Wednesday Erasmus/karaoke), Charlie P’s (Medical Tuesday near Uni Wien) and Belushi’s Vienna (Hauptbahnhof) are the biggest Erasmus hotspots.',
+        },
+      ],
+      de: [
+        {
+          q: 'Welche sind die günstigsten Studentenbars in Wien?',
+          a: 'Loco Bar (1090 Gürtel, gestaffelt ab €0,90), Travelshack (1150, €2,50 Bier/Spritzer & 1+1 Longdrinks), Debakel (1080), Clash (1090) und Polkadot (1080).',
+        },
+        {
+          q: 'Wo gehen Uni-Wien- und Erasmus-Studierende am liebsten fort?',
+          a: 'Charlie P’s (Medical Tuesday beim Schottentor), Loco Bar am Währinger Gürtel, Travelshack beim Westbahnhof und Das Sägewerk nahe Altes AKH.',
         },
       ],
     },

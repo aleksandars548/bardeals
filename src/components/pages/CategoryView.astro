@@ -49,7 +49,7 @@ const faqs = category.faqs[lang];
     </div>
   </section>
 
-  <DealExplorer venues={matched} lang={lang} showDistrictFilter={true} defaultMode="all" />
+  <DealExplorer venues={matched} lang={lang} showDistrictFilter={true} defaultMode={category.id === 'open-now' ? 'now' : 'all'} />
 
   <section class="section section-border">
     <div class="container" style="display:grid;gap:28px;">

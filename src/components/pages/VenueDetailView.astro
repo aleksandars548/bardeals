@@ -18,7 +18,7 @@ import {
   venuePath,
   type Lang,
 } from '../../lib/i18n';
-import { buildBreadcrumbSchema, buildVenueSchema } from '../../lib/seo';
+import { buildBreadcrumbSchema, buildFaqSchema, buildVenueSchema } from '../../lib/seo';
 
 export interface Props {
   venue: Venue;
@@ -39,13 +39,15 @@ const dayLetters =
   lang === 'de' ? ['M', 'D', 'M', 'D', 'F', 'S', 'S'] : ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
 
 const title =
-  lang === 'de'
+  venue.seoTitle?.[lang] ||
+  (lang === 'de'
     ? `${venue.name} Wien (${venue.zip}) | Happy Hour, Deals & Öffnungszeiten`
-    : `${venue.name} Vienna (${venue.zip}) | Happy Hour, Deals & Map`;
+    : `${venue.name} Vienna (${venue.zip}) | Happy Hour, Deals & Map`);
 const description =
-  lang === 'de'
+  venue.seoDescription?.[lang] ||
+  (lang === 'de'
     ? `${venue.name} in ${venue.zip} Wien: ${venue.deals[0]?.text.de || venue.description.de}. Adresse, Zeiten, Karte und Gruppenanfrage auf BarDeals.at.`
-    : `${venue.name} in ${venue.zip} Vienna: ${venue.deals[0]?.text.en || venue.description.en}. Address, schedule, map & group booking on BarDeals.at.`;
+    : `${venue.name} in ${venue.zip} Vienna: ${venue.deals[0]?.text.en || venue.description.en}. Address, schedule, map & group booking on BarDeals.at.`);
 
 const crumbs = [
   { name: 'Home', url: lang === 'de' ? '/de/' : '/' },
@@ -66,7 +68,11 @@ const crumbs = [
   activeNav="bars"
   ogImage={photoUrl}
   loadLeaflet={true}
-  schemas={[buildBreadcrumbSchema(crumbs), buildVenueSchema(venue, lang)]}
+  schemas={[
+    buildBreadcrumbSchema(crumbs),
+    buildVenueSchema(venue, lang),
+    ...(venue.faqs?.[lang]?.length ? [buildFaqSchema(venue.faqs[lang])] : []),
+  ]}
 >
   <section class="section" style="padding-top:26px;">
     <div class="container">
@@ -173,6 +179,22 @@ const crumbs = [
               </button>
             </div>
           </div>
+
+          {venue.faqs?.[lang]?.length ? (
+            <div class="panel-card">
+              <h2 class="section-title" style="font-size:22px;margin-bottom:14px;">
+                {lang === 'de' ? `Häufige Fragen zu ${venue.name}` : `FAQ: ${venue.name}`}
+              </h2>
+              <div class="faq-list">
+                {venue.faqs[lang].map((f) => (
+                  <details open>
+                    <summary>{f.q}</summary>
+                    <p>{f.a}</p>
+                  </details>
+                ))}
+              </div>
+            </div>
+          ) : null}
 
           <AffiliateBlock lang={lang} query={`vienna nightlife pub crawl ${venue.zip}`} />
         </div>
