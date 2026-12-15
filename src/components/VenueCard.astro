@@ -1,7 +1,9 @@
 ---
 import { formatVerifiedDate, type Venue } from '../data/venues';
-import { ui, venuePath, type Lang } from '../lib/i18n';
+import { getDistrictByZip } from '../data/districts';
+import { SITE_URL, districtPath, ui, venuePath, type Lang } from '../lib/i18n';
 import ArrowIcon from './ArrowIcon.astro';
+import WhatsAppIcon from './WhatsAppIcon.astro';
 
 export interface Props {
   venue: Venue;
@@ -14,7 +16,15 @@ const primaryDeal = venue.deals[0];
 const hasPhoto = Boolean(venue.image);
 const photoUrl = venue.image || '';
 const href = venuePath(venue.slug, lang);
+const district = getDistrictByZip(venue.zip);
 const mapsUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${venue.lat},${venue.lng}`)}`;
+const fullVenueUrl = `${SITE_URL}${href}`;
+const waSummary = primaryDeal ? `${primaryDeal.text[lang]} (${primaryDeal.from}–${primaryDeal.to})` : venue.description[lang];
+const waText =
+  lang === 'de'
+    ? `🍸 ${venue.name} (${venue.zip} Wien): ${waSummary} — ${fullVenueUrl}`
+    : `🍸 ${venue.name} (${venue.zip} Vienna): ${waSummary} — ${fullVenueUrl}`;
+const waUrl = `https://wa.me/?text=${encodeURIComponent(waText)}`;
 
 const categoryEmoji: Record<string, string> = {
   'Cocktail Bar': '🍸',
@@ -117,7 +127,14 @@ const allDaysCsv = [...allDays].join(',');
     </div>
 
     <p class="venue-subline">
-      {venue.zip} {venue.districtLabel} · {lang === 'de' ? venue.categoryDe : venue.category}
+      {district ? (
+        <a class="district-subline-link" href={districtPath(district.slug, lang)}>
+          {venue.zip} {district.name}
+        </a>
+      ) : (
+        <span>{venue.zip} {venue.districtLabel}</span>
+      )}{' '}
+      · {lang === 'de' ? venue.categoryDe : venue.category}
     </p>
 
     {primaryDeal && (
@@ -153,7 +170,17 @@ const allDaysCsv = [...allDays].join(',');
         <span>{t.viewBar}</span>
         <ArrowIcon size={15} />
       </a>
-      <a class="btn btn-outline btn-sm" href={mapsUrl} target="_blank" rel="noopener noreferrer" aria-label={`Google Maps ${venue.name}`}>
+      <a
+        class="btn btn-whatsapp btn-sm"
+        href={waUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={lang === 'de' ? `${venue.name} auf WhatsApp teilen` : `Share ${venue.name} on WhatsApp`}
+        title={lang === 'de' ? 'Per WhatsApp teilen' : 'Share on WhatsApp'}
+      >
+        <WhatsAppIcon size={15} />
+      </a>
+      <a class="btn btn-outline btn-sm" href={mapsUrl} target="_blank" rel="noopener noreferrer" aria-label={`Google Maps ${venue.name}`} title="Google Maps">
         📍
       </a>
     </div>

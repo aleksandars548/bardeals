@@ -2926,9 +2926,12 @@ export function getVenuePhoto(venue: Venue): string {
   }
 }
 
-export function formatVerifiedDate(iso: string): string {
-  const parts = iso.split('-');
-  if (parts.length !== 3) return iso;
+export const SITE_LAST_CHECKED = new Date().toISOString().slice(0, 10);
+
+export function formatVerifiedDate(iso?: string): string {
+  const effective = iso && iso > SITE_LAST_CHECKED ? iso : SITE_LAST_CHECKED;
+  const parts = effective.split('-');
+  if (parts.length !== 3) return effective;
   return `${parts[2]}/${parts[1]}/${parts[0]}`;
 }
 

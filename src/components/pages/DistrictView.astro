@@ -4,7 +4,7 @@ import DealExplorer from '../DealExplorer.astro';
 import NewsletterBanner from '../NewsletterBanner.astro';
 import AffiliateBlock from '../AffiliateBlock.astro';
 import { getVenuesByZip } from '../../data/venues';
-import { districts, type District } from '../../data/districts';
+import { getNeighborDistricts, type District } from '../../data/districts';
 import { districtPath, type Lang } from '../../lib/i18n';
 import { buildBreadcrumbSchema, buildFaqSchema, buildItemListSchema } from '../../lib/seo';
 
@@ -16,7 +16,7 @@ export interface Props {
 const { district, lang } = Astro.props;
 const districtVenues = getVenuesByZip(district.zip);
 const faqs = district.faqs[lang];
-const otherDistricts = districts.filter((d) => d.slug !== district.slug).slice(0, 6);
+const otherDistricts = getNeighborDistricts(district.zip, 6);
 ---
 
 <BaseLayout
@@ -75,7 +75,7 @@ const otherDistricts = districts.filter((d) => d.slug !== district.slug).slice(0
 
       <div>
         <h2 class="serif-title" style="font-size:26px;margin-bottom:14px;">
-          {lang === 'de' ? 'Weitere Bezirke in Wien entdecken' : 'Explore Other Vienna Districts'}
+          {lang === 'de' ? 'Angrenzende & nahe Bezirke in Wien' : 'Explore Neighboring Vienna Districts'}
         </h2>
         <div class="district-grid">
           {otherDistricts.map((od) => (

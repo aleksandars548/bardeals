@@ -1830,6 +1830,42 @@ textarea {
   color: #9e9a94;
 }
 
+.fallback-notice {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--bg-warm);
+  border: 1.5px solid var(--brand-yellow);
+  color: var(--ink);
+  font-size: 13.5px;
+  font-weight: 600;
+  padding: 11px 16px;
+  border-radius: 12px;
+  margin-bottom: 18px;
+}
+
+.btn-whatsapp {
+  background: #effcf3;
+  color: #127a3d;
+  border-color: #bfe9cc;
+}
+
+.btn-whatsapp:hover {
+  background: #25d366;
+  color: #ffffff;
+  border-color: #25d366;
+}
+
+.district-subline-link {
+  color: var(--brand-orange-deep);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.district-subline-link:hover {
+  text-decoration: underline;
+}
+
 /* Responsive */
 @media (max-width: 1180px) {
   .venue-grid {

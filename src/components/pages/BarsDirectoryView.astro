@@ -3,8 +3,9 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import DealExplorer from '../DealExplorer.astro';
 import NewsletterBanner from '../NewsletterBanner.astro';
 import { venues } from '../../data/venues';
+import { districts } from '../../data/districts';
 import { buildBreadcrumbSchema, buildItemListSchema } from '../../lib/seo';
-import type { Lang } from '../../lib/i18n';
+import { districtPath, type Lang } from '../../lib/i18n';
 
 export interface Props {
   lang: Lang;
@@ -53,6 +54,17 @@ const description =
           ? 'Filtere nach Uhrzeit, Bezirk oder Deal-Typ — oder wechsle direkt in die Kartenansicht.'
           : 'Filter by live happy hour time, Vienna district or drink deal — or switch straight to the interactive map.'}
       </p>
+
+      <nav class="chip-row" style="margin-top:18px;" aria-label={lang === 'de' ? 'Wiener Bezirke' : 'Vienna districts'}>
+        {districts.map((d) => {
+          const count = venues.filter((v) => v.zip === d.zip).length;
+          return (
+            <a class="chip" href={districtPath(d.slug, lang)}>
+              {d.zip} {d.name} ({count})
+            </a>
+          );
+        })}
+      </nav>
     </div>
   </section>
 

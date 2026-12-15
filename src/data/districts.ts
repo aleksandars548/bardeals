@@ -464,8 +464,108 @@ export const districts: District[] = [
       ],
     },
   },
+  {
+    zip: '1110',
+    slug: '1110-simmering',
+    name: 'Simmering',
+    areaNote: {
+      en: 'Simmeringer Hauptstraße & U3 Corridor',
+      de: 'Simmeringer Hauptstraße & U3-Achse',
+    },
+    image: '/assets/img/bars/belushis.jpg',
+    intro: {
+      en: 'Directly on the U3 line in southeast Vienna, 1110 Simmering is home to relaxed local café-bars and one of Vienna’s longest daily happy hours (6 hours straight at Café Frog).',
+      de: 'Entlang der U3-Achse bietet 1110 Simmering entspannte Nachbarschafts-Bars und mit dem Café Frog eine der längsten täglichen Happy Hours in ganz Wien (6 Stunden täglich).',
+    },
+    seoTitle: {
+      en: 'Happy Hour 1110 Simmering Vienna (6-Hour Daily Deals) | BarDeals',
+      de: 'Happy Hour 1110 Simmering Wien (6-Stunden Deals) | BarDeals',
+    },
+    seoDescription: {
+      en: 'Find verified happy hours and affordable neighbourhood bars in 1110 Simmering, Vienna, including Café Frog’s daily 16:00–22:00 happy hour.',
+      de: 'Finde geprüfte Happy Hours und gemütliche Bars in 1110 Simmering, Wien — inklusive der 6-stündigen Happy Hour im Café Frog.',
+    },
+    transit: 'U3 Simmering / Enkplatz / Zippererstraße · Tram 11, 71',
+    faqs: {
+      en: [
+        {
+          q: 'Which bar in 1110 Simmering has a daily happy hour?',
+          a: 'Café Frog on Simmeringer Hauptstraße 165 runs a generous daily 6-hour happy hour from 16:00 to 22:00.',
+        },
+      ],
+      de: [
+        {
+          q: 'Welche Bar in 1110 Simmering hat eine tägliche Happy Hour?',
+          a: 'Das Café Frog auf der Simmeringer Hauptstraße 165 bietet täglich von 16:00 bis 22:00 Uhr eine 6-stündige Happy Hour.',
+        },
+      ],
+    },
+  },
+  {
+    zip: '1180',
+    slug: '1180-waehring',
+    name: 'Währing',
+    areaNote: {
+      en: 'BOKU Campus, Währinger Straße & Kutschkermarkt',
+      de: 'BOKU Campus, Währinger Straße & Kutschkermarkt',
+    },
+    image: '/assets/img/bars/Charlie-Ps-Irish-Pub-Vienna.webp',
+    intro: {
+      en: 'Green, cosy and packed with BOKU university students, 1180 Währing connects directly to the Währinger Gürtel bar strip and hosts welcoming Irish pub student nights.',
+      de: 'Gemütlich, studentisch und direkt an den Währinger Gürtel angebunden: 1180 Währing rund um BOKU und Kutschkermarkt punktet mit entspannten Pubs und Student Nights.',
+    },
+    seoTitle: {
+      en: 'Happy Hour & Student Bars in 1180 Währing Vienna (BOKU) | BarDeals',
+      de: 'Happy Hour & Studentenbars in 1180 Währing Wien (BOKU) | BarDeals',
+    },
+    seoDescription: {
+      en: 'Discover Irish pub student nights, discounted pints and local bars in 1180 Währing near BOKU University, Vienna.',
+      de: 'Entdecke Irish-Pub Student Nights, günstige Pints und gemütliche Bars in 1180 Währing nahe der BOKU Wien.',
+    },
+    transit: 'U6 Währinger Straße-Volksoper · Tram 40, 41, 42',
+    faqs: {
+      en: [
+        {
+          q: 'Where do BOKU students go for pub deals in 1180 Währing?',
+          a: 'Na-nÓg Irish Pub on Anastasius-Grün-Gasse 6 is a local BOKU favourite for Student Nights and discounted pints, just minutes from Währinger Gürtel.',
+        },
+      ],
+      de: [
+        {
+          q: 'Wo gehen BOKU-Studierende in 1180 Währing gerne auf ein Bier?',
+          a: 'Das Na-nÓg Irish Pub in der Anastasius-Grün-Gasse 6 ist bei BOKU-Studierenden besonders für seine Student Nights und faire Pint-Preise beliebt.',
+        },
+      ],
+    },
+  },
 ];
 
 export function getDistrictByZip(zip: string): District | undefined {
   return districts.find((d) => d.zip === zip);
+}
+
+const NEIGHBOR_ZIPS: Record<string, string[]> = {
+  '1010': ['1020', '1030', '1040', '1060', '1070', '1080', '1090'],
+  '1020': ['1010', '1030', '1090', '1040', '1070', '1080'],
+  '1030': ['1010', '1020', '1040', '1100', '1110', '1050'],
+  '1040': ['1010', '1030', '1050', '1060', '1100', '1070'],
+  '1050': ['1040', '1060', '1100', '1150', '1070', '1010'],
+  '1060': ['1010', '1040', '1050', '1070', '1150', '1080'],
+  '1070': ['1010', '1060', '1080', '1150', '1160', '1090'],
+  '1080': ['1010', '1070', '1090', '1160', '1180', '1060'],
+  '1090': ['1010', '1020', '1080', '1180', '1070', '1160'],
+  '1100': ['1030', '1040', '1050', '1110', '1060', '1010'],
+  '1110': ['1030', '1100', '1020', '1040', '1010', '1050'],
+  '1150': ['1060', '1070', '1160', '1050', '1080', '1010'],
+  '1160': ['1070', '1080', '1150', '1180', '1090', '1060'],
+  '1180': ['1090', '1080', '1160', '1070', '1010', '1020'],
+};
+
+export function getNeighborDistricts(zip: string, limit = 6): District[] {
+  const preferred = NEIGHBOR_ZIPS[zip] || [];
+  const picked = preferred
+    .map((z) => getDistrictByZip(z))
+    .filter((d): d is District => Boolean(d));
+  const rest = districts.filter((d) => d.zip !== zip && !picked.some((p) => p.zip === d.zip));
+  return [...picked, ...rest].slice(0, limit);
 }

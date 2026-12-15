@@ -20,6 +20,38 @@ const description =
   lang === 'de'
     ? 'Alle recherchierten Wien Nightlife-Guides: Getränkepreise, beste Happy Hours, Rooftop-Bars, Irish Pubs & Pub-Quizzes, Bermudadreieck & Afterwork.'
     : 'In-depth Vienna bar & nightlife guides: beer & cocktail prices, best happy hours, rooftop bars, Irish pub quizzes, Bermudadreieck & after-work drinks.';
+const guideCategoryMap: Record<string, string> = {
+  'best-happy-hours-vienna': 'deals-prices',
+  'beer-drink-prices-vienna': 'deals-prices',
+  'cheap-cocktails-vienna': 'deals-prices',
+  'best-student-bars-vienna': 'deals-prices',
+  'best-rooftop-bars-vienna': 'neighborhoods',
+  'bermudadreieck-vienna-guide': 'neighborhoods',
+  'donaukanal-bars-vienna': 'neighborhoods',
+  'afterwork-drinks-vienna': 'groups-events',
+  'birthday-group-bars-vienna': 'groups-events',
+  'best-irish-pubs-pub-quiz-vienna': 'pubs-beer',
+  'best-sports-bars-vienna': 'pubs-beer',
+  'best-craft-beer-bars-vienna': 'pubs-beer',
+  'best-happy-hours-bars-graz': 'austria-cities',
+};
+
+const allCategoryDefs = [
+  { id: 'deals-prices', label: { en: 'Deals & Prices', de: 'Deals & Preise' } },
+  { id: 'neighborhoods', label: { en: 'Districts & Rooftops', de: 'Grätzl & Rooftops' } },
+  { id: 'pubs-beer', label: { en: 'Pubs, Quiz & Craft Beer', de: 'Pubs, Quiz & Craft Beer' } },
+  { id: 'groups-events', label: { en: 'After-Work & Groups', de: 'Afterwork & Gruppen' } },
+  { id: 'austria-cities', label: { en: 'Austria Cities', de: 'Österreich Städte' } },
+  { id: 'clubs-late', label: { en: 'Clubs', de: 'Clubs' } },
+];
+
+// Dynamically hide any category tab that currently has 0 published articles
+const visibleCategories = allCategoryDefs
+  .map((cat) => ({
+    ...cat,
+    count: guides.filter((g) => (guideCategoryMap[g.id] || 'deals-prices') === cat.id).length,
+  }))
+  .filter((cat) => cat.count > 0);
 ---
 
 <BaseLayout
@@ -48,14 +80,27 @@ const description =
         {lang === 'de' ? 'Bar-Guides, Preisvergleiche & Insider-Tipps für Wien' : 'Vienna Bar Guides, Price Comparisons & Local Tips'}
       </h1>
       <p class="section-sub">{description}</p>
+
+      {visibleCategories.length > 1 && (
+        <div class="chip-row" style="margin-top:20px;" role="tablist" aria-label={lang === 'de' ? 'Guide-Kategorien' : 'Guide categories'} data-guide-tabs>
+          <button type="button" class="chip active" data-guide-filter="all" role="tab" aria-selected="true">
+            {lang === 'de' ? `Alle (${guides.length})` : `All (${guides.length})`}
+          </button>
+          {visibleCategories.map((cat) => (
+            <button type="button" class="chip" data-guide-filter={cat.id} role="tab" aria-selected="false">
+              {cat.label[lang]} ({cat.count})
+            </button>
+          ))}
+        </div>
+      )}
     </div>
   </section>
 
   <section class="section">
     <div class="container" style="display:grid;gap:28px;">
-      <div class="venue-grid-3">
+      <div class="venue-grid-3" data-guide-grid>
         {guides.map((g) => (
-          <article class="venue-card">
+          <article class="venue-card" data-guide-card data-guide-cat={guideCategoryMap[g.id] || 'deals-prices'}>
             <a class="venue-media" href={guidePath(g.enSlug, g.deSlug, lang)}>
               <img src={g.image || '/assets/img/bars/hard-rock-cafe.webp'} alt={g.title[lang]} loading="lazy" />
               <span class="status-pill" style="background:var(--brand-yellow);">{g.kicker[lang]}</span>
@@ -80,6 +125,27 @@ const description =
       <AffiliateBlock lang={lang} />
     </div>
   </section>
+
+  <script is:inline>
+    (function () {
+      const tabs = document.querySelectorAll('[data-guide-filter]');
+      const cards = document.querySelectorAll('[data-guide-card]');
+      if (!tabs.length || !cards.length) return;
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const cat = tab.dataset.guideFilter;
+          tabs.forEach((t) => {
+            const active = t === tab;
+            t.classList.toggle('active', active);
+            t.setAttribute('aria-selected', active ? 'true' : 'false');
+          });
+          cards.forEach((card) => {
+            card.style.display = cat === 'all' || card.dataset.guideCat === cat ? '' : 'none';
+          });
+        });
+      });
+    })();
+  </script>
 
   <NewsletterBanner lang={lang} />
 </BaseLayout>

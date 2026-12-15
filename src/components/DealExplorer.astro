@@ -156,6 +156,8 @@ const whenButtons = [
       <div id="dealsMap"></div>
     </div>
 
+    <div id="explorerFallbackNotice" class="fallback-notice" role="status" style="display:none;"></div>
+
     <div class="venue-grid" id="explorerGrid">
       {orderedVenues.map((venue) => (
         <VenueCard venue={venue} lang={lang} />
@@ -196,6 +198,7 @@ const whenButtons = [
     const cards = Array.from(root.querySelectorAll('[data-venue-card]'));
     const grid = document.getElementById('explorerGrid');
     const statusEl = document.getElementById('explorerStatus');
+    const fallbackNoticeEl = document.getElementById('explorerFallbackNotice');
     const emptyEl = document.getElementById('explorerEmpty');
     const mapPanel = document.getElementById('dealsMapPanel');
     const searchInput = document.getElementById('builderSearchInput');
@@ -355,12 +358,47 @@ const whenButtons = [
           lng,
           offer: activeDeal?.text || '',
           open: Boolean(openDeal),
+          hasToday: Boolean(todayDeal),
+          matchesBase: matchesType && matchesZip && matchesSearch,
           hasPhoto: card.dataset.hasPhoto === '1',
           featured: card.dataset.featured === '1',
           km,
           visible: matchesType && matchesZip && matchesSearch && matchesWhen,
         };
       });
+
+      let fallbackMode = null;
+      if (whenMode === 'now' && !evaluated.some((item) => item.visible)) {
+        const todayMatches = evaluated.filter((item) => item.matchesBase && item.hasToday);
+        if (todayMatches.length > 0) {
+          todayMatches.forEach((item) => { item.visible = true; });
+          fallbackMode = 'today';
+        } else {
+          const baseMatches = evaluated.filter((item) => item.matchesBase);
+          if (baseMatches.length > 0) {
+            baseMatches.forEach((item) => { item.visible = true; });
+            fallbackMode = 'all';
+          }
+        }
+      }
+
+      if (fallbackNoticeEl) {
+        if (fallbackMode === 'today') {
+          fallbackNoticeEl.textContent =
+            lang === 'de'
+              ? '⏰ Aktuell kein Deal aktiv — wir zeigen dir die heutigen Deals.'
+              : "⏰ No deals active right now — showing today's upcoming deals.";
+          fallbackNoticeEl.style.display = 'flex';
+        } else if (fallbackMode === 'all') {
+          fallbackNoticeEl.textContent =
+            lang === 'de'
+              ? '⏰ Aktuell kein Deal aktiv — wir zeigen dir alle passenden Deals.'
+              : '⏰ No deals active right now — showing all matching deals.';
+          fallbackNoticeEl.style.display = 'flex';
+        } else {
+          fallbackNoticeEl.style.display = 'none';
+        }
+      }
 
       evaluated.sort((a, b) => {
         if (a.open !== b.open) return a.open ? -1 : 1;
