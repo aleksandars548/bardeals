@@ -1673,6 +1673,57 @@ textarea {
   line-height: 1.75;
 }
 
+.guide-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: #ffffff;
+  box-shadow: var(--shadow-card);
+}
+
+.guide-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  text-align: left;
+}
+
+.guide-table th {
+  background: var(--bg-warm);
+  color: var(--ink);
+  font-weight: 800;
+  padding: 13px 16px;
+  border-bottom: 2px solid var(--brand-yellow);
+  white-space: nowrap;
+}
+
+.guide-table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+  color: var(--ink-2);
+  vertical-align: top;
+}
+
+.guide-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.guide-sources {
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 18px 20px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.guide-sources ul {
+  margin: 8px 0 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 4px;
+}
+
 .legal-todo {
   background: #fff8e1;
   border: 1.5px solid #f0c95c;

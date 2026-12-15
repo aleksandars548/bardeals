@@ -236,16 +236,10 @@ const description =
       </div>
 
       <div class="venue-grid-3" style="margin-bottom:26px;">
-        {guides.map((g, idx) => {
-          const guideImages = [
-            '/assets/img/bars/hard-rock-cafe.webp',
-            '/assets/img/bars/admiral-arena.webp',
-            '/assets/img/bars/belushis1.jpg',
-          ];
-          return (
+        {guides.slice(0, 6).map((g) => (
             <article class="venue-card">
               <a class="venue-media" href={guidePath(g.enSlug, g.deSlug, lang)}>
-                <img src={guideImages[idx] || guideImages[0]} alt={g.title[lang]} loading="lazy" />
+                <img src={g.image || '/assets/img/bars/hard-rock-cafe.webp'} alt={g.title[lang]} loading="lazy" />
                 <span class="status-pill" style="background:var(--brand-yellow);">{g.kicker[lang]}</span>
               </a>
               <div class="venue-body">
@@ -260,8 +254,7 @@ const description =
                 </a>
               </div>
             </article>
-          );
-        })}
+        ))}
       </div>
 
       <AffiliateBlock lang={lang} />
