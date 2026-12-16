@@ -32,8 +32,8 @@ const title =
     : 'Happy Hour Near Me in Vienna — Open Now (€2.50 Beer, €5.50 Cocktails) | BarDeals';
 const description =
   lang === 'de'
-    ? 'Finde heute 50+ geprüfte Happy Hours, Cocktail-Angebote ab €5,50, günstiges Bier ab €2,50 und 1+1 Deals in Wien — mit Live-Karte, „Jetzt aktiv“-Filter & Bezirken.'
-    : 'Find 50+ verified happy hours & cheap bars near you in Vienna open now: €2.50 beers, €5.50 cocktails, 2-for-1 long drinks, sports bars & interactive map.';
+    ? `Finde heute ${venues.length} geprüfte Happy Hours, Cocktail-Angebote ab €5,50, günstiges Bier ab €2,50 und 1+1 Deals in Wien — mit Live-Karte, „Jetzt aktiv“-Filter & ${districts.length} Bezirken.`
+    : `Find ${venues.length} verified happy hours & cheap bars near you in Vienna open now: €2.50 beers, €5.50 cocktails, 2-for-1 long drinks, sports bars & interactive map.`;
 ---
 
 <BaseLayout
@@ -180,7 +180,7 @@ const description =
           </h2>
         </div>
         <a class="text-link" href={lang === 'de' ? '/de/bars/' : '/bars/'}>
-          <span>{lang === 'de' ? 'Alle Bars ansehen' : 'See all venues'}</span>
+          <span>{lang === 'de' ? `Alle ${venues.length} Bars in Wien` : `Browse all ${venues.length} Bars in Vienna`}</span>
           <ArrowIcon size={15} />
         </a>
       </div>

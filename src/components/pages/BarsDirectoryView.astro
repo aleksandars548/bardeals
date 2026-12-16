@@ -2,24 +2,117 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import DealExplorer from '../DealExplorer.astro';
 import NewsletterBanner from '../NewsletterBanner.astro';
+import AffiliateBlock from '../AffiliateBlock.astro';
+import ArrowIcon from '../ArrowIcon.astro';
 import { venues } from '../../data/venues';
-import { districts } from '../../data/districts';
-import { buildBreadcrumbSchema, buildItemListSchema } from '../../lib/seo';
-import { districtPath, type Lang } from '../../lib/i18n';
+import { districts, getDistrictByZip } from '../../data/districts';
+import { buildBreadcrumbSchema, buildFaqSchema, buildItemListSchema } from '../../lib/seo';
+import { SITE_URL, categoryPath, districtPath, venuePath, type Lang } from '../../lib/i18n';
 
 export interface Props {
   lang: Lang;
 }
 
 const { lang } = Astro.props;
+const homeHref = lang === 'de' ? '/de/' : '/';
+const pageHref = lang === 'de' ? '/de/bars/' : '/bars/';
+
 const title =
   lang === 'de'
-    ? `Alle ${venues.length} Bars & Happy Hours in Wien | BarDeals.at`
-    : `All ${venues.length} Vienna Bars & Happy Hours | BarDeals.at`;
+    ? `Bars in Wien (2027) — Alle ${venues.length} Lokale nach Bezirk & Kategorie | BarDeals`
+    : `Bars in Vienna (2027) — Complete Directory of ${venues.length} Pubs, Cocktail & Sports Bars | BarDeals`;
 const description =
   lang === 'de'
-    ? `Durchsuche alle ${venues.length} geprüften Bars, Irish Pubs, Cocktailbars und Sportsbars in Wien mit Happy-Hour-Zeiten, Preisen und Karte.`
-    : `Browse all ${venues.length} verified bars, Irish pubs, cocktail bars and sports bars in Vienna with happy-hour schedules, prices and map.`;
+    ? `Das komplette Verzeichnis aller ${venues.length} geprüften Bars in Wien in ${districts.length} Bezirken: Cocktailbars, Irish Pubs, Sportsbars, Rooftops & Studentenbars mit Karte.`
+    : `Browse the complete directory of ${venues.length} verified bars in Vienna across ${districts.length} districts: cocktail bars, Irish pubs, sports bars, rooftops, student bars & interactive map.`;
+
+const venueTypeCards = [
+  {
+    icon: '🍸',
+    label: { en: 'Cocktail Bars', de: 'Cocktailbars' },
+    count: venues.filter((v) => /cocktail|mexican|aperitivo|lounge/i.test(v.category)).length,
+    href: categoryPath('cocktail-happy-hour', 'cocktail-happy-hour', lang),
+    note: { en: 'Classic lounges, tiki & happy hours from €5.40', de: 'Cocktailbars, Tiki & Happy Hours ab €5,40' },
+  },
+  {
+    icon: '🍀',
+    label: { en: 'Irish Pubs & Craft Beer', de: 'Irish Pubs & Craft Beer' },
+    count: venues.filter((v) => /irish|pub|brew|craft/i.test(v.category)).length,
+    href: lang === 'de' ? '/de/blog/beste-irish-pubs-pub-quiz-wien/' : '/blog/best-irish-pubs-pub-quiz-vienna/',
+    note: { en: 'Guinness, pub quizzes & Vienna microbreweries', de: 'Guinness, Pub-Quizzes & Wiener Brauereien' },
+  },
+  {
+    icon: '⚽',
+    label: { en: 'Sports Bars', de: 'Sportsbars' },
+    count: venues.filter((v) => v.deals.some((d) => d.types.includes('sports'))).length,
+    href: categoryPath('sports-bars', 'sportsbars', lang),
+    note: { en: 'Champions League, Premier League, NFL & F1', de: 'Champions League, Premier League, NFL & F1' },
+  },
+  {
+    icon: '🎓',
+    label: { en: 'Student & Budget Bars', de: 'Studenten- & günstige Bars' },
+    count: venues.filter((v) => v.deals.some((d) => d.types.includes('student'))).length,
+    href: categoryPath('student-bars', 'studentenbars', lang),
+    note: { en: 'Uni Wien, TU & WU favourites from €2.50', de: 'Uni Wien, TU & WU Lokale ab €2,50' },
+  },
+  {
+    icon: '🌇',
+    label: { en: 'Rooftop & Waterfront', de: 'Rooftop & Donaukanal' },
+    count: venues.filter((v) => /rooftop|waterfront|garden/i.test(v.category)).length,
+    href: lang === 'de' ? '/de/blog/beste-rooftop-bars-wien/' : '/blog/best-rooftop-bars-vienna/',
+    note: { en: 'Skyline views, Badeschiff & summer decks', de: 'Skyline-Blick, Badeschiff & Sommer-Decks' },
+  },
+  {
+    icon: '🌙',
+    label: { en: 'Late-Night Bars', de: 'Late-Night Bars' },
+    count: venues.filter((v) => v.deals.some((d) => d.types.includes('late'))).length,
+    href: categoryPath('late-night-happy-hour', 'late-night-bars', lang),
+    note: { en: 'Open past midnight in 1010, 1070 & Gürtel', de: 'Lange offen in 1010, Neubau & am Gürtel' },
+  },
+];
+
+const sortedAlphabetical = [...venues].sort((a, b) => a.name.localeCompare(b.name, lang));
+
+const faqs =
+  lang === 'de'
+    ? [
+        {
+          q: `Wie viele Bars in Wien sind im BarDeals-Verzeichnis gelistet?`,
+          a: `Aktuell umfasst unser Verzeichnis ${venues.length} geprüfte Bars, Irish Pubs, Cocktailbars, Craft-Beer-Lokale, Rooftops und Sportsbars in ${districts.length} Wiener Bezirken — jeweils mit eigener Detailseite, Adresse und Karte.`,
+        },
+        {
+          q: 'Was ist der Unterschied zwischen der Startseite und dieser „Bars in Wien“-Übersicht?',
+          a: 'Die Startseite (bardeals.at/de/) fokussiert sich auf tagesaktuelle Happy Hours und Deals, die heute bzw. gerade jetzt aktiv sind. Diese Verzeichnisseite bietet den vollständigen Überblick über alle Wiener Lokale nach Kategorie, Bezirk und A–Z.',
+        },
+        {
+          q: 'In welchen Wiener Bezirken gibt es die meisten Bars?',
+          a: 'Die höchste Dichte findest du in 1010 Innere Stadt (Bermudadreieck / Schwedenplatz), 1070 Neubau (Siebensterngasse & Spittelberg), 1060 Mariahilf, 1040 Wieden und 1090 Alsergrund.',
+        },
+      ]
+    : [
+        {
+          q: 'How many bars in Vienna are listed in the BarDeals directory?',
+          a: `Our directory currently covers ${venues.length} verified Vienna bars, Irish pubs, cocktail lounges, sports bars, microbreweries and rooftop venues across ${districts.length} Vienna districts — each with its own dedicated page, map and schedule.`,
+        },
+        {
+          q: 'What is the difference between the BarDeals homepage and the Bars in Vienna directory?',
+          a: 'Our homepage (bardeals.at) focuses on live happy hours and drink specials active right now or tonight. This Bars in Vienna directory is your complete A–Z, district-by-district and venue-type guide to all listed Vienna venues.',
+        },
+        {
+          q: 'Which Vienna districts have the best bar nightlife?',
+          a: '1010 Innere Stadt (Bermudadreieck & Schwedenplatz), 1070 Neubau (Siebensterngasse & Spittelberg), 1060 Mariahilf, 1040 Wieden and 1090 Alsergrund have Vienna’s highest concentration of bars and pubs.',
+        },
+      ];
+
+const collectionSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: title,
+  description,
+  url: `${SITE_URL}${pageHref}`,
+  inLanguage: lang === 'de' ? 'de-AT' : 'en',
+  isPartOf: { '@type': 'WebSite', name: 'BarDeals.at', url: SITE_URL },
+};
 ---
 
 <BaseLayout
@@ -32,28 +125,46 @@ const description =
   loadLeaflet={true}
   schemas={[
     buildBreadcrumbSchema([
-      { name: 'BarDeals', url: lang === 'de' ? '/de/' : '/' },
-      { name: lang === 'de' ? 'Alle Bars' : 'All Bars', url: lang === 'de' ? '/de/bars/' : '/bars/' },
+      { name: 'Home', url: homeHref },
+      { name: lang === 'de' ? 'Bars in Wien' : 'Bars in Vienna', url: pageHref },
     ]),
+    collectionSchema,
     buildItemListSchema(title, venues, lang),
+    buildFaqSchema(faqs),
   ]}
 >
   <section class="page-hero">
     <div class="container">
       <nav class="breadcrumbs" aria-label="Breadcrumb">
-        <a href={lang === 'de' ? '/de/' : '/'}>Home</a>
+        <a href={homeHref}>Home</a>
         <span>/</span>
-        <span>{lang === 'de' ? 'Alle Bars' : 'All Bars'}</span>
+        <span>{lang === 'de' ? 'Bars in Wien' : 'Bars in Vienna'}</span>
       </nav>
-      <p class="kicker">{lang === 'de' ? 'Komplettes Verzeichnis' : 'Complete Vienna Directory'}</p>
-      <h1 class="serif-title" style="font-size:clamp(32px,4.5vw,52px);">
-        {lang === 'de' ? `Alle ${venues.length} Bars in Wien` : `All ${venues.length} Bars in Vienna`}
-      </h1>
-      <p class="section-sub">
+      <p class="kicker">
         {lang === 'de'
-          ? 'Filtere nach Uhrzeit, Bezirk oder Deal-Typ — oder wechsle direkt in die Kartenansicht.'
-          : 'Filter by live happy hour time, Vienna district or drink deal — or switch straight to the interactive map.'}
+          ? `Komplettes Wien-Verzeichnis · ${venues.length} Lokale · ${districts.length} Bezirke`
+          : `Complete Vienna Bar Directory · ${venues.length} Venues · ${districts.length} Districts`}
       </p>
+      <h1 class="serif-title" style="font-size:clamp(32px,4.5vw,52px);">
+        {lang === 'de'
+          ? `Bars in Wien: Alle ${venues.length} geprüften Lokale`
+          : `Bars in Vienna: Complete Directory of ${venues.length} Venues`}
+      </h1>
+      <p class="section-sub" style="max-width:780px;">
+        {lang === 'de'
+          ? 'Entdecke Wiens beste Cocktailbars, Irish Pubs, Sportsbars, Studentenlokale und Rooftops nach Bezirk, Kategorie oder A–Z — jedes Lokal mit Adresse, Zeiten und direkter Karte.'
+          : 'Explore Vienna’s best cocktail bars, Irish pubs, sports bars, craft breweries, student hangouts and rooftop bars by district, venue type or A–Z — each with its own verified profile and map.'}
+      </p>
+
+      <div class="chip-row" style="margin-top:16px;">
+        <a class="btn btn-primary btn-sm" href={homeHref}>
+          <span>{lang === 'de' ? 'Aktive Happy Hours heute ansehen' : 'See Live Happy Hours Open Now'}</span>
+          <ArrowIcon size={15} />
+        </a>
+        <a class="btn btn-outline btn-sm" href="#a-z-directory">
+          {lang === 'de' ? 'Direkt zum A–Z Verzeichnis ↓' : 'Jump to A–Z Index ↓'}
+        </a>
+      </div>
 
       <nav class="chip-row" style="margin-top:18px;" aria-label={lang === 'de' ? 'Wiener Bezirke' : 'Vienna districts'}>
         {districts.map((d) => {
@@ -68,6 +179,98 @@ const description =
     </div>
   </section>
 
+  <!-- Browse Vienna Bars by Venue Type (Distinct Directory Angle vs Homepage) -->
+  <section class="section" style="padding-bottom:10px;">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="kicker">{lang === 'de' ? 'Nach Lokal-Typ sortiert' : 'Browse by Venue Style'}</p>
+          <h2 class="section-title">
+            {lang === 'de' ? 'Welche Art Bar suchst du in Wien?' : 'Vienna Bars by Type & Atmosphere'}
+          </h2>
+        </div>
+      </div>
+
+      <div class="category-strip">
+        {venueTypeCards.map((card) => (
+          <a class="category-tile" href={card.href}>
+            <strong>{card.icon} {card.label[lang]} ({card.count})</strong>
+            <span>{card.note[lang]}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Full Interactive Filterable Directory & Map -->
   <DealExplorer venues={venues} lang={lang} showDistrictFilter={true} defaultMode="all" />
+
+  <!-- Crawlable A–Z Directory Table for Vienna Bars SEO -->
+  <section class="section section-alt section-border" id="a-z-directory">
+    <div class="container" style="display:grid;gap:28px;">
+      <div>
+        <p class="kicker">{lang === 'de' ? 'Kompletter A–Z Index' : 'Complete A–Z Venue Index'}</p>
+        <h2 class="section-title" style="margin-bottom:14px;">
+          {lang === 'de'
+            ? `Alle ${venues.length} Bars in Wien von A bis Z`
+            : `All ${venues.length} Bars in Vienna (A–Z Quick Index)`}
+        </h2>
+        <div class="guide-table-wrap">
+          <table class="guide-table">
+            <thead>
+              <tr>
+                <th>{lang === 'de' ? 'Bar / Lokal' : 'Bar / Venue'}</th>
+                <th>{lang === 'de' ? 'Bezirk' : 'District'}</th>
+                <th>{lang === 'de' ? 'Kategorie' : 'Type'}</th>
+                <th>{lang === 'de' ? 'Adresse' : 'Address'}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {sortedAlphabetical.map((v) => {
+                const dist = getDistrictByZip(v.zip);
+                return (
+                  <tr>
+                    <td>
+                      <a href={venuePath(v.slug, lang)} style="font-weight:700;color:var(--ink);text-decoration:none;">
+                        {v.name}
+                      </a>
+                    </td>
+                    <td>
+                      {dist ? (
+                        <a class="district-subline-link" href={districtPath(dist.slug, lang)}>
+                          {v.zip} {dist.name}
+                        </a>
+                      ) : (
+                        <span>{v.zip}</span>
+                      )}
+                    </td>
+                    <td>{lang === 'de' ? v.categoryDe : v.category}</td>
+                    <td>{v.street}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div>
+        <h2 class="section-title" style="font-size:26px;margin-bottom:14px;">
+          {lang === 'de' ? 'Häufige Fragen zu Bars in Wien' : 'FAQ: Bars in Vienna'}
+        </h2>
+        <div class="faq-list">
+          {faqs.map((f) => (
+            <details open>
+              <summary>{f.q}</summary>
+              <p>{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+
+      <AffiliateBlock lang={lang} />
+    </div>
+  </section>
+
   <NewsletterBanner lang={lang} />
 </BaseLayout>

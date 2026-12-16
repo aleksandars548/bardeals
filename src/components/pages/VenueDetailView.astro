@@ -105,7 +105,7 @@ const resolvedFaqs =
 
 const crumbs = [
   { name: 'Home', url: lang === 'de' ? '/de/' : '/' },
-  { name: 'Bars', url: lang === 'de' ? '/de/bars/' : '/bars/' },
+  { name: lang === 'de' ? 'Bars in Wien' : 'Bars in Vienna', url: lang === 'de' ? '/de/bars/' : '/bars/' },
   ...(district
     ? [{ name: `${district.zip} ${district.name}`, url: districtPath(district.slug, lang) }]
     : []),

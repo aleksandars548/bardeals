@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro build && node scripts/flatten-html-redirects.mjs",
     "preview": "astro preview",
     "check": "astro check",
     "bot:discover": "node scripts/discover-bars.mjs",
