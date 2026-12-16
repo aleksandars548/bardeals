@@ -538,6 +538,80 @@ export const districts: District[] = [
       ],
     },
   },
+  {
+    zip: '1120',
+    slug: '1120-meidling',
+    name: 'Meidling',
+    areaNote: {
+      en: 'Meidlinger Hauptstraße & Bahnhof Meidling',
+      de: 'Meidlinger Hauptstraße & Bahnhof Meidling',
+    },
+    image: '/assets/img/bars/Charlie-Ps-Irish-Pub-Vienna.webp',
+    intro: {
+      en: 'Well connected via U4, U6 and Bahnhof Meidling, 1120 Meidling features classic Viennese neighbourhood pubs including The Golden Harp for Guinness, Formula 1 and live football.',
+      de: 'Optimal erreichbar über U4, U6 und Bahnhof Meidling bietet 1120 Meidling gemütliche Grätzl-Pubs wie The Golden Harp für Guinness, Formel 1 und Live-Fußball.',
+    },
+    seoTitle: {
+      en: 'Happy Hour & Pubs in 1120 Meidling Vienna | BarDeals',
+      de: 'Happy Hour & Pubs in 1120 Meidling Wien | BarDeals',
+    },
+    seoDescription: {
+      en: 'Discover Irish pubs, live Formula 1 & football screens, and local drink spots in 1120 Meidling, Vienna.',
+      de: 'Entdecke Irish Pubs, Formel-1- & Fußball-Screens sowie gemütliche Bars in 1120 Meidling, Wien.',
+    },
+    transit: 'U6 Niederhofstraße / Philadelphiabrücke · U4 Meidling Hauptstraße',
+    faqs: {
+      en: [
+        {
+          q: 'Where can I watch Formula 1 or football in 1120 Meidling?',
+          a: 'The Golden Harp on Meidlinger Hauptstraße 82 pairs fresh Guinness and pub food with big-screen Formula 1 and football broadcasts.',
+        },
+      ],
+      de: [
+        {
+          q: 'Wo kann man in 1120 Meidling Formel 1 oder Fußball schauen?',
+          a: 'Im The Golden Harp auf der Meidlinger Hauptstraße 82 gibt es frisches Guinness, Pub-Food sowie Formel 1 und Fußball auf großen Screens.',
+        },
+      ],
+    },
+  },
+  {
+    zip: '1220',
+    slug: '1220-donaustadt',
+    name: 'Donaustadt',
+    areaNote: {
+      en: 'Kagraner Platz (U1), Alte Donau & Kagran',
+      de: 'Kagraner Platz (U1), Alte Donau & Kagran',
+    },
+    image: '/assets/img/bars/admiral-arena.webp',
+    intro: {
+      en: 'Across the Danube along the U1 line, 1220 Donaustadt combines spacious Viennese beer gardens and tournament big-screen viewing venues like Gasthaus Napoleon at Kagraner Platz.',
+      de: 'Jenseits der Donau entlang der U1 bietet 1220 Donaustadt weitläufige Gastgärten und große Public-Viewing-Adressen wie das Gasthaus Napoleon am Kagraner Platz.',
+    },
+    seoTitle: {
+      en: 'Bars, Beer Gardens & Big Screens in 1220 Donaustadt Vienna | BarDeals',
+      de: 'Bars, Schanigärten & Public Viewing in 1220 Donaustadt Wien | BarDeals',
+    },
+    seoDescription: {
+      en: 'Find large beer gardens, tournament big screens and group-friendly venues in 1220 Donaustadt (Kagran), Vienna.',
+      de: 'Finde große Gastgärten, Public-Viewing-Screens und gruppenfreundliche Lokale in 1220 Donaustadt (Kagran), Wien.',
+    },
+    transit: 'U1 Kagraner Platz / Kagran · Tram 25, 26',
+    faqs: {
+      en: [
+        {
+          q: 'Where is a good big-screen venue for groups in 1220 Donaustadt?',
+          a: 'Gasthaus Napoleon right at Kagraner Platz 33 (U1) features a huge Schanigarten and large screens for major football tournaments.',
+        },
+      ],
+      de: [
+        {
+          q: 'Wo gibt es ein gutes Lokal mit Großbildschirmen in 1220 Donaustadt?',
+          a: 'Das Gasthaus Napoleon direkt am Kagraner Platz 33 (U1) bietet einen riesigen Gastgarten und Großbildschirme für große Turniere.',
+        },
+      ],
+    },
+  },
 ];
 
 export function getDistrictByZip(zip: string): District | undefined {
@@ -556,9 +630,11 @@ const NEIGHBOR_ZIPS: Record<string, string[]> = {
   '1090': ['1010', '1020', '1080', '1180', '1070', '1160'],
   '1100': ['1030', '1040', '1050', '1110', '1060', '1010'],
   '1110': ['1030', '1100', '1020', '1040', '1010', '1050'],
-  '1150': ['1060', '1070', '1160', '1050', '1080', '1010'],
+  '1120': ['1050', '1060', '1100', '1150', '1040', '1010'],
+  '1150': ['1060', '1070', '1160', '1120', '1050', '1080'],
   '1160': ['1070', '1080', '1150', '1180', '1090', '1060'],
   '1180': ['1090', '1080', '1160', '1070', '1010', '1020'],
+  '1220': ['1020', '1010', '1030', '1090', '1110', '1040'],
 };
 
 export function getNeighborDistricts(zip: string, limit = 6): District[] {

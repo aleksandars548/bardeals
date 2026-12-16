@@ -36,6 +36,502 @@ export interface Guide {
 }
 
 export const guides: Guide[] = [
+  // CLUSTER SPOKE 1: Best Bars to Watch Champions League in Vienna
+  {
+    id: 'watch-champions-league-vienna',
+    enSlug: 'best-bars-watch-champions-league-vienna',
+    deSlug: 'champions-league-schauen-wien',
+    updatedAt: '2026-12-16',
+    image: '/assets/img/bars/meinz-bar.webp',
+    kicker: { en: 'Champions League · Vienna', de: 'Champions League Wien' },
+    title: {
+      en: 'Best Bars to Watch Champions League in Vienna (2027): Sky, Canal+ & Midweek Deals',
+      de: 'Champions League schauen in Wien (2027): Die besten Bars mit Sky, Canal+ & Deals',
+    },
+    seoTitle: {
+      en: 'Best Bars to Watch Champions League in Vienna 2027 | Sky & Canal+ Pubs',
+      de: 'Champions League schauen Wien 2027 | Beste Sportsbars & Pubs (Sky & Canal+)',
+    },
+    description: {
+      en: 'Where to watch Tuesday & Wednesday UEFA Champions League 18:45 and 21:00 kick-offs in Vienna — Sky Austria & Canal+ split explained, top bars & midweek food deals.',
+      de: 'Wo du Dienstag & Mittwoch UEFA Champions League (18:45 & 21:00 Uhr) in Wien schaust: Sky & Canal+ Rechte-Überblick, Top-Bars & Wings/Burger-Deals.',
+    },
+    intro: {
+      en: 'Watching UEFA Champions League football in Vienna on Tuesday and Wednesday nights takes a bit of local know-how: Austria splits TV rights across Sky Sport Austria and Canal+ on Wednesdays (before DAZN takes over the bulk of matches from summer 2027). Here are the most reliable Vienna bars for 18:45 and 21:00 European nights — paired with midweek pint and wing deals.',
+      de: 'Dienstag und Mittwoch um 18:45 und 21:00 Uhr fiebert Wien mit der Königsklasse mit. Wichtig: Bis Sommer 2027 zeigt Sky Sport Austria alle Dienstags- und fast alle Mittwochsspiele, während Canal+ ein exklusives Top-Mittwochsspiel hält (ab Sommer 2027 übernimmt DAZN den Großteil). Hier sind die zuverlässigsten Bars in Wien.',
+    },
+    venueSlugs: [
+      'meinz-sportsbar',
+      'belushis',
+      'admiral-arena-prater',
+      'charlie-ps',
+      'munchy-urban-kitchen-sports',
+      'the-long-hall',
+      'pointers-vienna',
+      'chelsea-vienna',
+    ],
+    comparisonTable: {
+      en: {
+        title: 'Best Vienna Bars for Midweek UEFA Champions League (18:45 & 21:00 CET)',
+        headers: ['Venue & District', 'Broadcast / Setup', 'Midweek Deal Highlight', 'Booking Tip'],
+        rows: [
+          ['MEINZ Sportsbar (1010 · Seitenstettengasse 5)', 'Sky & DAZN · Central Bermudadreieck', 'Cocktails, burgers & group tables', 'Book 48h ahead for 21:00 knockout ties'],
+          ["Belushi's Vienna (1100 · Columbusgasse 16)", 'Multi-screen international sports bar', 'Daily 17–21h Happy Hour + Wed €0.50 Wings', 'Great walk-in capacity for 18:45 games'],
+          ['ADMIRAL Arena Prater (1020 · Perspektivstr. 141)', '42 m² & 15 m² giant LED walls', 'Stadium atmosphere + big group tables', 'Best for Simulcast (Konferenz) & knockouts'],
+          ["Charlie P's (1090 · Währinger Str. 3)", '8 big TVs · English & international crowd', 'Cellar Bar Happy Hour + Medical Tuesday', 'Arrive 45–60 min before kick-off'],
+          ['Munchy (1010 · Franz-Josefs-Kai 57)', 'HD screens with sound + 60-seat fan room', 'Handmade Austrian beef smashburgers until 22:00', 'Reserve private fan room for supporter groups'],
+          ['Chelsea (1080 · Lerchenfelder Gürtel)', 'Cult football arches · 1080/U6', 'Fair Gürtel pint prices & passionate fans', 'Iconic for Austrian & English club fans'],
+        ],
+      },
+      de: {
+        title: 'Die besten Bars für Champions League Dienstag & Mittwoch in Wien',
+        headers: ['Lokal & Bezirk', 'Übertragung / Setup', 'Wochentags-Deal', 'Reservierungs-Tipp'],
+        rows: [
+          ['MEINZ Sportsbar (1010 · Seitenstettengasse 5)', 'Sky & DAZN mitten im Bermudadreieck', 'Cocktails, Burger & Gruppentische', 'Für K.o.-Spiele 48h vorher reservieren'],
+          ["Belushi's Vienna (1100 · Columbusgasse 16)", 'Internationale Multi-Screen Sportsbar', 'Täglich 17–21h Happy Hour + Mi €0,50 Wings', 'Ideal schon für den 18:45-Anpfiff'],
+          ['ADMIRAL Arena Prater (1020 · Perspektivstr. 141)', '42 m² & 15 m² riesige LED-Wände', 'Stadion-Feeling & große Gruppentische', 'Perfekt für die Konferenz & Finals'],
+          ["Charlie P's (1090 · Währinger Str. 3)", '8 große TVs · Internationales Publikum', 'Cellar Bar Happy Hour + Medical Tuesday', '45–60 Min. vor Anpfiff da sein'],
+          ['Munchy (1010 · Franz-Josefs-Kai 57)', 'HD-Screens mit Ton + 60er Fan-Raum', 'Frische Smashburger bis 22:00 Uhr', 'Clubraum für Fangruppen buchbar'],
+          ['Chelsea (1080 · Lerchenfelder Gürtel)', 'Kult-Fußball-Lokal in den U6-Bögen', 'Faire Gürtel-Bierpreise & echte Fans', 'Top-Stimmung bei Topspielen'],
+        ],
+      },
+    },
+    internalLinks: {
+      en: [
+        { label: 'Best Sports Bars in Vienna (Hub)', href: '/blog/best-sports-bars-vienna/' },
+        { label: 'Premier League Bars Vienna', href: '/blog/best-bars-watch-premier-league-vienna/' },
+        { label: 'Bars with Big Screens Vienna', href: '/blog/best-bars-big-screens-vienna/' },
+        { label: 'MEINZ Sportsbar (1010)', href: '/bars/meinz-sportsbar/' },
+      ],
+      de: [
+        { label: 'Beste Sportsbars in Wien (Hub)', href: '/de/blog/beste-sportsbars-wien/' },
+        { label: 'Premier League schauen Wien', href: '/de/blog/premier-league-schauen-wien/' },
+        { label: 'Bars mit Großbildschirm Wien', href: '/de/blog/bars-mit-grossbildschirm-wien/' },
+        { label: 'MEINZ Sportsbar (1010)', href: '/de/bars/meinz-sportsbar/' },
+      ],
+    },
+    sections: {
+      en: [
+        {
+          heading: 'Austria Champions League TV Rights Explained (Sky, Canal+ & 2027/28 DAZN Shift)',
+          body: 'Through the end of the 2026/27 season, Sky Sport Austria carries every Tuesday Champions League match plus 8 of 9 Wednesday fixtures and the Final, while Canal+ Austria holds one exclusive first-pick Wednesday match each round. Always check Wednesday listings ahead of time if you are chasing a specific Wednesday blockbuster — bars with multi-provider setups like ADMIRAL Arena Prater, MEINZ Sportsbar and Belushi’s are your safest bets.\n\nFrom the 2027/28 season (summer 2027), DAZN becomes Austria’s main Champions League broadcaster (186 matches), Sky retains the exclusive Tuesday top pick, and Puls 4 / Joyn carries the free-TV Final.',
+        },
+        {
+          heading: 'Best 18:45 Early Kick-Off + Happy Hour Strategy',
+          body: 'Because the early Champions League slot kicks off at 18:45 CET — right in the middle of Vienna’s best after-work happy hours — you can save heavily on your first two rounds. Belushi’s Vienna runs its daily 17:00–21:00 Happy Hour (2-for-1 spirits, €10–€12 beer jugs) right through the early match plus €0.50 Wing Wednesdays. In the 1st district, grab an early pint at Pickwick’s or MEINZ before the 21:00 headline match begins.',
+        },
+      ],
+      de: [
+        {
+          heading: 'Champions League TV-Rechte in Österreich: Sky, Canal+ & ab Sommer 2027 DAZN',
+          body: 'Bis Ende der Saison 2026/27 zeigt Sky Sport Austria alle Dienstags-Spiele, 8 von 9 Mittwochs-Spielen sowie die Konferenz, während Canal+ jede Spielwoche ein exklusives Mittwochs-Topspiel überträgt. Gerade am Mittwoch lohnt daher ein kurzer Blick aufs Lokal-Programm — große Sportsbars wie ADMIRAL Arena Prater, MEINZ und Belushi’s bieten die beste Abdeckung.\n\nAb der Saison 2027/28 (Sommer 2027) übernimmt DAZN den Großteil der Königsklasse (186 Spiele), Sky behält das exklusive Dienstags-Topspiel und das Finale läuft im Free-TV auf Puls 4 / Joyn.',
+        },
+        {
+          heading: 'Perfekt getimt: 18:45-Anpfiff mitten in der Happy Hour',
+          body: 'Die frühen Champions-League-Partien um 18:45 Uhr fallen direkt in die besten Wiener Happy Hours: Im Belushi’s beim Hauptbahnhof läuft täglich von 17:00–21:00 Uhr die Happy Hour (1+1 Drinks, Bierkrüge) und am Mittwoch gibt es zusätzlich €0,50 Chicken Wings — perfekt für den kompletten Fußballabend bis 23:00 Uhr.',
+        },
+      ],
+    },
+    faqs: {
+      en: [
+        {
+          q: 'Where can I watch Wednesday Canal+ Champions League games in Vienna?',
+          a: 'Call or message dedicated multi-provider sports bars like ADMIRAL Arena Prater (1020), MEINZ Sportsbar (1010), Hendricks (1020) or Belushi’s (1100) on matchday morning to confirm the exclusive Wednesday Canal+ fixture.',
+        },
+        {
+          q: 'Do Vienna sports bars show both the 18:45 and 21:00 Champions League kick-offs?',
+          a: 'Yes — all major Vienna sports bars show both the 18:45 early games and the 21:00 main matches, often showing the Sky Konferenz (simulcast) on secondary screens.',
+        },
+      ],
+      de: [
+        {
+          q: 'Wo kann man in Wien das exklusive Canal+ Mittwochsspiel schauen?',
+          a: 'Große Sportsbars wie die ADMIRAL Arena Prater (1020), MEINZ Sportsbar (1010), Hendricks (1020) oder Belushi’s (1100) decken Top-Spiele ab — am Spieltag kurz anrufen oder reservieren lohnt sich immer.',
+        },
+        {
+          q: 'Zeigen Wiener Sportsbars sowohl 18:45 als auch 21:00 Uhr Spiele?',
+          a: 'Ja, alle großen Sportsbars starten rechtzeitig zum 18:45-Anpfiff und zeigen danach das 21:00-Hauptspiel sowie die Konferenz.',
+        },
+      ],
+    },
+    sources: [
+      'Sky Sport Austria, Canal+ Austria & Joyn 2025–2027 UEFA Champions League Rights Announcements',
+      'Official venue sites: admiralarenaprater.at, meinz.at, urbankitchen.at, belushis.com, charlieps.at',
+    ],
+  },
+
+  // CLUSTER SPOKE 2: Best Bars to Watch Premier League in Vienna
+  {
+    id: 'watch-premier-league-vienna',
+    enSlug: 'best-bars-watch-premier-league-vienna',
+    deSlug: 'premier-league-schauen-wien',
+    updatedAt: '2026-12-16',
+    image: '/assets/img/bars/The-Long-Hall-Bar-Vienna.webp',
+    kicker: { en: 'Premier League · Weekend Football', de: 'Premier League Wien' },
+    title: {
+      en: 'Best Bars to Watch Premier League in Vienna (2027): English Commentary, Brunch & Fan Clubs',
+      de: 'Premier League schauen in Wien (2027): Die besten Pubs mit englischem Ton & Brunch',
+    },
+    seoTitle: {
+      en: 'Best Bars to Watch Premier League in Vienna 2027 | Arsenal, Liverpool & Sky Pubs',
+      de: 'Premier League schauen Wien 2027 | Beste Irish Pubs & Sportsbars',
+    },
+    description: {
+      en: 'Where to watch weekend English Premier League football in Vienna: Saturday 13:30 CET brunch + pints, English commentary & supporter pubs (The Long Hall, Charlie P’s, Molly Darcy’s, Belushi’s & Pointers).',
+      de: 'Wo du am Wochenende englische Premier League in Wien schaust: 13:30-Anpfiff mit Brunch & Pint, englischer Kommentar & Fan-Pubs (Long Hall, Charlie P’s, Molly Darcy’s, Belushi’s & Pointers).',
+    },
+    intro: {
+      en: 'Saturday 13:30 CET early kick-offs, packed 16:00 fixtures and Super Sunday derbies feel right at home in Vienna’s Irish pubs and international sports bars — many pairing live Sky Sport Premier League feeds with full English breakfasts, pints of Guinness and lively supporter crowds.',
+      de: 'Samstags ab 13:30 Uhr und am Super Sunday verwandeln sich Wiens Irish Pubs und Sportsbars in kleine englische Stadien — inklusive Full Irish Breakfast, frischem Guinness und oft auch englischem Live-Kommentar.',
+    },
+    venueSlugs: [
+      'the-long-hall',
+      'charlie-ps',
+      'molly-darcys-vienna',
+      'belushis',
+      'pointers-vienna',
+      'the-short-hall',
+      'flanagans-vienna',
+      'shebeen-vienna',
+    ],
+    comparisonTable: {
+      en: {
+        title: 'Best Vienna Pubs for Weekend Premier League Football',
+        headers: ['Pub / Bar & District', 'Premier League Highlight', 'Weekend Food & Drink', 'Best For'],
+        rows: [
+          ['The Long Hall (1080 · Florianigasse 2)', '8 indoor screens + outdoor screen · Supporter favorite', 'Weekend brunch, Irish breakfast & pints', 'Arsenal / Celtic fans & Saturday 13:30 brunch'],
+          ["Charlie P's (1090 · Währinger Str. 3)", 'Premier League + English commentary on 8 big TVs', 'Famous burgers, Guinness & Cellar Bar Happy Hour', 'Expats, students & Super Sunday crowds'],
+          ["Molly Darcy's (1010 · Teinfaltstraße 6)", 'Big-screen Premier League near Rathaus/Schottentor', 'Classic pub grub & Guinness on tap', 'Central 1010 historic pub atmosphere'],
+          ["Belushi's Vienna (1100 · Columbusgasse 16)", 'International sports bar by Hauptbahnhof', 'Daily 17–21h Happy Hour & beer jugs', 'Travelers & late Saturday 18:30 games'],
+          ['Pointers (1040 · Resselgasse 5)', 'Sky Sport partner · 3 flat-screens + 3 big screens', 'Gourmet burgers & large Karlsplatz patio', 'TU Wien / 1040 groups & sunny Sundays'],
+          ["Flanagan's (1010 · Schwarzenbergstr. 1–3)", 'Irish-owned classic · English & Scottish football', 'Traditional Irish stew, fish & chips & pints', 'Tourists & 1st-district derby atmosphere'],
+        ],
+      },
+      de: {
+        title: 'Die besten Pubs für Premier League am Wochenende in Wien',
+        headers: ['Pub / Bar & Bezirk', 'Premier-League-Vorteil', 'Essen & Drinks', 'Ideal für'],
+        rows: [
+          ['The Long Hall (1080 · Florianigasse 2)', '8 Indoor-Screens + Outdoor-Screen', 'Wochenend-Brunch, Irish Breakfast & Pints', 'Samstag 13:30 Anpfiff & Fan-Atmosphäre'],
+          ["Charlie P's (1090 · Währinger Str. 3)", 'Premier League inkl. englischem Kommentar (8 TVs)', 'Top Burger, Guinness & Cellar Happy Hour', 'Expats, Studierende & Super Sunday'],
+          ["Molly Darcy's (1010 · Teinfaltstraße 6)", 'Große Leinwand beim Rathaus/Schottentor', 'Klassisches Pub-Food & frisches Guinness', 'Zentrales 1010 Pub-Flair'],
+          ["Belushi's Vienna (1100 · Columbusgasse 16)", 'Internationale Sportsbar am Hauptbahnhof', 'Täglich 17–21h Happy Hour & Bierkrüge', 'Reisende & späte Samstagsspiele (18:30)'],
+          ['Pointers (1040 · Resselgasse 5)', 'Sky Sport Partner · 3 Flat- + 3 Großbildschirme', 'Burger & großer Schanigarten am Karlsplatz', 'Gruppen in 1040 & sonnige Sonntage'],
+          ["Flanagan's (1010 · Schwarzenbergstr. 1–3)", 'Irisch geführter Klassiker in 1010', 'Irish Stew, Fish & Chips & Guinness', 'Derbys im 1. Bezirk'],
+        ],
+      },
+    },
+    internalLinks: {
+      en: [
+        { label: 'Best Irish Pubs in Vienna', href: '/blog/best-irish-pubs-pub-quiz-vienna/' },
+        { label: 'Champions League Bars Vienna', href: '/blog/best-bars-watch-champions-league-vienna/' },
+        { label: 'Best Sports Bars in Vienna (Hub)', href: '/blog/best-sports-bars-vienna/' },
+        { label: 'The Long Hall (1080)', href: '/bars/the-long-hall/' },
+      ],
+      de: [
+        { label: 'Beste Irish Pubs in Wien', href: '/de/blog/beste-irish-pubs-pub-quiz-wien/' },
+        { label: 'Champions League schauen Wien', href: '/de/blog/champions-league-schauen-wien/' },
+        { label: 'Beste Sportsbars in Wien (Hub)', href: '/de/blog/beste-sportsbars-wien/' },
+        { label: 'The Long Hall (1080)', href: '/de/bars/the-long-hall/' },
+      ],
+    },
+    sections: {
+      en: [
+        {
+          heading: 'Saturday 13:30 CET Early Kick-Offs: Brunch + First Pint',
+          body: 'Not every Vienna bar opens in time for the 13:30 CET Saturday Premier League kick-off. Your most reliable early-opening options are The Long Hall (1080, famous for its weekend brunch), Charlie P’s (1090), Molly Darcy’s (1010), Flanagan’s (1010) and Pointers (1040). Booking a booth ahead of big six clashes (North London Derby, Liverpool vs. Man City) guarantees a direct sightline.',
+        },
+        {
+          heading: 'Finding English Commentary & Multiple Matches at 16:00',
+          body: 'Because Sky Sport Austria broadcasts Premier League fixtures with dual audio tracks, Irish pubs like Charlie P’s, The Long Hall, The Short Hall and Shebeen frequently run English commentary for headline clashes — and split different rooms or TV banks so you can catch simultaneous 16:00 kick-offs.',
+        },
+      ],
+      de: [
+        {
+          heading: 'Samstag 13:30 Uhr Anpfiff: Brunch & erstes Pint',
+          body: 'Viele normale Bars öffnen erst am späten Nachmittag — für das frühe 13:30-Premier-League-Spiel am Samstag sind The Long Hall (1080, inkl. Wochenend-Brunch), Charlie P’s (1090), Molly Darcy’s (1010), Flanagan’s (1010) und Pointers (1040) die sichersten Adressen.',
+        },
+        {
+          heading: 'Englischer Kommentar & 16:00-Parallelspiele',
+          body: 'Gerade bei Top-Derbys (Arsenal, Liverpool, Man United, Chelsea) schalten viele Wiener Irish Pubs wie Charlie P’s, The Long Hall und Shebeen auf englischen Originalton — und verteilen zeitgleiche 16:00-Uhr-Spiele auf verschiedene Screen-Zonen.',
+        },
+      ],
+    },
+    faqs: {
+      en: [
+        {
+          q: 'Which bars in Vienna show Premier League with English commentary?',
+          a: 'Charlie P’s (1090), The Long Hall (1080), Molly Darcy’s (1010), Flanagan’s (1010) and Belushi’s (1100) regularly show major Premier League matches with English audio.',
+        },
+        {
+          q: 'Which Vienna pub opens early enough for the 13:30 Saturday Premier League match?',
+          a: 'The Long Hall (1080), Molly Darcy’s (1010), Flanagan’s (1010), Pointers (1040) and Charlie P’s (1090) are all open well ahead of 13:30 CET kick-offs.',
+        },
+      ],
+      de: [
+        {
+          q: 'Welche Wiener Bars zeigen Premier League mit englischem Kommentar?',
+          a: 'Charlie P’s (1090), The Long Hall (1080), Molly Darcy’s (1010), Flanagan’s (1010) und Belushi’s (1100) zeigen Top-Spiele regelmäßig mit englischem Ton.',
+        },
+        {
+          q: 'Welche Pubs öffnen am Samstag früh genug für den 13:30-Anpfiff?',
+          a: 'The Long Hall (1080), Molly Darcy’s (1010), Flanagan’s (1010), Pointers (1040) und Charlie P’s (1090) sind rechtzeitig vor 13:30 Uhr geöffnet.',
+        },
+      ],
+    },
+    sources: [
+      'Official pub schedules: thelonghall.at, charlieps.at, mollydarcys.at, pointers.at, belushis.com, flanagans.at',
+    ],
+  },
+
+  // CLUSTER SPOKE 4: Best Bars to Watch Formula 1 in Vienna
+  {
+    id: 'watch-formula-1-vienna',
+    enSlug: 'best-bars-watch-formula-1-vienna',
+    deSlug: 'formel-1-schauen-wien',
+    updatedAt: '2026-12-16',
+    image: '/assets/img/bars/Champions_Bar.webp',
+    kicker: { en: 'Formula 1 · Motorsport Sunday', de: 'Formel 1 Wien' },
+    title: {
+      en: 'Where to Watch Formula 1 in Vienna (2027): Best Bars with Live Sound & Commentary',
+      de: 'Formel 1 schauen in Wien (2027): Die besten Bars mit Live-Ton & Kommentar',
+    },
+    seoTitle: {
+      en: 'Where to Watch Formula 1 in Vienna 2027 | Live Sound, Sky & Race Sundays',
+      de: 'Formel 1 schauen Wien 2027 | Beste Bars & Sportsbars mit Live-Ton',
+    },
+    description: {
+      en: 'Best bars in Vienna showing Formula 1 Grand Prix races live with commentary: Munchy (1010), Hendricks (1020), MEINZ Sportsbar, Pointers, Belushi’s & Golden Harp Meidling.',
+      de: 'Die besten Bars zum Formel-1-Schauen in Wien mit Ton & Kommentar: Munchy (1010), Hendricks Praterstern (1020), MEINZ, Pointers, Belushi’s & Golden Harp Meidling.',
+    },
+    intro: {
+      en: 'Formula 1 without engine audio and live commentary is only half a race. Whether it is a classic European 15:00 CET Sunday lights-out or a late-evening Austin, Vegas or Mexico Grand Prix, these verified Vienna sports bars actually turn the sound up for F1.',
+      de: 'Formel 1 ohne Sound und Live-Kommentar macht nur halb so viel Spaß. Ob klassischer europäischer Sonntag-Start um 15:00 Uhr oder Abendrennen aus Austin und Mexiko — diese geprüften Wiener Sportsbars zeigen die Königsklasse des Motorsports live.',
+    },
+    venueSlugs: [
+      'munchy-urban-kitchen-sports',
+      'hendricks-sportsbar-vienna',
+      'meinz-sportsbar',
+      'pointers-vienna',
+      'belushis',
+      'golden-harp-meidling',
+      'the-long-hall',
+      'shebeen-vienna',
+    ],
+    comparisonTable: {
+      en: {
+        title: 'Best Vienna Sports Bars for Formula 1 Race Sundays',
+        headers: ['Venue & District', 'F1 Setup & Broadcast', 'Food & Drink Pairing', 'Hours / Overseas GP Tip'],
+        rows: [
+          ['Munchy (1010 · Franz-Josefs-Kai 57)', 'HD screens with sound + 60-seat fan room', 'Fresh Austrian-beef smashburgers & wings until 22:00', 'Daily 12:00–00:00 (great for 15:00 & 20:00 GPs)'],
+          ['Hendricks (1020 · Bahnhof Praterstern)', 'Dedicated F1 & MotoGP via Sky & DAZN', 'Coffee, cold pints & sports-bar snacks', 'Sa–Su 10:00–02:00 (ideal for early/late GPs!)'],
+          ['MEINZ Sportsbar (1010 · Seitenstettengasse 5)', 'F1 on Sky/DAZN in Bermudadreieck', 'Burgers, cocktails & draft beer', 'Reserve if race clashes with big football'],
+          ['Pointers (1040 · Resselgasse 5)', 'Sky Sport across 3 flat- + 3 big screens', 'Burgers & Karlsplatz terrace', 'Call ahead when football overlaps'],
+          ["Belushi's Vienna (1100 · Columbusgasse 16)", 'Multi-zone screens · International F1 fans', 'Daily 17–21h Happy Hour for evening GPs', 'Top pick for Americas night races'],
+          ['The Golden Harp (1120 · Meidlinger Hauptstr. 82)', 'Big-screen F1 + neighbourhood pub vibe', 'Guinness & hearty pub food', 'Opens 10:00 daily for early Asian/Aussie GPs'],
+        ],
+      },
+      de: {
+        title: 'Die besten Bars zum Formel-1-Schauen in Wien',
+        headers: ['Lokal & Bezirk', 'F1-Setup & Sender', 'Essen & Drinks', 'Öffnungszeiten / Übersee-Rennen'],
+        rows: [
+          ['Munchy (1010 · Franz-Josefs-Kai 57)', 'HD-Screens mit Ton + 60er Fan-Club-Raum', 'Frische Smashburger & Wings bis 22:00 Uhr', 'Täglich 12:00–00:00 (ideal für 15h & 20h GPs)'],
+          ['Hendricks (1020 · Bahnhof Praterstern)', 'Fokus auf F1 & MotoGP via Sky & DAZN', 'Kaffee, Bier & Snacks direkt am Praterstern', 'Sa–So 10:00–02:00 (auch für frühe/späte GPs!)'],
+          ['MEINZ Sportsbar (1010 · Seitenstettengasse 5)', 'Formel 1 über Sky/DAZN im Bermudadreieck', 'Burger, Cocktails & Fassbier', 'Bei Fußball-Überschneidung kurz reservieren'],
+          ['Pointers (1040 · Resselgasse 5)', 'Sky Sport auf 3 Flat- + 3 Großbildschirmen', 'Burger & Schanigarten beim Karlsplatz', 'Kurz anrufen bei parallelen Spielen'],
+          ["Belushi's Vienna (1100 · Columbusgasse 16)", 'Multi-Zone Screens · Internationale F1-Fans', 'Täglich 17–21h Happy Hour für Abendrennen', 'Top für USA-/Mexiko-Abendrennen'],
+          ['The Golden Harp (1120 · Meidlinger Hauptstr. 82)', 'Großbild-F1 & gemütliches Pub-Flair', 'Guinness & Pub-Küche', 'Ab 10:00 geöffnet (ideal für frühe Rennen)'],
+        ],
+      },
+    },
+    internalLinks: {
+      en: [
+        { label: 'Bars with Big Screens Vienna', href: '/blog/best-bars-big-screens-vienna/' },
+        { label: 'Best Sports Bars in Vienna (Hub)', href: '/blog/best-sports-bars-vienna/' },
+        { label: 'Munchy Sports Bar (1010)', href: '/bars/munchy-urban-kitchen-sports/' },
+        { label: 'Hendricks Praterstern (1020)', href: '/bars/hendricks-sportsbar-vienna/' },
+        { label: 'MEINZ Sportsbar (1010)', href: '/bars/meinz-sportsbar/' },
+      ],
+      de: [
+        { label: 'Bars mit Großbildschirm Wien', href: '/de/blog/bars-mit-grossbildschirm-wien/' },
+        { label: 'Beste Sportsbars in Wien (Hub)', href: '/de/blog/beste-sportsbars-wien/' },
+        { label: 'Munchy Sportsbar (1010)', href: '/de/bars/munchy-urban-kitchen-sports/' },
+        { label: 'Hendricks Praterstern (1020)', href: '/de/bars/hendricks-sportsbar-vienna/' },
+        { label: 'MEINZ Sportsbar (1010)', href: '/de/bars/meinz-sportsbar/' },
+      ],
+    },
+    sections: {
+      en: [
+        {
+          heading: 'Why Sound & Screen Priority Matter on F1 Sundays',
+          body: 'When a 15:00 CET European Grand Prix overlaps with a Premier League or Austrian Bundesliga fixture, standard pubs often mute Formula 1 on a side TV. Dedicated motorsport-friendly spots like Munchy (1010, Franz-Josefs-Kai 57) and Hendricks Café & Sportsbar at Praterstern (1020) are much better choices — Hendricks even opens at 10:00 on Sundays and runs until 02:00, making it ideal for both morning Asian races and late American Grands Prix.',
+        },
+        {
+          heading: 'Watching Austrian GP (Spielberg) & Evening Races with Groups',
+          body: 'During the Austrian Grand Prix weekend in late June and title-deciding autumn races (Austin, Mexico City, São Paulo, Abu Dhabi), tables fill fast. Munchy offers a bookable 60-person fan room right by U2/U4 Schottenring, while Belushi’s Vienna pairs late 20:00/21:00 Americas races directly with its 17:00–21:00 daily Happy Hour.',
+        },
+      ],
+      de: [
+        {
+          heading: 'Warum Ton-Priorität am Formel-1-Sonntag entscheidend ist',
+          body: 'Wenn ein europäischer Grand Prix um 15:00 Uhr zeitgleich mit Fußball läuft, drehen klassische Pubs die Formel 1 oft leise. Motorsport-freundliche Sportsbars wie das Munchy (1010, Franz-Josefs-Kai 57) und das Hendricks am Praterstern (1020, Sa–So schon ab 10:00 bis 02:00 Uhr geöffnet!) sind hier klar im Vorteil — sowohl für frühe Übersee-Rennen als auch für späte Abend-GPs.',
+        },
+        {
+          heading: 'Österreich-GP & Abendrennen in Gruppen genießen',
+          body: 'Beim Heim-Grand-Prix in Spielberg oder bei späten Herbstrennen (Austin, Mexiko, Brasilien) lohnt frühes Reservieren: Im Munchy beim Schottenring gibt es sogar einen eigenen Fan-Raum für bis zu 60 Personen, und im Belushi’s laufen Abendrennen direkt nach der täglichen 17:00–21:00 Happy Hour.',
+        },
+      ],
+    },
+    faqs: {
+      en: [
+        {
+          q: 'Which bar in Vienna shows Formula 1 with full sound?',
+          a: 'Munchy (1010, Franz-Josefs-Kai 57) and Hendricks Café & Sportsbar (1020, Praterstern) are Vienna’s most reliable venues for live Formula 1 with commentary. Message or call ahead on big football Sundays to lock in an audio zone.',
+        },
+        {
+          q: 'Where can I watch late-night F1 races (USA / Mexico / Las Vegas) in Vienna?',
+          a: 'Hendricks (open until 02:00 daily) and Belushi’s Vienna (1100, open late with daily 17:00–21:00 Happy Hour) are top choices for evening Americas Grand Prix broadcasts.',
+        },
+      ],
+      de: [
+        {
+          q: 'Welche Bar in Wien zeigt Formel 1 garantiert mit Ton?',
+          a: 'Das Munchy (1010, Franz-Josefs-Kai 57) und das Hendricks (1020, Praterstern) zählen zu den zuverlässigsten Formel-1-Adressen mit Live-Ton. Bei parallelen Top-Fußballspielen kurz per Telefon/WhatsApp reservieren.',
+        },
+        {
+          q: 'Wo laufen späte Formel-1-Rennen (USA, Mexiko, Brasilien) in Wien?',
+          a: 'Das Hendricks am Praterstern (bis 02:00 Uhr geöffnet) und das Belushi’s am Hauptbahnhof sind ideal für späte Abendrennen.',
+        },
+      ],
+    },
+    sources: [
+      'Official venue websites: urbankitchen.at, hendricks.at, meinz.at, pointers.at, goldenharp1120.at, belushis.com',
+    ],
+  },
+
+  // CLUSTER SPOKE 5: Best Bars with Big Screens in Vienna
+  {
+    id: 'bars-big-screens-vienna',
+    enSlug: 'best-bars-big-screens-vienna',
+    deSlug: 'bars-mit-grossbildschirm-wien',
+    updatedAt: '2026-12-16',
+    image: '/assets/img/bars/admiral-arena.webp',
+    kicker: { en: 'LED Walls & Group Viewing', de: 'Großbildschirme & LED-Wände' },
+    title: {
+      en: 'Best Bars with Big Screens in Vienna (2027): Giant LED Walls, Projectors & Outdoor Viewing',
+      de: 'Beste Bars mit Großbildschirm in Wien (2027): LED-Wände, Leinwände & Gastgarten',
+    },
+    seoTitle: {
+      en: 'Bars with Big Screens in Vienna 2027 | 42m² LED Walls & Group Sightlines',
+      de: 'Bars mit Großbildschirm Wien 2027 | LED-Wände, Beamer & Public Viewing',
+    },
+    description: {
+      en: 'Compare Vienna’s biggest bar screens for football, NFL & F1: ADMIRAL Arena Prater (42 m² LED wall), Pointers, The Long Hall (outdoor screen), Munchy, Gasthaus Napoleon & Champions.',
+      de: 'Die größten Screens & Leinwände in Wiener Bars im Vergleich: ADMIRAL Arena Prater (42 m² LED-Wand), Pointers, The Long Hall (Outdoor), Munchy, Gasthaus Napoleon & Champions.',
+    },
+    intro: {
+      en: 'Nothing ruins a knockout match or Super Bowl faster than squinting at a tiny TV from across a crowded bar. This guide ranks Vienna’s best viewing setups purely on screen hardware, giant LED walls, outdoor garden viewing and clear group sightlines.',
+      de: 'Nichts verdirbt ein Finale schneller als ein winziger Fernseher in der Ecke. Hier vergleichen wir Wiens beste Lokale gezielt nach Screen-Größe, riesigen LED-Wänden, Outdoor-Leinwänden und Sichtlinien für Gruppen.',
+    },
+    venueSlugs: [
+      'admiral-arena-prater',
+      'pointers-vienna',
+      'the-long-hall',
+      'munchy-urban-kitchen-sports',
+      'gasthaus-napoleon-vienna',
+      'charlie-ps',
+      'champions-sports-bar',
+    ],
+    comparisonTable: {
+      en: {
+        title: 'Vienna Big-Screen Hardware & Viewing Comparison',
+        headers: ['Venue & District', 'Screen Hardware / Size', 'Outdoor Screen?', 'Group Capacity'],
+        rows: [
+          ['ADMIRAL Arena Prater (1020)', '42 m² main LED wall + 15 m² secondary LED wall', 'Indoor stadium hall', 'Up to 150+ guests'],
+          ['Pointers (1040 · Karlsplatz)', '3 flat-screens + 3 large projection screens', 'Huge Schanigarten', '10–80 guests'],
+          ['The Long Hall (1080 · Josefstadt)', '8 indoor screens + dedicated outdoor screen', 'Yes — outdoor viewing', '10–100 guests'],
+          ['Munchy (1010 · Schottenring)', 'Multi-HD screen banks with full room sound', 'Indoor + 60-seat fan room', '10–60 guests'],
+          ['Gasthaus Napoleon (1220 · Kagran)', '3 very large tournament screens + extra audio', 'Sprawling beer garden', '10–150 guests'],
+          ["Charlie P's (1090 · Schottentor)", '8 large TVs across pub & cellar zones', 'Indoor multi-zone', '10–100 guests'],
+          ['Champions Sports Bar (1010 · Parkring)', 'Multiple big screens & surround audio booths', 'Indoor Marriott venue', '10–80 guests'],
+        ],
+      },
+      de: {
+        title: 'Wiener Großbildschirm- & LED-Wand-Vergleich',
+        headers: ['Lokal & Bezirk', 'Screen-Hardware / Größe', 'Outdoor-Screen?', 'Gruppengröße'],
+        rows: [
+          ['ADMIRAL Arena Prater (1020)', '42 m² Haupt-LED-Wand + 15 m² zweite LED-Wand', 'Indoor Arena-Halle', 'Bis 150+ Gäste'],
+          ['Pointers (1040 · Karlsplatz)', '3 Flat-Screens + 3 Großbild-Leinwände', 'Großer Schanigarten', '10–80 Gäste'],
+          ['The Long Hall (1080 · Josefstadt)', '8 Indoor-Screens + eigener Outdoor-Screen', 'Ja — Outdoor-Bereich', '10–100 Gäste'],
+          ['Munchy (1010 · Schottenring)', 'Mehrere HD-Screens mit vollem Raumton', 'Indoor + 60er Fan-Raum', '10–60 Gäste'],
+          ['Gasthaus Napoleon (1220 · Kagran)', '3 sehr große Turnier-Screens + Zusatz-Boxen', 'Riesiger Gastgarten', '10–150 Gäste'],
+          ["Charlie P's (1090 · Schottentor)", '8 große TVs über Pub & Kellerbar', 'Indoor Multi-Zone', '10–100 Gäste'],
+          ['Champions Sports Bar (1010 · Parkring)', 'Mehrere Groß-Screens & Sound-Boxen', 'Indoor (Marriott)', '10–80 Gäste'],
+        ],
+      },
+    },
+    internalLinks: {
+      en: [
+        { label: 'Best Sports Bars in Vienna (Hub)', href: '/blog/best-sports-bars-vienna/' },
+        { label: 'Formula 1 Bars Vienna', href: '/blog/best-bars-watch-formula-1-vienna/' },
+        { label: 'Champions League Bars Vienna', href: '/blog/best-bars-watch-champions-league-vienna/' },
+        { label: 'Group Bookings (10–150 Guests)', href: '/vienna/group-bookings/' },
+      ],
+      de: [
+        { label: 'Beste Sportsbars in Wien (Hub)', href: '/de/blog/beste-sportsbars-wien/' },
+        { label: 'Formel 1 schauen Wien', href: '/de/blog/formel-1-schauen-wien/' },
+        { label: 'Champions League schauen Wien', href: '/de/blog/champions-league-schauen-wien/' },
+        { label: 'Gruppenbuchung (10–150 Personen)', href: '/de/wien/gruppenbuchung/' },
+      ],
+    },
+    sections: {
+      en: [
+        {
+          heading: 'Biggest Screen in Vienna: ADMIRAL Arena Prater (42 m² LED Wall)',
+          body: 'Nothing in Vienna comes close to the sheer scale of ADMIRAL Arena Prater (1020): its 42 m² main LED wall and 15 m² second LED wall deliver crystal-clear stadium visibility from every seat in the house, making it the #1 choice for Champions League finals, World Cup/Euro knockouts and big corporate groups.',
+        },
+        {
+          heading: 'Best Central & Outdoor Big-Screen Setups',
+          body: 'Inside the Ring and inner districts, Pointers (1040, 3 flat-screens + 3 big screens) and The Long Hall (1080, 8 indoor screens + outdoor viewing screen) give groups clean angles without leaving the center. For warm summer tournaments across the Danube in 1220, Gasthaus Napoleon combines a sprawling beer garden with large tournament screens and classic Austrian food.',
+        },
+      ],
+      de: [
+        {
+          heading: 'Größter Screen Wiens: ADMIRAL Arena Prater (42 m² LED-Wand)',
+          body: 'Bei der reinen Größe ist die ADMIRAL Arena Prater (1020) konkurrenzlos: Mit einer 42 m² Haupt-LED-Wand und einer zusätzlichen 15 m² LED-Wand hast du von jedem Tisch aus perfektes Stadion-Feeling — ideal für Finals, große Turniere und Firmengruppen.',
+        },
+        {
+          heading: 'Beste zentrale & Outdoor-Screens in Wien',
+          body: 'Zentral in der Stadt überzeugen Pointers beim Karlsplatz (3 Flat- + 3 Großbildschirme) und The Long Hall in der Josefstadt (8 Indoor-Screens + Outdoor-Screen). Für Sommer-Turniere im 22. Bezirk punktet das Gasthaus Napoleon am Kagraner Platz mit riesigem Gastgarten und Großbildschirmen.',
+        },
+      ],
+    },
+    faqs: {
+      en: [
+        {
+          q: 'Which bar has the single largest screen in Vienna?',
+          a: 'ADMIRAL Arena Prater (1020, Perspektivstraße 141) features a massive 42 m² LED wall plus a 15 m² secondary LED wall — the largest indoor sports-bar screen in Vienna.',
+        },
+        {
+          q: 'Which Vienna bars have outdoor big screens for summer football?',
+          a: 'The Long Hall (1080, dedicated outdoor screen) and Gasthaus Napoleon (1220, large beer garden tournament screens) are top summer choices.',
+        },
+      ],
+      de: [
+        {
+          q: 'Welche Bar hat den größten Bildschirm in Wien?',
+          a: 'Die ADMIRAL Arena Prater (1020) besitzt mit einer 42 m² LED-Wand plus 15 m² Zusatz-LED-Wand die größte Indoor-Sportsbar-Fläche Wiens.',
+        },
+        {
+          q: 'Wo gibt es in Wien Outdoor-Screens für Sommer-Turniere?',
+          a: 'The Long Hall (1080, eigener Outdoor-Screen) und das Gasthaus Napoleon (1220, großer Gastgarten bei Großereignissen) sind beliebte Sommer-Adressen.',
+        },
+      ],
+    },
+    sources: [
+      'Official venue sites: admiralarenaprater.at, pointers.at, thelonghall.at, urbankitchen.at, napoleon.wien, charlieps.at',
+    ],
+  },
+
   // 6. BATCH 2: Best Student Bars in Vienna (Uni Wien, TU & WU Campus Guide)
   {
     id: 'best-student-bars-vienna',
@@ -923,47 +1419,59 @@ export const guides: Guide[] = [
       de: 'Wien hat eine der lebendigsten Irish-Pub-Szenen Mitteleuropas — mit spannenden Pub-Quizzes auf Deutsch & Englisch, Live-Fußball, Rugby und fairen Pint-Aktionen. Hier findest du den kompletten Wochenkalender.',
     },
     venueSlugs: [
-      'charlie-ps',
-      'four-bells-irish-pub',
-      'johnnys-pub-vienna',
-      'shebeen-vienna',
-      'the-short-hall',
       'the-long-hall',
+      'the-short-hall',
+      'molly-darcys-vienna',
+      'four-bells-irish-pub',
       'flanagans-vienna',
+      'bockshorn-irish-pub',
+      'golden-harp-meidling',
+      'charlie-ps',
+      'johnnys-pub-vienna',
       'dublin-irish-pub',
     ],
     comparisonTable: {
       en: {
-        title: 'Vienna Weekly Pub Quiz Calendar (Book Early!)',
-        headers: ['Day', 'Pub & District', 'Start Time', 'Highlight / Special'],
+        title: 'Best Vienna Irish Pubs — Guinness, Live Music & Weekly Pub Quiz Calendar',
+        headers: ['Pub & District', 'Signature Vibe / Strength', 'Pub Quiz / Music / Deal'],
         rows: [
-          ['Monday', 'Four Bells (1040 · Schleifmühlgasse 2)', '19:00', 'Classic Irish pub quiz + bookable party cellar'],
-          ['Tuesday', "Johnny's Pub (1040 · Schleifmühlgasse 11)", '19:00', 'Popular Tuesday trivia + huge beer list'],
-          ['Thursday', 'Shebeen (1070 · Lerchenfelder Str. 45)', '19:00', 'Neubau trivia night + craft beers & burgers'],
-          ['Sunday', "Charlie P's (1090 · Währinger Str. 3)", '19:30', 'Famous Sunday Jackpot Quiz in the cellar bar'],
+          ['Bockshorn Irish Pub (1010 · Naglergasse 7)', 'Vienna’s oldest & smallest Irish pub', 'Eccentric charm + fair 1010 draft pints'],
+          ['The Long Hall (1080 · Florianigasse 2)', 'Weekend brunch, live music & outdoor screen', 'Authentic craic + sports & live acoustics'],
+          ['The Short Hall (1070 · Spittelberg)', 'Cosy Neubau living-room pub', 'Monday Stelze + Kozel Pint €25'],
+          ["Molly Darcy's (1010 · Teinfaltstraße 6)", 'Historic vaulted pub near Rathaus', 'Guinness, pub quizzes & live rugby/football'],
+          ['Four Bells (1040 · Schleifmühlgasse 2)', 'Darts, whiskey & bookable party cellar', 'Mon 19:00 Pub Quiz + weekday 16–17h Happy Hour'],
+          ["Flanagan's (1010 · Schwarzenbergstr. 1–3)", 'Irish-owned 1st-district classic', 'Irish stew, Guinness & central atmosphere'],
+          ['The Golden Harp (1120 · Meidlinger Hauptstr. 82)', 'Irish pub meets Viennese coffeehouse', 'Praised Guinness pour + lunch menus'],
+          ["Charlie P's (1090 · Währinger Str. 3)", 'Student & expat flagship near Uni Wien', 'Sun 19:30 Jackpot Quiz + Cellar Bar Happy Hour'],
         ],
       },
       de: {
-        title: 'Wiener Pub-Quiz Wochenkalender (Früh reservieren!)',
-        headers: ['Wochentag', 'Pub & Bezirk', 'Startzeit', 'Highlight / Special'],
+        title: 'Die besten Irish Pubs in Wien — Guinness, Live-Musik & Pub-Quiz-Kalender',
+        headers: ['Pub & Bezirk', 'Besonderheit / Atmosphäre', 'Pub Quiz / Musik / Deal'],
         rows: [
-          ['Montag', 'Four Bells (1040 · Schleifmühlgasse 2)', '19:00 Uhr', 'Klassisches Irish Pub Quiz + Partykeller'],
-          ['Dienstag', "Johnny's Pub (1040 · Schleifmühlgasse 11)", '19:00 Uhr', 'Beliebtes Dienstags-Quiz + große Bierkarte'],
-          ['Donnerstag', 'Shebeen (1070 · Lerchenfelder Str. 45)', '19:00 Uhr', 'Neubau-Quiz + Craft Beer & Burger'],
-          ['Sonntag', "Charlie P's (1090 · Währinger Str. 3)", '19:30 Uhr', 'Legendäres Sunday Jackpot Quiz im Keller'],
+          ['Bockshorn Irish Pub (1010 · Naglergasse 7)', 'Wiens ältestes & kleinstes Irish Pub', 'Kult-Charme & faire Innenstadt-Bierpreise'],
+          ['The Long Hall (1080 · Florianigasse 2)', 'Brunch, Live-Musik & Outdoor-Screen', 'Authentisches Flair & Akustik-Abende'],
+          ['The Short Hall (1070 · Spittelberg)', 'Gemütliches Wohnzimmer-Pub in Neubau', 'Montags-Stelze inkl. Pint Kozel €25'],
+          ["Molly Darcy's (1010 · Teinfaltstraße 6)", 'Gewölbe-Pub zwischen Rathaus & Schottentor', 'Guinness, Pub-Quizzes & Live-Rugby'],
+          ['Four Bells (1040 · Schleifmühlgasse 2)', 'Darts, Whiskey & eigener Partykeller', 'Mo 19:00 Pub Quiz + Mo–Fr 16–17h Happy Hour'],
+          ["Flanagan's (1010 · Schwarzenbergstr. 1–3)", 'Irisch geführter Innenstadt-Klassiker', 'Irish Stew, Guinness & zentrale Lage'],
+          ['The Golden Harp (1120 · Meidlinger Hauptstr. 82)', 'Irish Pub trifft Wiener Kaffeehaus', 'Top gezapftes Guinness & Mittagsmenüs'],
+          ["Charlie P's (1090 · Währinger Str. 3)", 'Uni-Wien-Klassiker & Expats', 'So 19:30 Jackpot Quiz + Cellar Happy Hour'],
         ],
       },
     },
     internalLinks: {
       en: [
-        { label: "Charlie P's Vienna", href: '/bars/charlie-ps/' },
-        { label: 'The Short Hall (Monday Stelze)', href: '/bars/the-short-hall/' },
-        { label: 'Best Sports Bars Vienna', href: '/vienna/sports-bars/' },
+        { label: 'Premier League Bars Vienna', href: '/blog/best-bars-watch-premier-league-vienna/' },
+        { label: 'Champions League Bars Vienna', href: '/blog/best-bars-watch-champions-league-vienna/' },
+        { label: 'Vienna Happy Hours Today', href: '/' },
+        { label: 'Bockshorn Irish Pub (1010)', href: '/bars/bockshorn-irish-pub/' },
       ],
       de: [
-        { label: "Charlie P's Wien", href: '/de/bars/charlie-ps/' },
-        { label: 'The Short Hall (Montags-Stelze)', href: '/de/bars/the-short-hall/' },
-        { label: 'Beste Sportsbars Wien', href: '/de/wien/sportsbars/' },
+        { label: 'Premier League schauen Wien', href: '/de/blog/premier-league-schauen-wien/' },
+        { label: 'Champions League schauen Wien', href: '/de/blog/champions-league-schauen-wien/' },
+        { label: 'Happy Hours Wien heute', href: '/de/' },
+        { label: 'Bockshorn Irish Pub (1010)', href: '/de/bars/bockshorn-irish-pub/' },
       ],
     },
     sections: {
@@ -1349,54 +1857,98 @@ export const guides: Guide[] = [
     id: 'best-sports-bars',
     enSlug: 'best-sports-bars-vienna',
     deSlug: 'beste-sportsbars-wien',
-    updatedAt: '2026-12-15',
+    updatedAt: '2026-12-16',
     image: '/assets/img/bars/admiral-arena.webp',
-    kicker: { en: 'Live Sports Guide', de: 'Live-Sport Guide' },
+    kicker: { en: 'Pillar Guide · All Live Sports', de: 'Komplett-Guide · Alle Sportarten' },
     title: {
-      en: 'Best Sports Bars in Vienna for Football, Champions League & NFL',
-      de: 'Die besten Sportsbars in Wien für Fußball, Champions League & NFL',
+      en: 'Best Sports Bars in Vienna (2027): Football, NFL, NBA, Formula 1, Rugby & Darts',
+      de: 'Die besten Sportsbars in Wien (2027): Fußball, NFL, NBA, Formel 1, Rugby & Darts',
     },
     seoTitle: {
-      en: 'Best Sports Bars in Vienna 2027 | Champions League, NFL & Pints',
-      de: 'Beste Sportsbars in Wien 2027 | Champions League, Bundesliga & NFL',
+      en: 'Best Sports Bars in Vienna 2027 | Football, NFL, F1, Rugby & Deals',
+      de: 'Beste Sportsbars in Wien 2027 | Fußball, NFL, Formel 1, Rugby & Deals',
     },
     description: {
-      en: 'Where to watch live football, Champions League, Premier League, Bundesliga, rugby and NFL in Vienna — with big screens, cold pints and group booking tips.',
-      de: 'Wo man Champions League, Bundesliga, Premier League, Rugby & NFL in Wien schauen kann — inklusive Deals, Bezirken und Gruppen-Tipps.',
+      en: 'Vienna’s complete multi-sport bar directory: ADMIRAL Arena Prater, MEINZ, Munchy, Belushi’s, Champions, Hendricks & Charlie P’s — organized by sport, district & deals.',
+      de: 'Wiens großes Sportsbar-Verzeichnis für Fußball, NFL, NBA, Formel 1, Tennis & Rugby: ADMIRAL Arena Prater, MEINZ, Munchy, Belushi’s, Champions, Hendricks & Charlie P’s.',
     },
     intro: {
-      en: 'Whether you want stadium-sized LED screens in the Prater or a roaring Irish pub pint near Schottentor, these are Vienna’s most reliable sports bars for big matches.',
-      de: 'Egal ob riesige LED-Wände im Prater oder echte Irish-Pub-Atmosphäre beim Schottentor: In diesen Wiener Sportsbars verpasst du kein wichtiges Spiel.',
+      en: 'From 42 m² LED stadium walls in the Prater to smashburger NFL Sundays by Schottenring and Six Nations rugby pints near Schottentor, this is your central directory to Vienna’s best multi-sport bars — linking directly to our specialist guides for Champions League, Premier League, Formula 1, Irish Pubs and Big Screens.',
+      de: 'Von 42 m² großen LED-Wänden im Prater über NFL-Sonntage mit Smashburgern am Schottenring bis zu Six-Nations-Rugby beim Schottentor: Hier findest du Wiens Top-Sportsbars nach Sportart und Bezirk — inklusive aller Spezial-Guides.',
     },
     venueSlugs: [
       'admiral-arena-prater',
       'meinz-sportsbar',
-      'champions-sports-bar',
-      'charlie-ps',
+      'munchy-urban-kitchen-sports',
       'belushis',
-      'the-long-hall',
-      'the-short-hall',
-      'chelsea-vienna',
+      'champions-sports-bar',
+      'hendricks-sportsbar-vienna',
+      'charlie-ps',
+      'pointers-vienna',
     ],
+    comparisonTable: {
+      en: {
+        title: 'Best Vienna Sports Bars by Sport & District',
+        headers: ['Sports Bar & District', 'Top Sports Covered', 'Signature Food / Deal', 'Best For'],
+        rows: [
+          ['ADMIRAL Arena Prater (1020)', 'Football, NFL, NBA, NHL, Tennis', '42 m² & 15 m² LED walls + big tables', 'Finals, knockouts & huge groups'],
+          ['MEINZ Sportsbar (1010)', 'Football (Sky/DAZN), NFL, Formula 1', 'Burgers, cocktails & Bermudadreieck vibe', 'Central 1010 after-work & European nights'],
+          ['Munchy (1010 · Schottenring)', 'NFL Sundays, Formula 1, Champions League, Darts', 'Handmade smashburgers until 22:00 + 60-seat fan room', 'F1 with sound & NFL fan clubs'],
+          ["Belushi's Vienna (1100)", 'Premier League, NFL, AFL, Champions League', 'Daily 17–21h Happy Hour, €10 Mon Burgers, €0.50 Wed Wings', 'Best match-day drink & food deals'],
+          ['Champions Sports Bar (1010)', 'NFL, NBA, NHL, MLB, Football', 'American wings, ribs & classic sports bar booths', 'US sports & Super Bowl nights'],
+          ['Hendricks (1020 · Praterstern)', 'Formula 1, MotoGP, Grand Slam Tennis, Football', 'Sky & DAZN · Open until 02:00 daily', 'Late overseas events & motorsport'],
+          ["Charlie P's (1090 · Schottentor)", 'Six Nations Rugby, GAA, Premier League, NFL', 'Cellar Bar Happy Hour + Guinness & burgers', 'Expats, rugby fans & English audio'],
+        ],
+      },
+      de: {
+        title: 'Die besten Wiener Sportsbars nach Sportart & Bezirk',
+        headers: ['Sportsbar & Bezirk', 'Top-Sportarten', 'Essen & Deal-Highlight', 'Ideal für'],
+        rows: [
+          ['ADMIRAL Arena Prater (1020)', 'Fußball, NFL, NBA, NHL, Tennis', '42 m² & 15 m² LED-Wände + Riesentische', 'Finals, Turniere & große Gruppen'],
+          ['MEINZ Sportsbar (1010)', 'Fußball (Sky/DAZN), NFL, Formel 1', 'Burger, Cocktails im Bermudadreieck', 'Zentrales 1010 Afterwork & Europacup'],
+          ['Munchy (1010 · Schottenring)', 'NFL Sundays, Formel 1, Champions League, Darts', 'Frische Smashburger bis 22h + 60er Fan-Raum', 'F1 mit Ton & NFL-Fangruppen'],
+          ["Belushi's Vienna (1100)", 'Premier League, NFL, AFL, Champions League', 'Täglich 17–21h Happy Hour, €10 Burger, €0,50 Wings', 'Beste Match-Day-Deals in Wien'],
+          ['Champions Sports Bar (1010)', 'NFL, NBA, NHL, MLB, Fußball', 'US-Wings, Ribs & klassische Sportsbar-Boxen', 'US-Sport & Super Bowl'],
+          ['Hendricks (1020 · Praterstern)', 'Formel 1, MotoGP, Tennis Grand Slams, Fußball', 'Sky & DAZN · Täglich bis 02:00 Uhr offen', 'Motorsport & späte Übersee-Events'],
+          ["Charlie P's (1090 · Schottentor)", 'Six Nations Rugby, GAA, Premier League, NFL', 'Cellar Bar Happy Hour, Guinness & Burger', 'Rugby, Expats & englischer Ton'],
+        ],
+      },
+    },
+    internalLinks: {
+      en: [
+        { label: 'Champions League Guide', href: '/blog/best-bars-watch-champions-league-vienna/' },
+        { label: 'Premier League Guide', href: '/blog/best-bars-watch-premier-league-vienna/' },
+        { label: 'Formula 1 Guide', href: '/blog/best-bars-watch-formula-1-vienna/' },
+        { label: 'Irish Pubs & Quiz Guide', href: '/blog/best-irish-pubs-pub-quiz-vienna/' },
+        { label: 'Bars with Big Screens', href: '/blog/best-bars-big-screens-vienna/' },
+      ],
+      de: [
+        { label: 'Champions League Guide', href: '/de/blog/champions-league-schauen-wien/' },
+        { label: 'Premier League Guide', href: '/de/blog/premier-league-schauen-wien/' },
+        { label: 'Formel 1 Guide', href: '/de/blog/formel-1-schauen-wien/' },
+        { label: 'Irish Pubs & Pub Quiz', href: '/de/blog/beste-irish-pubs-pub-quiz-wien/' },
+        { label: 'Bars mit Großbildschirm', href: '/de/blog/bars-mit-grossbildschirm-wien/' },
+      ],
+    },
     sections: {
       en: [
         {
-          heading: 'Book Early for Champions League & Major Tournaments',
-          body: 'Top sports bars like Charlie P’s, MEINZ Sportsbar, Champions and The Long Hall fill up 60–90 minutes before big European or Premier League kick-offs. For groups of 8+, use our free Group Booking Concierge at least 48 hours ahead.',
+          heading: 'Choose by Sport: Football, NFL, F1, Rugby & Tennis',
+          body: 'Different Vienna sports bars specialize in very different leagues. For American sports (NFL RedZone, NBA, NHL), head to Munchy (1010), Champions Sports Bar (1010) or Belushi’s (1100). For Formula 1, MotoGP and Grand Slam Tennis, Hendricks at Praterstern (1020) and Munchy are standout picks. For Six Nations Rugby and GAA, Charlie P’s (1090) and Molly Darcy’s (1010) deliver unmatched atmosphere.',
         },
         {
-          heading: 'Best Match-Day Drink & Food Combos',
-          body: 'Belushi’s Vienna pairs daily 17:00–21:00 happy hours with €10 Monday burgers and €0.50 Wednesday wings — perfect for midweek Champions League fixtures. In Neubau, The Short Hall combines live sport with Monday Stelze + Kozel pint for €25.',
+          heading: 'Book Early & Pair Kick-Off with Happy Hour',
+          body: 'Top sports bars like Charlie P’s, MEINZ Sportsbar, Munchy, Champions and The Long Hall fill up 60–90 minutes before big kick-offs. For midweek value, Belushi’s Vienna pairs daily 17:00–21:00 happy hours with €10 Monday burgers and €0.50 Wednesday wings — and for groups of 10+, use our free Group Booking Concierge at least 48 hours ahead.',
         },
       ],
       de: [
         {
-          heading: 'Für Champions League & Top-Spiele rechtzeitig reservieren',
-          body: 'Bei großen Champions-League-, Bundesliga- oder NFL-Abenden sind Charlie P’s, MEINZ Sportsbar, Champions und The Long Hall oft schon eine Stunde vor Anpfiff voll. Für Gruppen ab 8 Personen lohnt sich eine frühzeitige Anfrage über unsere Gruppenbuchung.',
+          heading: 'Nach Sportart wählen: Fußball, NFL, Formel 1, Rugby & Tennis',
+          body: 'Für US-Sport (NFL RedZone, NBA, NHL) sind Munchy (1010), Champions Sports Bar (1010) und Belushi’s (1100) erste Wahl. Bei Formel 1, MotoGP und Tennis-Grand-Slams glänzen Hendricks am Praterstern (1020) und Munchy. Und für Six Nations Rugby oder GAA führt kein Weg an Charlie P’s (1090) und Molly Darcy’s (1010) vorbei.',
         },
         {
-          heading: 'Starke Match-Day-Deals',
-          body: 'Im Belushi’s Vienna treffen Champions-League-Abende unter der Woche perfekt auf €10 Burger (Montag), €0,50 Wings (Mittwoch) und tägliche 1+1 Drinks. In Neubau kombiniert The Short Hall Live-Sport mit der Montags-Stelze inkl. Pint um €25.',
+          heading: 'Rechtzeitig reservieren & Match-Day-Deals nutzen',
+          body: 'Bei großen Spielen sind Charlie P’s, MEINZ, Munchy, Champions und The Long Hall oft eine Stunde vor Beginn voll. Für die besten Preise lohnt Belushi’s Vienna (täglich 17–21h Happy Hour + €10 Burger-Montag + €0,50 Wing-Mittwoch) — und ab 10 Personen hilft unsere kostenlose Gruppenbuchung.',
         },
       ],
     },
@@ -1404,16 +1956,27 @@ export const guides: Guide[] = [
       en: [
         {
           q: 'Which Vienna sports bar has the biggest screens?',
-          a: 'ADMIRAL Arena Prater (1020) has the largest LED screens and capacity in Vienna, while MEINZ Sportsbar (1010), Champions (1010) and Charlie P’s (1090) are the top central choices.',
+          a: 'ADMIRAL Arena Prater (1020) has Vienna’s largest LED walls (42 m² + 15 m²), while MEINZ (1010), Munchy (1010), Champions (1010) and Charlie P’s (1090) are the top central choices.',
+        },
+        {
+          q: 'Where can I watch NFL Sundays in Vienna?',
+          a: 'Munchy (1010, Franz-Josefs-Kai 57), Champions Sports Bar (1010), Belushi’s Vienna (1100) and Charlie P’s (1090) all show live Sunday NFL games.',
         },
       ],
       de: [
         {
           q: 'Welche Sportsbar in Wien hat die größten Screens?',
-          a: 'Die ADMIRAL Arena Prater (1020) bietet die größten LED-Wände und den meisten Platz; im Zentrum sind MEINZ Sportsbar (1010), Champions (1010) und Charlie P’s (1090) die Top-Adressen.',
+          a: 'Die ADMIRAL Arena Prater (1020) bietet mit 42 m² + 15 m² LED-Wänden die größte Fläche; im Zentrum sind MEINZ (1010), Munchy (1010), Champions (1010) und Charlie P’s (1090) top.',
+        },
+        {
+          q: 'Wo kann man in Wien NFL Sundays schauen?',
+          a: 'Im Munchy (1010), in der Champions Sports Bar (1010), im Belushi’s Vienna (1100) und im Charlie P’s (1090) laufen regelmäßig Live-NFL-Sonntage.',
         },
       ],
     },
+    sources: [
+      'Official venue sites: admiralarenaprater.at, meinz.at, urbankitchen.at, hendricks.at, belushis.com, charlieps.at, pointers.at',
+    ],
   },
   {
     id: 'group-party-bars',
