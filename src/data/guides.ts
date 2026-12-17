@@ -497,7 +497,7 @@ export const guides: Guide[] = [
       ],
     },
     sources: [
-      'Verified recurring weekly schedules across 93 Vienna bars listed on BarDeals.at',
+      'Verified recurring weekly schedules across the Vienna bars listed on BarDeals.at',
     ],
   },
 
