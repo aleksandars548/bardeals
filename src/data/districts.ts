@@ -172,7 +172,7 @@ export const districts: District[] = [
     zip: '1050',
     slug: '1050-margareten',
     name: 'Margareten',
-    image: '/assets/img/bars/cocktailbarmeeru.png',
+    image: '/assets/img/bars/gravitybar.png',
     areaNote: {
       en: 'Margaretenplatz, Pilgramgasse & Schlossquadrat',
       de: 'Margaretenplatz, Pilgramgasse & Schlossquadrat',
@@ -509,7 +509,7 @@ export const districts: District[] = [
       en: 'BOKU Campus, Währinger Straße & Kutschkermarkt',
       de: 'BOKU Campus, Währinger Straße & Kutschkermarkt',
     },
-    image: '/assets/img/bars/Charlie-Ps-Irish-Pub-Vienna.webp',
+    image: '/assets/img/bars/flanagans.jpg',
     intro: {
       en: 'Green, cosy and packed with BOKU university students, 1180 Währing connects directly to the Währinger Gürtel bar strip and hosts welcoming Irish pub student nights.',
       de: 'Gemütlich, studentisch und direkt an den Währinger Gürtel angebunden: 1180 Währing rund um BOKU und Kutschkermarkt punktet mit entspannten Pubs und Student Nights.',
@@ -546,7 +546,7 @@ export const districts: District[] = [
       en: 'Meidlinger Hauptstraße & Bahnhof Meidling',
       de: 'Meidlinger Hauptstraße & Bahnhof Meidling',
     },
-    image: '/assets/img/bars/Charlie-Ps-Irish-Pub-Vienna.webp',
+    image: '/assets/img/bars/dublinirishpub.png',
     intro: {
       en: 'Well connected via U4, U6 and Bahnhof Meidling, 1120 Meidling features classic Viennese neighbourhood pubs including The Golden Harp for Guinness, Formula 1 and live football.',
       de: 'Optimal erreichbar über U4, U6 und Bahnhof Meidling bietet 1120 Meidling gemütliche Grätzl-Pubs wie The Golden Harp für Guinness, Formel 1 und Live-Fußball.',
