@@ -4,7 +4,7 @@ import VenueCard from '../VenueCard.astro';
 import { venues } from '../../data/venues';
 import { districts } from '../../data/districts';
 import { FORM_ENDPOINT, groupBookingPath, type Lang } from '../../lib/i18n';
-import { buildBreadcrumbSchema, buildFaqSchema } from '../../lib/seo';
+import { buildBreadcrumbSchema, buildFaqSchema, buildItemListSchema } from '../../lib/seo';
 
 export interface Props {
   lang: Lang;
@@ -15,8 +15,8 @@ const groupVenues = venues.filter((v) => v.groupFriendly);
 
 const title =
   lang === 'de'
-    ? 'Bar für Gruppe, Geburtstag & Afterwork in Wien anfragen | BarDeals.at'
-    : 'Group Bar Bookings, Birthdays & After-Work in Vienna | BarDeals.at';
+    ? 'Bar für Gruppen, Geburtstag & Afterwork in Wien | BarDeals'
+    : 'Group Bar Bookings & Birthday Venues in Vienna | BarDeals';
 const description =
   lang === 'de'
     ? 'Plane eine Geburtstagsfeier, Firmen-Afterwork oder Studentenparty für 10–150 Personen in Wien. Kostenlose Vermittlung an passende Wiener Bars.'
@@ -58,6 +58,11 @@ const faqs =
       { name: 'Home', url: lang === 'de' ? '/de/' : '/' },
       { name: lang === 'de' ? 'Gruppenbuchung' : 'Group Bookings', url: groupBookingPath(lang) },
     ]),
+    buildItemListSchema(
+      lang === 'de' ? 'Gruppenfreundliche Bars in Wien' : 'Group-Friendly Bars in Vienna',
+      groupVenues,
+      lang
+    ),
     buildFaqSchema(faqs),
   ]}
 >

@@ -21,7 +21,7 @@ import {
   venuePath,
   type Lang,
 } from '../../lib/i18n';
-import { buildBreadcrumbSchema, buildFaqSchema, buildVenueSchema } from '../../lib/seo';
+import { buildBreadcrumbSchema, buildFaqSchema, buildVenueSchema, fitSeoTitle } from '../../lib/seo';
 
 export interface Props {
   venue: Venue;
@@ -33,7 +33,7 @@ const t = ui[lang];
 const hasPhoto = Boolean(venue.image);
 const photoUrl = venue.image || '/assets/img/bars/hard-rock-cafe.webp';
 const district = getDistrictByZip(venue.zip);
-const nearby = getNearbyVenues(venue, 4);
+const nearby = getNearbyVenues(venue, 6);
 const mapsUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${venue.lat},${venue.lng}`)}`;
 const groupHref = `${groupBookingPath(lang)}?venue=${encodeURIComponent(venue.name)}&zip=${venue.zip}`;
 
@@ -41,18 +41,44 @@ const weekOrder = [1, 2, 3, 4, 5, 6, 0];
 const dayLetters =
   lang === 'de' ? ['M', 'D', 'M', 'D', 'F', 'S', 'S'] : ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
 
-const title =
-  venue.seoTitle?.[lang] ||
-  (lang === 'de'
-    ? `${venue.name} Happy Hour Wien (${venue.zip}) | Deals, Zeiten & Karte | BarDeals`
-    : `${venue.name} Happy Hour Vienna (${venue.zip}) | Deals, Schedule & Map | BarDeals`);
+function buildVenueTitle(v: Venue, l: Lang): string {
+  if (v.seoTitle?.[l]) return fitSeoTitle(v.seoTitle[l], 60);
+  const candidates =
+    l === 'de'
+      ? [
+          `${v.name} Wien: Happy Hour & Drink-Deals | BarDeals`,
+          `${v.name}: Happy Hour & Drink-Deals | BarDeals`,
+          `${v.name} Happy Hour & Deals | BarDeals`,
+          `${v.name} Happy Hour Wien | BarDeals`,
+          `${v.name} Happy Hour Wien`,
+        ]
+      : [
+          `${v.name} Happy Hour & Drink Deals | BarDeals`,
+          `${v.name} Happy Hour & Deals | BarDeals`,
+          `${v.name} Happy Hour | BarDeals`,
+          `${v.name} Happy Hour Vienna`,
+        ];
+  for (const c of candidates) {
+    if (c.length <= 60) return c;
+  }
+  return fitSeoTitle(candidates[candidates.length - 1], 60);
+}
+
+const primaryDeal = venue.deals[0];
+const title = buildVenueTitle(venue, lang);
 const description =
   venue.seoDescription?.[lang] ||
   (lang === 'de'
-    ? `${venue.name} in ${venue.zip} Wien: ${venue.deals[0]?.text.de || venue.description.de}. Adresse, Zeiten, offizielle Quelle & Karte auf BarDeals.at.`
-    : `${venue.name} in ${venue.zip} Vienna: ${venue.deals[0]?.text.en || venue.description.en}. Address, schedule, official source & map on BarDeals.at.`);
-
-const primaryDeal = venue.deals[0];
+    ? `${venue.name} (${venue.zip} Wien): ${
+        primaryDeal
+          ? `${primaryDeal.text.de} (${formatDays(primaryDeal.days, 'de')} ${primaryDeal.from}–${primaryDeal.to})`
+          : venue.description.de
+      }. Adresse, U-Bahn & Karte.`
+    : `${venue.name} (${venue.zip} Vienna): ${
+        primaryDeal
+          ? `${primaryDeal.text.en} (${formatDays(primaryDeal.days, 'en')} ${primaryDeal.from}–${primaryDeal.to})`
+          : venue.description.en
+      }. Address, transit & map.`);
 const fullVenueUrl = `${SITE_URL}${venuePath(venue.slug, lang)}`;
 const waSummary = primaryDeal ? `${primaryDeal.text[lang]} (${primaryDeal.from}–${primaryDeal.to})` : venue.description[lang];
 const waText =
@@ -75,7 +101,9 @@ const resolvedFaqs =
           },
           {
             q: `Wo befindet sich das ${venue.name}?`,
-            a: `Die Adresse lautet ${venue.street}, ${venue.zip} Wien (${venue.districtLabel}).`,
+            a: `Die Adresse lautet ${venue.street}, ${venue.zip} Wien (${venue.districtLabel})${
+              district?.transit ? ` — bequem erreichbar via ${district.transit}.` : '.'
+            }`,
           },
           {
             q: `Eignet sich das ${venue.name} für Gruppen oder Feiern?`,
@@ -93,7 +121,9 @@ const resolvedFaqs =
           },
           {
             q: `Where is ${venue.name} located?`,
-            a: `${venue.name} is located at ${venue.street}, ${venue.zip} Vienna (${venue.districtLabel}).`,
+            a: `${venue.name} is located at ${venue.street}, ${venue.zip} Vienna (${venue.districtLabel})${
+              district?.transit ? ` — closest transit: ${district.transit}.` : '.'
+            }`,
           },
           {
             q: `Is ${venue.name} good for groups or birthdays?`,
@@ -276,6 +306,12 @@ const crumbs = [
                 <dt>{lang === 'de' ? 'Adresse' : 'Address'}</dt>
                 <dd>{venue.street}, {venue.zip} Wien</dd>
               </div>
+              {district?.transit && (
+                <div>
+                  <dt>{lang === 'de' ? 'Öffis / U-Bahn' : 'Nearest Transit'}</dt>
+                  <dd>{district.transit}</dd>
+                </div>
+              )}
               <div>
                 <dt>{lang === 'de' ? 'Kategorie' : 'Category'}</dt>
                 <dd>{lang === 'de' ? venue.categoryDe : venue.category}</dd>
@@ -348,7 +384,7 @@ const crumbs = [
         <div>
           <p class="kicker">{lang === 'de' ? 'In der Nähe' : 'Nearby Vienna Bars'}</p>
           <h2 class="section-title">
-            {lang === 'de' ? 'Weitere Bar-Deals in der Nähe' : 'More Specials Nearby'}
+            {lang === 'de' ? 'Weitere Happy Hours in der Nähe' : 'More Happy Hours Nearby'}
           </h2>
         </div>
         {district && (

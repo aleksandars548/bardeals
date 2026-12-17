@@ -46,9 +46,9 @@ export default defineConfig({
     '/blog/best-sports-bars-vienna-world-cup-2026.html': '/blog/best-sports-bars-vienna/',
     '/de/blog/beste-sportsbars-wien-world-cup-2026.html': '/de/blog/beste-sportsbars-wien/',
     '/de/blog/best-sports-bars-vienna-world-cup-2026.html': '/de/blog/beste-sportsbars-wien/',
-    '/blog/where-to-watch-eurovision-2026-vienna.html': '/blog/best-happy-hours-vienna/',
-    '/de/blog/wo-eurovision-2026-in-wien-schauen.html': '/de/blog/beste-happy-hours-wien/',
-    '/de/blog/where-to-watch-eurovision-2026-vienna.html': '/de/blog/beste-happy-hours-wien/',
+    '/blog/where-to-watch-eurovision-2026-vienna.html': '/blog/',
+    '/de/blog/wo-eurovision-2026-in-wien-schauen.html': '/de/blog/',
+    '/de/blog/where-to-watch-eurovision-2026-vienna.html': '/de/blog/',
   },
   integrations: [
     sitemap({

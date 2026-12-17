@@ -102,3 +102,34 @@ export function buildFaqSchema(faqs: { q: string; a: string }[]) {
     })),
   };
 }
+
+export function fitSeoTitle(raw: string, maxLen = 65): string {
+  const clean = raw.replace(/\s+/g, ' ').trim();
+  if (clean.length <= maxLen) return clean;
+  // Drop trailing brand suffix first if needed
+  const withoutBrand = clean.replace(/\s*\|\s*BarDeals(\.at)?$/i, '').trim();
+  if (withoutBrand.length <= maxLen) {
+    return withoutBrand.length + 11 <= maxLen ? `${withoutBrand} | BarDeals` : withoutBrand;
+  }
+  // Word-boundary clamp
+  const sliced = withoutBrand.slice(0, maxLen - 1);
+  const lastSpace = sliced.lastIndexOf(' ');
+  const trimmed = (lastSpace > maxLen - 20 ? sliced.slice(0, lastSpace) : sliced).replace(/[,:;–—\-|&\s]+$/, '');
+  return trimmed;
+}
+
+export function fitSeoDescription(raw: string, lang: Lang, minLen = 100, maxLen = 155): string {
+  let clean = raw.replace(/\s+/g, ' ').trim();
+  if (clean.length < minLen) {
+    const pad =
+      lang === 'de'
+        ? ' Aktuelle Zeiten, Adresse, U-Bahn & Live-Karte auf BarDeals.at.'
+        : ' Verified times, address, U-Bahn transit & live map on BarDeals.at.';
+    clean = `${clean.replace(/[.!?]*$/, '.')}${pad}`;
+  }
+  if (clean.length <= maxLen) return clean;
+  const sliced = clean.slice(0, maxLen - 1);
+  const lastSpace = sliced.lastIndexOf(' ');
+  const trimmed = (lastSpace > maxLen - 25 ? sliced.slice(0, lastSpace) : sliced).replace(/[,:;–—\-|&\s]+$/, '');
+  return trimmed.endsWith('.') ? trimmed : `${trimmed}.`;
+}

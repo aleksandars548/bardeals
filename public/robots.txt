@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
 
+Sitemap: https://bardeals.at/sitemap.xml
 Sitemap: https://bardeals.at/sitemap-index.xml

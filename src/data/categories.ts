@@ -25,8 +25,8 @@ export const categories: CategoryPage[] = [
     name: { en: 'Cocktail Happy Hours in Vienna', de: 'Cocktail Happy Hour in Wien' },
     shortLabel: { en: 'Cocktail Deals', de: 'Cocktail-Deals' },
     seoTitle: {
-      en: 'Cocktail Happy Hour Vienna (From €5.50) | Best Deals & Map | BarDeals',
-      de: 'Cocktail Happy Hour Wien (ab €5,50) | Beste Cocktailbars & Angebote',
+      en: 'Cocktail Happy Hour Vienna: Deals from €5.50 | BarDeals',
+      de: 'Cocktail Happy Hour Wien: Deals ab €5,50 | BarDeals',
     },
     seoDescription: {
       en: 'Find verified cocktail happy hours across Vienna from €5.50 to €9.90 — updated times, districts and interactive map.',
@@ -70,8 +70,8 @@ export const categories: CategoryPage[] = [
     name: { en: 'Cheap Bars & Drinks in Vienna', de: 'Günstige & Billige Bars in Wien' },
     shortLabel: { en: 'Cheap Bars & Drinks', de: 'Günstige Bars' },
     seoTitle: {
-      en: 'Cheap Bars & Drinks in Vienna (Beer €2.50, Cocktails €5.50) | BarDeals',
-      de: 'Günstige & Billige Bars in Wien | Bier ab €2,50 & Happy Hours | BarDeals',
+      en: 'Cheap Drinks & Bars in Vienna: Beer from €2.50 | BarDeals',
+      de: 'Günstig Trinken in Wien: Bier ab €2,50 & Bars | BarDeals',
     },
     seoDescription: {
       en: 'Best cheap bars, affordable pubs & student drinks in Vienna: €2.50 beers & spritzers, 2-for-1 long drinks, €5.50 cocktails and budget happy hours near you.',
@@ -160,8 +160,8 @@ export const categories: CategoryPage[] = [
     name: { en: 'Best Sports Bars in Vienna', de: 'Die besten Sportsbars in Wien' },
     shortLabel: { en: 'Sports Bars', de: 'Sportsbars' },
     seoTitle: {
-      en: 'Best Sports Bars in Vienna (Football, Champions League, NFL) | BarDeals',
-      de: 'Beste Sportsbars in Wien (Champions League, Bundesliga, NFL) | BarDeals',
+      en: 'Best Sports Bars in Vienna: Football, NFL & F1 | BarDeals',
+      de: 'Beste Sportsbars in Wien: Fußball, NFL & F1 | BarDeals',
     },
     seoDescription: {
       en: 'Watch Champions League, Premier League, Bundesliga, NFL & rugby in Vienna with cold pints, burgers and group tables.',
@@ -207,7 +207,7 @@ export const categories: CategoryPage[] = [
     shortLabel: { en: 'Late Night', de: 'Late Night' },
     seoTitle: {
       en: 'Late-Night Happy Hours in Vienna (After 21:00) | BarDeals',
-      de: 'Späte Happy Hours & Late-Night Bars in Wien (ab 21 Uhr) | BarDeals',
+      de: 'Late-Night Happy Hours & Bars in Wien ab 21 Uhr',
     },
     seoDescription: {
       en: 'Happy hours in Vienna that run after 21:00 — late cocktail deals, €4.10 beers until 01:00 and pubs open until 06:00.',
@@ -249,8 +249,8 @@ export const categories: CategoryPage[] = [
     name: { en: 'Beer & Pub Food Deals in Vienna', de: 'Bier- & Pub-Food-Deals in Wien' },
     shortLabel: { en: 'Beer & Food', de: 'Bier & Food' },
     seoTitle: {
-      en: 'Beer & Pub Food Deals in Vienna (Burgers, Wings, Stelze) | BarDeals',
-      de: 'Bier- & Food-Deals in Wien (Burger, Wings, Stelze) | BarDeals',
+      en: 'Beer & Pub Food Deals in Vienna: Burgers & Wings',
+      de: 'Bier- & Food-Deals in Wien: Burger & Wings | BarDeals',
     },
     seoDescription: {
       en: 'Weekly Vienna pub food & beer offers: €10 Burger Mondays, €1 Wing Wednesdays, €25 Stelze + Pint & beer happy hours.',
@@ -292,8 +292,8 @@ export const categories: CategoryPage[] = [
     name: { en: 'Bars & Happy Hours Open Now Near You in Vienna', de: 'Happy Hours & Bars in Wien jetzt geöffnet' },
     shortLabel: { en: '● Open Now', de: '● Jetzt geöffnet' },
     seoTitle: {
-      en: 'Bars & Happy Hours Open Now Near Me in Vienna | Live Deals & Map',
-      de: 'Happy Hour & Bars in der Nähe jetzt geöffnet in Wien | Live-Karte',
+      en: 'Happy Hours & Bars Open Now in Vienna | BarDeals',
+      de: 'Happy Hours & Bars in Wien jetzt geöffnet | BarDeals',
     },
     seoDescription: {
       en: 'See which Vienna bars have happy hour or drink specials open right now — sorted by distance with live OpenStreetMap directions.',
@@ -335,8 +335,8 @@ export const categories: CategoryPage[] = [
     name: { en: 'Best Student & Erasmus Bars in Vienna', de: 'Die besten Studentenbars in Wien' },
     shortLabel: { en: 'Student Bars', de: 'Studentenbars' },
     seoTitle: {
-      en: 'Best Student & Erasmus Bars in Vienna (Cheap Drinks & Specials)',
-      de: 'Beste Studentenbars in Wien | Günstige Drinks, Uni Wien & Gürtel',
+      en: 'Best Student Bars in Vienna: Cheap Drinks & Deals',
+      de: 'Beste Studentenbars in Wien: Günstige Drinks | BarDeals',
     },
     seoDescription: {
       en: 'Top Vienna student bars near Uni Wien, TU Wien, BOKU & the Gürtel: Loco Bar, Travelshack, Charlie P’s Medical Tuesday, Debakel, Clash, Polkadot & Sägewerk.',

@@ -8,7 +8,7 @@ import {
   ui,
   type Lang,
 } from '../lib/i18n';
-import { buildOrganizationSchema } from '../lib/seo';
+import { buildOrganizationSchema, fitSeoDescription, fitSeoTitle } from '../lib/seo';
 import ReportDealModal from '../components/ReportDealModal.astro';
 
 export interface Props {
@@ -51,6 +51,8 @@ const guidesHref = lang === 'de' ? '/de/blog/' : '/blog/';
 const forBarsHref = forBarsPath(lang);
 
 const allSchemas = [buildOrganizationSchema(), ...schemas];
+const safeTitle = fitSeoTitle(title, 65);
+const safeDescription = fitSeoDescription(description, lang, 100, 155);
 ---
 
 <!doctype html>
@@ -58,8 +60,8 @@ const allSchemas = [buildOrganizationSchema(), ...schemas];
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title}</title>
-    <meta name="description" content={description} />
+    <title>{safeTitle}</title>
+    <meta name="description" content={safeDescription} />
     {noindex && <meta name="robots" content="noindex,follow" />}
     <link rel="canonical" href={canonicalUrl} />
     <link rel="alternate" hreflang="en" href={enFull} />
@@ -68,8 +70,8 @@ const allSchemas = [buildOrganizationSchema(), ...schemas];
 
     <meta property="og:site_name" content={t.siteName} />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
+    <meta property="og:title" content={safeTitle} />
+    <meta property="og:description" content={safeDescription} />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:image" content={`${SITE_URL}${ogImage}`} />
     <meta property="og:locale" content={lang === 'de' ? 'de_AT' : 'en_GB'} />

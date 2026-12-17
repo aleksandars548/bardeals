@@ -1999,8 +1999,8 @@ export const guides: Guide[] = [
       de: 'Die besten Irish Pubs & Pub-Quiz-Termine in Wien (Mo–So Kalender)',
     },
     seoTitle: {
-      en: 'Best Irish Pubs & Pub Quizzes in Vienna (2027 Schedule & Deals)',
-      de: 'Pub Quiz Wien & Beste Irish Pubs (Termine Mo–So, Deals & Karte)',
+      en: 'Best Irish Pubs & Pub Quizzes in Vienna (Mon–Sun)',
+      de: 'Beste Irish Pubs & Pub Quiz Termine in Wien (Mo–So)',
     },
     description: {
       en: 'Weekly Vienna Pub Quiz schedule (Mon Four Bells, Tue Johnny’s Pub, Thu Shebeen, Sun Charlie P’s) plus the best Irish pubs for Guinness, live sports & student deals.',
@@ -2457,8 +2457,8 @@ export const guides: Guide[] = [
       de: 'Die besten Sportsbars in Wien (2027): Fußball, NFL, NBA, Formel 1, Rugby & Darts',
     },
     seoTitle: {
-      en: 'Best Sports Bars in Vienna 2027 | Football, NFL, F1, Rugby & Deals',
-      de: 'Beste Sportsbars in Wien 2027 | Fußball, NFL, Formel 1, Rugby & Deals',
+      en: 'Best Sports Bars in Vienna: Football, NFL & F1 (2027)',
+      de: 'Beste Sportsbars in Wien: Fußball, NFL & F1 (2027)',
     },
     description: {
       en: 'Vienna’s complete multi-sport bar directory: ADMIRAL Arena Prater, MEINZ, Munchy, Belushi’s, Champions, Hendricks & Charlie P’s — organized by sport, district & deals.',

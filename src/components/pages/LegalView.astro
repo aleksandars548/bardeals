@@ -21,12 +21,21 @@ const title =
     : lang === 'de'
       ? 'Datenschutzerklärung (DSGVO) | BarDeals.at'
       : 'Privacy Policy (GDPR) | BarDeals.at';
+
+const description =
+  type === 'impressum'
+    ? lang === 'de'
+      ? 'Impressum und Offenlegung laut § 5 ECG und § 25 MedienG für BarDeals.at — Betreiber, Kontaktadresse in Wien und rechtliche Hinweise.'
+      : 'Legal notice and Austrian § 5 ECG / § 25 MedienG disclosure for BarDeals.at — operator details, Vienna contact address and editorial disclaimer.'
+    : lang === 'de'
+      ? 'Datenschutzerklärung (DSGVO) von BarDeals.at: cookiefreie Webanalyse, Formular-Verarbeitung, OpenStreetMap-Karten und deine Betroffenenrechte.'
+      : 'Privacy Policy (GDPR) for BarDeals.at: cookieless analytics, form submissions, OpenStreetMap embeds and your European data protection rights.';
 ---
 
 <BaseLayout
   lang={lang}
   title={title}
-  description={title}
+  description={description}
   enPath={enPath}
   dePath={dePath}
   noindex={true}

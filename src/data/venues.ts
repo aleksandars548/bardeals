@@ -273,12 +273,12 @@ export const venues: Venue[] = [
       de: 'Beliebter Mexican Grill & Cocktailbar nahe Karlsplatz — bekannt für die doppelte tägliche „Happy Hora“, Margaritas, Tacos und entspannte Gruppenabende.',
     },
     seoTitle: {
-      en: 'Santos Wieden Happy Hora: €9.90 Cocktails (1040) | BarDeals',
-      de: 'Santos Wieden Happy Hora: Alle Cocktails €9,90 | BarDeals',
+      en: 'Santos Wieden Happy Hour Times & Cocktail Deals | BarDeals',
+      de: 'Santos Wieden Happy Hour Zeiten & Cocktail-Deals | BarDeals',
     },
     seoDescription: {
-      en: 'Santos Wieden (Favoritenstraße 4-6, 1040): Daily Happy Hora cocktails €9.90 from 16:00–20:00 & 23:00–00:00. Verified opening hours, map & menu info.',
-      de: 'Santos Wieden (Favoritenstraße 4-6, 1040 Wien): Täglich Happy Hora mit allen Cocktails um €9,90 (16–20 & 23–00 Uhr). Öffnungszeiten, Karte & Infos.',
+      en: 'Santos Wieden (1040, Favoritenstraße 4-6): Daily Happy Hora cocktails €9.90 from 16:00–20:00 & 23:00–00:00. Verified hours, map & transit.',
+      de: 'Santos Wieden (1040, Favoritenstraße 4-6): Täglich Happy Hora alle Cocktails €9,90 (16–20 & 23–00 Uhr). Zeiten, Karte & U-Bahn-Anfahrt.',
     },
     deals: [
       {
@@ -334,12 +334,12 @@ export const venues: Venue[] = [
       de: 'Wiens bekanntestes Irish Pub seit 1996 direkt bei Schottentor und Uni Wien — mit Live-Fußball, Rugby, NFL, Cellar-Bar Happy Hour, Medical Tuesday und Sonntags-Quiz.',
     },
     seoTitle: {
-      en: "Charlie P's Vienna: Medical Tuesday & Happy Hour | BarDeals",
-      de: "Charlie P's Wien: Medical Tuesday, Happy Hour & Quiz | BarDeals",
+      en: "Charlie P's Vienna: Medical Tuesday, Happy Hour & Quiz",
+      de: "Charlie P's Wien: Medical Tuesday, Happy Hour & Pub Quiz",
     },
     seoDescription: {
-      en: "Charlie P's Irish Pub (1090 Schottentor): Cellar Bar Happy Hour Tue–Sat 19:00–20:00, Medical Tuesday student nights, live sports & Sunday Jackpot Quiz.",
-      de: "Charlie P's Irish Pub (1090 Schottentor): Cellar Bar Happy Hour Di–Sa 19–20 Uhr, Medical Tuesday, Live-Sport & Sonntags-Pub-Quiz. Zeiten & Route.",
+      en: "Charlie P's Irish Pub (1090 Schottentor): Cellar Bar Happy Hour Tue–Sat 19:00–20:00, Medical Tuesday, live sports & Sunday Jackpot Quiz.",
+      de: "Charlie P's Irish Pub (1090 Schottentor): Cellar Bar Happy Hour Di–Sa 19–20 Uhr, Medical Tuesday, Live-Sport & Sonntags-Pub-Quiz.",
     },
     faqs: {
       en: [
@@ -428,12 +428,12 @@ export const venues: Venue[] = [
       de: 'Zentrales American Restaurant & Bar in der Rotenturmstraße zwischen Stephansplatz und Schwedenplatz mit 50%-Rabatt Happy Hour auf ausgewählte Drinks.',
     },
     seoTitle: {
-      en: 'Hard Rock Cafe Vienna Happy Hour: 50% Off Drinks | BarDeals',
-      de: 'Hard Rock Cafe Wien Happy Hour: 50% auf Drinks | BarDeals',
+      en: 'Hard Rock Cafe Vienna Happy Hour & 20% Discount | BarDeals',
+      de: 'Hard Rock Cafe Wien Happy Hour & 20% Rabatt | BarDeals',
     },
     seoDescription: {
-      en: 'Hard Rock Cafe Vienna (Rotenturmstraße 25, 1010): 50% off selected drinks & cocktails Sun–Fri 16:00–18:00. Verified opening hours, address & map.',
-      de: 'Hard Rock Cafe Wien (Rotenturmstraße 25, 1010): 50% Rabatt auf ausgewählte Drinks & Cocktails So–Fr 16–18 Uhr. Öffnungszeiten, Adresse & Karte.',
+      en: 'Hard Rock Cafe Vienna (1010 Rotenturmstraße 25): Sun–Fri 16:00–18:00 Happy Hour with 50% off selected drinks & cocktails. Hours, transit & map.',
+      de: 'Hard Rock Cafe Wien (1010 Rotenturmstraße 25): So–Fr 16–18 Uhr Happy Hour mit 50% Rabatt auf ausgewählte Drinks & Cocktails. Zeiten & Karte.',
     },
     deals: [
       {
@@ -4120,13 +4120,35 @@ export function getVenuesByZip(zip: string): Venue[] {
   return venues.filter((v) => v.zip === zip);
 }
 
-export function getNearbyVenues(venue: Venue, limit = 3): Venue[] {
+const PRIORITY_CROSSLINKS: Record<string, string[]> = {
+  'hard-rock-cafe-vienna': ['daiquiri-shotothek', 'meinz-sportsbar', 'matiki-bar'],
+  'the-short-hall': ['bukowski-the-pub', 'jo-and-joe-vienna'],
+  'the-long-hall': ['bukowski-the-pub', 'admiral-arena-prater'],
+  'charlie-ps': ['meinz-sportsbar', 'admiral-arena-prater', 'daiquiri-shotothek'],
+  'santos-wieden': ['matiki-bar', 'daiquiri-shotothek'],
+  belushis: ['admiral-arena-prater', 'jo-and-joe-vienna', 'meinz-sportsbar'],
+};
+
+export function getNearbyVenues(venue: Venue, limit = 6): Venue[] {
   const dist = (a: Venue, b: Venue) =>
     Math.hypot(a.lat - b.lat, a.lng - b.lng);
-  return venues
-    .filter((v) => v.slug !== venue.slug)
-    .sort((a, b) => dist(venue, a) - dist(venue, b))
-    .slice(0, limit);
+
+  const pinnedSlugs = PRIORITY_CROSSLINKS[venue.slug] || [];
+  const pinned = pinnedSlugs
+    .map((slug) => venues.find((v) => v.slug === slug && v.slug !== venue.slug))
+    .filter((v): v is Venue => Boolean(v));
+  const used = new Set<string>([venue.slug, ...pinned.map((v) => v.slug)]);
+
+  const remaining = venues
+    .filter((v) => !used.has(v.slug))
+    .sort((a, b) => {
+      const sameA = a.zip === venue.zip ? 0 : 1;
+      const sameB = b.zip === venue.zip ? 0 : 1;
+      if (sameA !== sameB) return sameA - sameB;
+      return dist(venue, a) - dist(venue, b);
+    });
+
+  return [...pinned, ...remaining].slice(0, limit);
 }
 
 export function getVenuePhoto(venue: Venue): string {

@@ -12,7 +12,8 @@
     "bot:crawl": "node scripts/crawl-deals.mjs",
     "bot:update": "node scripts/discover-bars.mjs && node scripts/crawl-deals.mjs",
     "bot:merge": "node scripts/merge-crawl-shards.mjs",
-    "test:parser": "node scripts/test-deal-parser.mjs"
+    "test:parser": "node scripts/test-deal-parser.mjs",
+    "verify:seo": "node scripts/verify-seo.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.2.1",
