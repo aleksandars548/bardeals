@@ -162,7 +162,7 @@ const allDaysCsv = [...allDays].join(',');
     )}
 
     <p class="venue-verified">
-      ✓ {lang === 'de' ? 'Geprüft' : 'Last Verified'} {formatVerifiedDate(venue.lastVerified)}
+      ✓ {lang === 'de' ? 'Geprüft' : 'Last Verified'} {formatVerifiedDate(venue.last_verified_date || venue.lastVerified)}
     </p>
 
     <div class="venue-actions">

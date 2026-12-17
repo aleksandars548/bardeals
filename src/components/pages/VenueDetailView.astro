@@ -60,7 +60,7 @@ const waText =
     ? `🍸 ${venue.name} (${venue.zip} Wien): ${waSummary} — ${fullVenueUrl}`
     : `🍸 ${venue.name} (${venue.zip} Vienna): ${waSummary} — ${fullVenueUrl}`;
 const waUrl = `https://wa.me/?text=${encodeURIComponent(waText)}`;
-const officialSourceUrl = primaryDeal?.sourceUrl || venue.website;
+const officialSourceUrl = venue.source_url || primaryDeal?.sourceUrl || venue.website;
 
 const resolvedFaqs =
   venue.faqs?.[lang]?.length
@@ -218,7 +218,7 @@ const crumbs = [
                 {lang === 'de' ? 'Aktuelle Happy Hours & Specials' : 'Weekly Happy Hours & Specials'}
               </h2>
               <span class="venue-verified">
-                ✓ {lang === 'de' ? 'Zuletzt geprüft' : 'Last Verified'}: {formatVerifiedDate(venue.lastVerified)}
+                ✓ {lang === 'de' ? 'Zuletzt geprüft' : 'Last Verified'}: {formatVerifiedDate(venue.last_verified_date || venue.lastVerified)}
               </span>
             </div>
 

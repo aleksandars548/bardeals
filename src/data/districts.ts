@@ -474,29 +474,29 @@ export const districts: District[] = [
     },
     image: '/assets/img/bars/belushis.jpg',
     intro: {
-      en: 'Directly on the U3 line in southeast Vienna, 1110 Simmering is home to relaxed local café-bars and one of Vienna’s longest daily happy hours (6 hours straight at Café Frog).',
-      de: 'Entlang der U3-Achse bietet 1110 Simmering entspannte Nachbarschafts-Bars und mit dem Café Frog eine der längsten täglichen Happy Hours in ganz Wien (6 Stunden täglich).',
+      en: 'Directly on the U3 line in southeast Vienna, 1110 Simmering is home to relaxed local café-bars and one of Vienna’s longest daily happy hours (8 hours straight until midnight at Café Frog).',
+      de: 'Entlang der U3-Achse bietet 1110 Simmering entspannte Nachbarschafts-Bars und mit dem Café Frog eine der längsten täglichen Happy Hours in ganz Wien (8 Stunden täglich bis Mitternacht).',
     },
     seoTitle: {
-      en: 'Happy Hour 1110 Simmering Vienna (6-Hour Daily Deals) | BarDeals',
-      de: 'Happy Hour 1110 Simmering Wien (6-Stunden Deals) | BarDeals',
+      en: 'Happy Hour 1110 Simmering Vienna (8-Hour Daily Deals) | BarDeals',
+      de: 'Happy Hour 1110 Simmering Wien (8-Stunden Deals) | BarDeals',
     },
     seoDescription: {
-      en: 'Find verified happy hours and affordable neighbourhood bars in 1110 Simmering, Vienna, including Café Frog’s daily 16:00–22:00 happy hour.',
-      de: 'Finde geprüfte Happy Hours und gemütliche Bars in 1110 Simmering, Wien — inklusive der 6-stündigen Happy Hour im Café Frog.',
+      en: 'Find verified happy hours and affordable neighbourhood bars in 1110 Simmering, Vienna, including Café Frog’s daily 16:00–24:00 happy hour.',
+      de: 'Finde geprüfte Happy Hours und gemütliche Bars in 1110 Simmering, Wien — inklusive der 8-stündigen Happy Hour im Café Frog (16:00–24:00).',
     },
     transit: 'U3 Simmering / Enkplatz / Zippererstraße · Tram 11, 71',
     faqs: {
       en: [
         {
           q: 'Which bar in 1110 Simmering has a daily happy hour?',
-          a: 'Café Frog on Simmeringer Hauptstraße 165 runs a generous daily 6-hour happy hour from 16:00 to 22:00.',
+          a: 'Café Frog on Simmeringer Hauptstraße 165 runs a generous daily 8-hour happy hour from 16:00 to 24:00.',
         },
       ],
       de: [
         {
           q: 'Welche Bar in 1110 Simmering hat eine tägliche Happy Hour?',
-          a: 'Das Café Frog auf der Simmeringer Hauptstraße 165 bietet täglich von 16:00 bis 22:00 Uhr eine 6-stündige Happy Hour.',
+          a: 'Das Café Frog auf der Simmeringer Hauptstraße 165 bietet täglich von 16:00 bis 24:00 Uhr eine 8-stündige Happy Hour.',
         },
       ],
     },

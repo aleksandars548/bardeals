@@ -253,12 +253,12 @@ export const categories: CategoryPage[] = [
       de: 'Bier- & Food-Deals in Wien (Burger, Wings, Stelze) | BarDeals',
     },
     seoDescription: {
-      en: 'Weekly Vienna pub food & beer offers: €10 Burger Mondays, €0.50 Wing Wednesdays, €25 Stelze + Pint & beer happy hours.',
-      de: 'Wöchentliche Pub-Food & Bier-Deals in Wien: €10 Burger-Montag, €0,50 Wings, €25 Stelze + Pint & Bier Happy Hours.',
+      en: 'Weekly Vienna pub food & beer offers: €10 Burger Mondays, €1 Wing Wednesdays, €25 Stelze + Pint & beer happy hours.',
+      de: 'Wöchentliche Pub-Food & Bier-Deals in Wien: €10 Burger-Montag, €1 Wings, €25 Stelze + Pint & Bier Happy Hours.',
     },
     intro: {
-      en: 'Combine cold pints with serious food savings: Monday €10 burgers, €0.50 wing nights, traditional Monday Stelze + pint combos and weekday beer happy hours.',
-      de: 'Kaltes Bier trifft auf starke Essens-Deals: €10 Burger-Montag, €0,50 Chicken Wings, Montags-Stelze mit Pint und günstige Bier-Happy-Hours.',
+      en: 'Combine cold pints with serious food savings: Monday €10 burgers, €1 wing nights, traditional Monday Stelze + pint combos and weekday beer happy hours.',
+      de: 'Kaltes Bier trifft auf starke Essens-Deals: €10 Burger-Montag, €1 Chicken Wings, Montags-Stelze mit Pint und günstige Bier-Happy-Hours.',
     },
     filter: (v) => v.deals.some((d) => d.types.includes('food' as DealType) || d.types.includes('beer' as DealType)),
     affiliateQuery: 'vienna food and beer tour',
@@ -266,7 +266,7 @@ export const categories: CategoryPage[] = [
       en: [
         {
           q: 'What are the best weekly bar food deals in Vienna?',
-          a: 'Standouts include Belushi’s Vienna (€10 Burger Monday & €0.50 Wing Wednesday) and The Short Hall’s Monday Stelze Night (beer-roasted pork knuckle + 1 pint Kozel for €25).',
+          a: 'Standouts include Belushi’s Vienna (€10 Burger Monday, €1 Wing Wednesday & Sunday €5 Pints) and The Short Hall’s Monday Stelze Night (beer-roasted pork knuckle + 1 pint Kozel for €25).',
         },
         {
           q: 'Which Vienna pubs combine beer happy hours with pub food?',
@@ -276,7 +276,7 @@ export const categories: CategoryPage[] = [
       de: [
         {
           q: 'Was sind die besten wöchentlichen Food-Deals in Wiener Bars?',
-          a: 'Besonders beliebt sind Belushi’s Vienna (€10 Burger-Montag & €0,50 Wings-Mittwoch) sowie die Montags-Stelze im The Short Hall (Stelze + 1 Pint Kozel um €25).',
+          a: 'Besonders beliebt sind Belushi’s Vienna (€10 Burger-Montag, €1 Wings-Mittwoch & Sonntag €5 Pints) sowie die Montags-Stelze im The Short Hall (Stelze + 1 Pint Kozel um €25).',
         },
         {
           q: 'Welche Pubs in Wien verbinden Bier-Deals mit gutem Essen?',

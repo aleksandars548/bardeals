@@ -183,7 +183,7 @@ export const guides: Guide[] = [
         headers: ['Bar / Venue', 'Address & Walk from Hbf', 'Vibe & Highlight', 'Deal / Price Level'],
         rows: [
           ['Aurora Rooftop Bar (Andaz)', 'Arsenalstraße 10 (5 min walk)', '16th-floor Nordic skyline bar & fireplace overlooking Belvedere', 'Upscale craft cocktails (€€€)'],
-          ["Belushi's Vienna", 'Columbusgasse 16 (8–10 min walk / U1 Keplerplatz)', 'Lively international sports bar, beer pong & live football', 'Daily 17–21h Happy Hour: 2-for-1 spirits (€7), €10 Mon Burgers, €0.50 Wed Wings'],
+          ["Belushi's Vienna", 'Columbusgasse 16 (8–10 min walk / U1 Keplerplatz)', 'Lively international sports bar, beer pong & live football', 'Daily 17–21h Happy Hour: 2-for-1 spirits (€7), €10 Mon Burgers, €1 Wed Wings'],
           ["Mabel's No90", 'Laxenburger Straße 90 (short tram/walk)', 'British-style neighbourhood pub, 10+ burgers & huge cocktail menu', 'Daily 18:00–20:00 Cocktail Happy Hour'],
           ['MOOONS Vienna Bar', 'Wiedner Gürtel 16 (2 min walk)', 'Sleek design-hotel bar directly across from Hauptbahnhof', 'European wines, classic long drinks & snacks'],
           ['Salm Bräu', 'Rennweg 8 (10–12 min walk past Belvedere)', 'Historic monastery brewery with unpasteurized house beers', 'Fresh brewery taps & Austrian classics'],
@@ -194,7 +194,7 @@ export const guides: Guide[] = [
         headers: ['Bar / Lokal', 'Adresse & Fußweg ab Hbf', 'Vibe & Highlight', 'Deal / Preisniveau'],
         rows: [
           ['Aurora Rooftop Bar (Andaz)', 'Arsenalstraße 10 (5 Min. zu Fuß)', '16. Stock mit Kamin & Panoramablick über Belvedere', 'Gehobene Signature-Cocktails (€€€)'],
-          ["Belushi's Vienna", 'Columbusgasse 16 (8–10 Min. / U1 Keplerplatz)', 'Internationale Sportsbar, Live-Fußball & Beer Pong', 'Täglich 17–21h: 1+1 Longdrinks (€7), €10 Mo-Burger, €0,50 Mi-Wings'],
+          ["Belushi's Vienna", 'Columbusgasse 16 (8–10 Min. / U1 Keplerplatz)', 'Internationale Sportsbar, Live-Fußball & Beer Pong', 'Täglich 17–21h: 1+1 Longdrinks (€7), €10 Mo-Burger, €1 Mi-Wings'],
           ["Mabel's No90", 'Laxenburger Straße 90 (kurze Fahrt/Fußweg)', 'Britisches Pub, über 10 Burger & riesige Cocktailkarte', 'Täglich 18:00–20:00 Cocktail Happy Hour'],
           ['MOOONS Vienna Bar', 'Wiedner Gürtel 16 (2 Min. zu Fuß)', 'Stylische Design-Hotelbar direkt gegenüber vom Bahnhof', 'Weine, Longdrinks & Bar-Snacks'],
           ['Salm Bräu', 'Rennweg 8 (10–12 Min. beim Belvedere)', 'Historische Klosterbrauerei mit naturtrübem Hausbier', 'Frisches Brauereibier & Wiener Klassiker'],
@@ -393,8 +393,8 @@ export const guides: Guide[] = [
       de: 'Montag bis Sonntag Fortgehen Wien (2027) | Beste Bar-Deals pro Wochentag',
     },
     description: {
-      en: 'Where to drink cheap in Vienna tonight? Day-by-day Monday to Sunday guide: €10 Burger Monday, Medical Tuesday, €0.50 Wing Wednesday, Prosecco Friday & Sunday Happy Hours.',
-      de: 'Wo lohnt sich das Fortgehen heute in Wien? Unser Montag-bis-Sonntag Deal-Kalender: €10 Burger-Montag, Medical Tuesday, €0,50 Wing-Mittwoch, Prosecco Friday & Sonntags-Deals.',
+      en: 'Where to drink cheap in Vienna tonight? Day-by-day Monday to Sunday guide: €10 Burger Monday, Medical Tuesday, €1 Wing Wednesday, Prosecco Friday & Sunday Happy Hours.',
+      de: 'Wo lohnt sich das Fortgehen heute in Wien? Unser Montag-bis-Sonntag Deal-Kalender: €10 Burger-Montag, Medical Tuesday, €1 Wing-Mittwoch, Prosecco Friday & Sonntags-Deals.',
     },
     intro: {
       en: 'Going out in Vienna on a Monday, Tuesday or Sunday can actually be twice as cheap — and half as crowded — as Saturday night. Here is your day-by-day Vienna bar-deal cheat sheet verified across our 69-bar database.',
@@ -417,7 +417,7 @@ export const guides: Guide[] = [
         rows: [
           ['Monday', 'Belushi’s €10 Burgers · The Short Hall €25 Stelze + Kozel Pint · Downstairs Happy Days (~€5.40 cocktails) · Miranda Champagne Monday · Four Bells Pub Quiz (19:00)', '1040, 1060, 1070, 1100'],
           ['Tuesday', 'Charlie P’s Medical Tuesday · ra’mien half-price cocktail night · Dublin Irish Pub €3.90 beer · Johnny’s Pub Quiz (19:00) · Cocktailbar Meeru €6.50 cocktails', '1040, 1060, 1070, 1090'],
-          ['Wednesday', 'Belushi’s €0.50 Chicken Wings · Loco Bar Karaoke & hourly drinks · Downstairs Happy Days (~€5.40) · Vapiano Wien Mitte 1+1 Spritz (16–19h)', '1030, 1060, 1090, 1100'],
+          ['Wednesday', 'Belushi’s €1 Chicken Wings · Loco Bar Karaoke & hourly drinks · Downstairs Happy Days (~€5.40) · Vapiano Wien Mitte 1+1 Spritz (16–19h)', '1030, 1060, 1090, 1100'],
           ['Thursday', 'Shebeen Pub Quiz (19:00) · Vapiano 1+1 Spritz · Bar Pani Happy Hour (17–19h) · Cascade Bar After-Work Happy Hour (17–19h)', '1010, 1030, 1070, 1090'],
           ['Friday', 'Ganz Wien Prosecco Friday 2-for-1 (18–21h) · Heartbeat €5.50 cocktails (18–23h) · Gravity Bar €6.50 cocktails · Cocktailbar Meeru €6.50', '1010, 1040, 1070'],
           ['Saturday', 'Gravity Bar €6.50 weekend cocktails · Café Saadi €5.90 cocktails (19–24h) · Travelshack €2.50 early beer (17–19h) · Bukowski late 2-for-1 (23–00h)', '1040, 1070, 1150, 1160'],
@@ -430,7 +430,7 @@ export const guides: Guide[] = [
         rows: [
           ['Montag', 'Belushi’s €10 Burger · The Short Hall €25 Stelze + Pint · Downstairs Happy Days (ca. €5,40) · Miranda Champagne Monday · Four Bells Pub Quiz (19h)', '1040, 1060, 1070, 1100'],
           ['Dienstag', 'Charlie P’s Medical Tuesday · ra’mien -50% Cocktails · Dublin Irish Pub €3,90 Bier · Johnny’s Pub Quiz (19h) · Meeru €6,50 Cocktails', '1040, 1060, 1070, 1090'],
-          ['Mittwoch', 'Belushi’s €0,50 Chicken Wings · Loco Karaoke & Stundenpreise · Downstairs Happy Days (ca. €5,40) · Vapiano Wien Mitte 1+1 Spritz (16–19h)', '1030, 1060, 1090, 1100'],
+          ['Mittwoch', 'Belushi’s €1 Chicken Wings · Loco Karaoke & Stundenpreise · Downstairs Happy Days (ca. €5,40) · Vapiano Wien Mitte 1+1 Spritz (16–19h)', '1030, 1060, 1090, 1100'],
           ['Donnerstag', 'Shebeen Pub Quiz (19h) · Vapiano 1+1 Spritz · Bar Pani Happy Hour (17–19h) · Cascade Bar Afterwork Happy Hour (17–19h)', '1010, 1030, 1070, 1090'],
           ['Freitag', 'Ganz Wien Prosecco Friday 2-für-1 (18–21h) · Heartbeat €5,50 Cocktails (18–23h) · Gravity Bar €6,50 · Cocktailbar Meeru €6,50', '1010, 1040, 1070'],
           ['Samstag', 'Gravity Bar €6,50 Wochenend-Cocktails · Café Saadi €5,90 (19–24h) · Travelshack €2,50 Bier (17–19h) · Bukowski 2-für-1 (23–00h)', '1040, 1070, 1150, 1160'],
@@ -456,7 +456,7 @@ export const guides: Guide[] = [
       en: [
         {
           heading: 'Monday to Wednesday: Vienna’s Secret Value Sweet Spot',
-          body: 'Hospitality venues in Vienna actively discount quiet Mon–Wed nights to fill tables — which is why Monday (Downstairs ~€5.40 cocktails, Belushi’s €10 burgers, The Short Hall €25 Stelze + pint) and Wednesday (Belushi’s €0.50 wings, Vapiano 1+1 Spritz, Loco karaoke) consistently offer the steepest savings of the week.',
+          body: 'Hospitality venues in Vienna actively discount quiet Mon–Wed nights to fill tables — which is why Monday (Downstairs ~€5.40 cocktails, Belushi’s €10 burgers, The Short Hall €25 Stelze + pint) and Wednesday (Belushi’s €1 wings, Vapiano 1+1 Spritz, Loco karaoke) consistently offer the steepest savings of the week.',
         },
         {
           heading: 'Weekend & Sunday Strategy (When Standard Happy Hours Pause)',
@@ -466,7 +466,7 @@ export const guides: Guide[] = [
       de: [
         {
           heading: 'Montag bis Mittwoch: Die größten Rabatte der ganzen Woche',
-          body: 'Um ruhige Wochenanfänge zu füllen, geben Wiener Bars von Montag bis Mittwoch die stärksten Deals: Montags im Downstairs (~€5,40 Cocktails), im Belushi’s (€10 Burger) und The Short Hall (€25 Stelze + Pint); mittwochs bei €0,50 Wings im Belushi’s, 1+1 Spritz bei Vapiano Wien Mitte und Loco-Karaoke.',
+          body: 'Um ruhige Wochenanfänge zu füllen, geben Wiener Bars von Montag bis Mittwoch die stärksten Deals: Montags im Downstairs (~€5,40 Cocktails), im Belushi’s (€10 Burger) und The Short Hall (€25 Stelze + Pint); mittwochs bei €1 Wings im Belushi’s, 1+1 Spritz bei Vapiano Wien Mitte und Loco-Karaoke.',
         },
         {
           heading: 'Wochenende & Sonntag: Wo die Happy Hour trotzdem läuft',
@@ -478,7 +478,7 @@ export const guides: Guide[] = [
       en: [
         {
           q: 'Which day of the week is cheapest to go out in Vienna?',
-          a: 'Monday and Wednesday offer the highest concentration of steep food + drink specials (e.g. Downstairs ~€5.40 cocktails, Belushi’s €10 burgers / €0.50 wings, Vapiano 1+1 Spritz).',
+          a: 'Monday and Wednesday offer the highest concentration of steep food + drink specials (e.g. Downstairs ~€5.40 cocktails, Belushi’s €10 burgers / €1 wings, Vapiano 1+1 Spritz).',
         },
         {
           q: 'Are there good Sunday happy hours in Vienna?',
@@ -488,7 +488,7 @@ export const guides: Guide[] = [
       de: [
         {
           q: 'An welchem Wochentag ist Fortgehen in Wien am günstigsten?',
-          a: 'Montag und Mittwoch bieten die dichtesten Rabatte — unter anderem Downstairs Happy Days (~€5,40), Belushi’s €10 Burger bzw. €0,50 Wings und Vapiano 1+1 Spritz.',
+          a: 'Montag und Mittwoch bieten die dichtesten Rabatte — unter anderem Downstairs Happy Days (~€5,40), Belushi’s €10 Burger bzw. €1 Wings und Vapiano 1+1 Spritz.',
         },
         {
           q: 'Wo gibt es am Sonntag gute Happy Hours in Wien?',
@@ -497,7 +497,7 @@ export const guides: Guide[] = [
       ],
     },
     sources: [
-      'Verified recurring weekly schedules across 69 Vienna bars listed on BarDeals.at',
+      'Verified recurring weekly schedules across 93 Vienna bars listed on BarDeals.at',
     ],
   },
 
@@ -668,7 +668,7 @@ export const guides: Guide[] = [
         headers: ['Venue & District', 'Broadcast / Setup', 'Midweek Deal Highlight', 'Booking Tip'],
         rows: [
           ['MEINZ Sportsbar (1010 · Seitenstettengasse 5)', 'Sky & DAZN · Central Bermudadreieck', 'Cocktails, burgers & group tables', 'Book 48h ahead for 21:00 knockout ties'],
-          ["Belushi's Vienna (1100 · Columbusgasse 16)", 'Multi-screen international sports bar', 'Daily 17–21h Happy Hour + Wed €0.50 Wings', 'Great walk-in capacity for 18:45 games'],
+          ["Belushi's Vienna (1100 · Columbusgasse 16)", 'Multi-screen international sports bar', 'Daily 17–21h Happy Hour + Wed €1 Wings', 'Great walk-in capacity for 18:45 games'],
           ['ADMIRAL Arena Prater (1020 · Perspektivstr. 141)', '42 m² & 15 m² giant LED walls', 'Stadium atmosphere + big group tables', 'Best for Simulcast (Konferenz) & knockouts'],
           ["Charlie P's (1090 · Währinger Str. 3)", '8 big TVs · English & international crowd', 'Cellar Bar Happy Hour + Medical Tuesday', 'Arrive 45–60 min before kick-off'],
           ['Munchy (1010 · Franz-Josefs-Kai 57)', 'HD screens with sound + 60-seat fan room', 'Handmade Austrian beef smashburgers until 22:00', 'Reserve private fan room for supporter groups'],
@@ -680,7 +680,7 @@ export const guides: Guide[] = [
         headers: ['Lokal & Bezirk', 'Übertragung / Setup', 'Wochentags-Deal', 'Reservierungs-Tipp'],
         rows: [
           ['MEINZ Sportsbar (1010 · Seitenstettengasse 5)', 'Sky & DAZN mitten im Bermudadreieck', 'Cocktails, Burger & Gruppentische', 'Für K.o.-Spiele 48h vorher reservieren'],
-          ["Belushi's Vienna (1100 · Columbusgasse 16)", 'Internationale Multi-Screen Sportsbar', 'Täglich 17–21h Happy Hour + Mi €0,50 Wings', 'Ideal schon für den 18:45-Anpfiff'],
+          ["Belushi's Vienna (1100 · Columbusgasse 16)", 'Internationale Multi-Screen Sportsbar', 'Täglich 17–21h Happy Hour + Mi €1 Wings', 'Ideal schon für den 18:45-Anpfiff'],
           ['ADMIRAL Arena Prater (1020 · Perspektivstr. 141)', '42 m² & 15 m² riesige LED-Wände', 'Stadion-Feeling & große Gruppentische', 'Perfekt für die Konferenz & Finals'],
           ["Charlie P's (1090 · Währinger Str. 3)", '8 große TVs · Internationales Publikum', 'Cellar Bar Happy Hour + Medical Tuesday', '45–60 Min. vor Anpfiff da sein'],
           ['Munchy (1010 · Franz-Josefs-Kai 57)', 'HD-Screens mit Ton + 60er Fan-Raum', 'Frische Smashburger bis 22:00 Uhr', 'Clubraum für Fangruppen buchbar'],
@@ -710,7 +710,7 @@ export const guides: Guide[] = [
         },
         {
           heading: 'Best 18:45 Early Kick-Off + Happy Hour Strategy',
-          body: 'Because the early Champions League slot kicks off at 18:45 CET — right in the middle of Vienna’s best after-work happy hours — you can save heavily on your first two rounds. Belushi’s Vienna runs its daily 17:00–21:00 Happy Hour (2-for-1 spirits, €10–€12 beer jugs) right through the early match plus €0.50 Wing Wednesdays. In the 1st district, grab an early pint at Pickwick’s or MEINZ before the 21:00 headline match begins.',
+          body: 'Because the early Champions League slot kicks off at 18:45 CET — right in the middle of Vienna’s best after-work happy hours — you can save heavily on your first two rounds. Belushi’s Vienna runs its daily 17:00–21:00 Happy Hour (2-for-1 spirits, €10–€12 beer jugs) right through the early match plus €1 Wing Wednesdays. In the 1st district, grab an early pint at Pickwick’s or MEINZ before the 21:00 headline match begins.',
         },
       ],
       de: [
@@ -720,7 +720,7 @@ export const guides: Guide[] = [
         },
         {
           heading: 'Perfekt getimt: 18:45-Anpfiff mitten in der Happy Hour',
-          body: 'Die frühen Champions-League-Partien um 18:45 Uhr fallen direkt in die besten Wiener Happy Hours: Im Belushi’s beim Hauptbahnhof läuft täglich von 17:00–21:00 Uhr die Happy Hour (1+1 Drinks, Bierkrüge) und am Mittwoch gibt es zusätzlich €0,50 Chicken Wings — perfekt für den kompletten Fußballabend bis 23:00 Uhr.',
+          body: 'Die frühen Champions-League-Partien um 18:45 Uhr fallen direkt in die besten Wiener Happy Hours: Im Belushi’s beim Hauptbahnhof läuft täglich von 17:00–21:00 Uhr die Happy Hour (1+1 Drinks, Bierkrüge) und am Mittwoch gibt es zusätzlich €1 Chicken Wings — perfekt für den kompletten Fußballabend bis 23:00 Uhr.',
         },
       ],
     },
@@ -2486,7 +2486,7 @@ export const guides: Guide[] = [
           ['ADMIRAL Arena Prater (1020)', 'Football, NFL, NBA, NHL, Tennis', '42 m² & 15 m² LED walls + big tables', 'Finals, knockouts & huge groups'],
           ['MEINZ Sportsbar (1010)', 'Football (Sky/DAZN), NFL, Formula 1', 'Burgers, cocktails & Bermudadreieck vibe', 'Central 1010 after-work & European nights'],
           ['Munchy (1010 · Schottenring)', 'NFL Sundays, Formula 1, Champions League, Darts', 'Handmade smashburgers until 22:00 + 60-seat fan room', 'F1 with sound & NFL fan clubs'],
-          ["Belushi's Vienna (1100)", 'Premier League, NFL, AFL, Champions League', 'Daily 17–21h Happy Hour, €10 Mon Burgers, €0.50 Wed Wings', 'Best match-day drink & food deals'],
+          ["Belushi's Vienna (1100)", 'Premier League, NFL, AFL, Champions League', 'Daily 17–21h Happy Hour, €10 Mon Burgers, €1 Wed Wings', 'Best match-day drink & food deals'],
           ['Champions Sports Bar (1010)', 'NFL, NBA, NHL, MLB, Football', 'American wings, ribs & classic sports bar booths', 'US sports & Super Bowl nights'],
           ['Hendricks (1020 · Praterstern)', 'Formula 1, MotoGP, Grand Slam Tennis, Football', 'Sky & DAZN · Open until 02:00 daily', 'Late overseas events & motorsport'],
           ["Charlie P's (1090 · Schottentor)", 'Six Nations Rugby, GAA, Premier League, NFL', 'Cellar Bar Happy Hour + Guinness & burgers', 'Expats, rugby fans & English audio'],
@@ -2499,7 +2499,7 @@ export const guides: Guide[] = [
           ['ADMIRAL Arena Prater (1020)', 'Fußball, NFL, NBA, NHL, Tennis', '42 m² & 15 m² LED-Wände + Riesentische', 'Finals, Turniere & große Gruppen'],
           ['MEINZ Sportsbar (1010)', 'Fußball (Sky/DAZN), NFL, Formel 1', 'Burger, Cocktails im Bermudadreieck', 'Zentrales 1010 Afterwork & Europacup'],
           ['Munchy (1010 · Schottenring)', 'NFL Sundays, Formel 1, Champions League, Darts', 'Frische Smashburger bis 22h + 60er Fan-Raum', 'F1 mit Ton & NFL-Fangruppen'],
-          ["Belushi's Vienna (1100)", 'Premier League, NFL, AFL, Champions League', 'Täglich 17–21h Happy Hour, €10 Burger, €0,50 Wings', 'Beste Match-Day-Deals in Wien'],
+          ["Belushi's Vienna (1100)", 'Premier League, NFL, AFL, Champions League', 'Täglich 17–21h Happy Hour, €10 Burger, €1 Wings', 'Beste Match-Day-Deals in Wien'],
           ['Champions Sports Bar (1010)', 'NFL, NBA, NHL, MLB, Fußball', 'US-Wings, Ribs & klassische Sportsbar-Boxen', 'US-Sport & Super Bowl'],
           ['Hendricks (1020 · Praterstern)', 'Formel 1, MotoGP, Tennis Grand Slams, Fußball', 'Sky & DAZN · Täglich bis 02:00 Uhr offen', 'Motorsport & späte Übersee-Events'],
           ["Charlie P's (1090 · Schottentor)", 'Six Nations Rugby, GAA, Premier League, NFL', 'Cellar Bar Happy Hour, Guinness & Burger', 'Rugby, Expats & englischer Ton'],
@@ -2530,7 +2530,7 @@ export const guides: Guide[] = [
         },
         {
           heading: 'Book Early & Pair Kick-Off with Happy Hour',
-          body: 'Top sports bars like Charlie P’s, MEINZ Sportsbar, Munchy, Champions and The Long Hall fill up 60–90 minutes before big kick-offs. For midweek value, Belushi’s Vienna pairs daily 17:00–21:00 happy hours with €10 Monday burgers and €0.50 Wednesday wings — and for groups of 10+, use our free Group Booking Concierge at least 48 hours ahead.',
+          body: 'Top sports bars like Charlie P’s, MEINZ Sportsbar, Munchy, Champions and The Long Hall fill up 60–90 minutes before big kick-offs. For midweek value, Belushi’s Vienna pairs daily 17:00–21:00 happy hours with €10 Monday burgers and €1 Wednesday wings — and for groups of 10+, use our free Group Booking Concierge at least 48 hours ahead.',
         },
       ],
       de: [
@@ -2540,7 +2540,7 @@ export const guides: Guide[] = [
         },
         {
           heading: 'Rechtzeitig reservieren & Match-Day-Deals nutzen',
-          body: 'Bei großen Spielen sind Charlie P’s, MEINZ, Munchy, Champions und The Long Hall oft eine Stunde vor Beginn voll. Für die besten Preise lohnt Belushi’s Vienna (täglich 17–21h Happy Hour + €10 Burger-Montag + €0,50 Wing-Mittwoch) — und ab 10 Personen hilft unsere kostenlose Gruppenbuchung.',
+          body: 'Bei großen Spielen sind Charlie P’s, MEINZ, Munchy, Champions und The Long Hall oft eine Stunde vor Beginn voll. Für die besten Preise lohnt Belushi’s Vienna (täglich 17–21h Happy Hour + €10 Burger-Montag + €1 Wing-Mittwoch) — und ab 10 Personen hilft unsere kostenlose Gruppenbuchung.',
         },
       ],
     },
