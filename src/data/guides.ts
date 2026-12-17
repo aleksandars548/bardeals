@@ -36,6 +36,598 @@ export interface Guide {
 }
 
 export const guides: Guide[] = [
+  // TRAFFIC PAGE 1: Vienna Gürtel Bars Guide (U6 Arches)
+  {
+    id: 'guertel-bars-vienna',
+    enSlug: 'guertel-bars-vienna',
+    deSlug: 'guertel-bars-wien',
+    updatedAt: '2026-12-17',
+    image: '/assets/img/bars/Travel-Shack-Vienna.webp',
+    kicker: { en: 'Gürtel Nightlife · U6 Arches', de: 'Gürtel Lokale · U6 Bögen' },
+    title: {
+      en: 'Vienna Gürtel Bars Guide (2027): Best U6 Arch Bars, Live Music & Cheap Drinks',
+      de: 'Gürtel Bars & Lokale in Wien (2027): Beste U6-Bögen, Live-Musik & günstige Drinks',
+    },
+    seoTitle: {
+      en: 'Best Gürtel Bars in Vienna (U6 Arches) 2027 | Chelsea, Loop, Loco & Travelshack',
+      de: 'Gürtel Bars Wien 2027 | Beste U6-Bögen (Chelsea, Loop, Loco, B72 & Rhiz)',
+    },
+    description: {
+      en: 'Explore Vienna’s famous Gürtel nightlife under the historic U6 Stadtbahnbögen: Chelsea, Loop (19–21h happy hour), Loco Bar, Travelshack, B72, Rhiz & Weberknecht.',
+      de: 'Die besten Gürtel-Lokale unter den Wiener U6-Stadtbahnbögen: Chelsea, Loop (19–21h Happy Hour), Loco Bar, Travelshack, B72, Rhiz & Weberknecht — inkl. Zeiten & Deals.',
+    },
+    intro: {
+      en: 'Running beneath Otto Wagner’s historic brick U6 arches from Mariahilfer Gürtel up to Währinger Gürtel, Vienna’s "Gürtel Mile" is the city’s rawest, cheapest and longest-running nightlife strip — packed with indie clubs, student bars, cocktail lounges and 04:00–06:00 closings.',
+      de: 'Entlang der historischen Otto-Wagner-Stadtbahnbögen der U6 zwischen Mariahilfer und Währinger Gürtel liegt Wiens kultigste Ausgehmeile — mit günstigen Studentenbars, Indie-Clubs, Cocktail-Lounges und Öffnungszeiten bis 04:00 oder 06:00 Uhr.',
+    },
+    venueSlugs: ['loop-vienna', 'chelsea-vienna', 'loco-bar-vienna', 'travelshack', 'cafe-saadi'],
+    comparisonTable: {
+      en: {
+        title: 'Best Vienna Gürtel Bars Under the U6 Arches',
+        headers: ['Bar / Club', 'Arch / Address & U6 Stop', 'Typical Hours', 'Vibe & Drink Highlight'],
+        rows: [
+          ['Loop (LOOP)', 'Lerchenfelder Gürtel, Bögen 26–27 (Thaliastraße)', 'Daily 19:00–02:00', 'Cocktail lounge & Schanigarten · Happy Hour 19–21h'],
+          ['Chelsea', 'Lerchenfelder Gürtel, Bögen 29–30 (Thaliastraße)', 'Daily 18:00–04:00', 'Iconic indie/rock pub, British ales & live football'],
+          ['Rhiz', 'Lerchenfelder Gürtel, Bögen 37–38 (Josefstädter Str.)', 'Wed–Thu 19:30–01/03 · Fr–Sa –06:00', 'Avant-garde electronic bar & late-night club'],
+          ['Weberknecht', 'Lerchenfelder Gürtel 47–49 (Josefstädter Str.)', 'Lounge to 06:00 club nights', 'Multi-floor brick cellar · rock, indie & electronic'],
+          ['B72', 'Hernalser Gürtel, Bogen 72 (Alser Straße)', 'Event nights & Fr–Sa 20:00–04:00', 'Split-level indie concert club & summer back garden'],
+          ['Loco Bar', 'Währinger Gürtel, Bögen 172–174 (Nussdorfer Str.)', 'Mo–Sa 19:00–04:00', 'Hourly staggered student prices from 19:00 & karaoke'],
+          ['Travelshack', 'Mariahilfer Gürtel 21 (Westbahnhof / Gumpendorfer)', 'Su–Mo –02:00 · Tu–Sa 17:00–04:00', '€2.50 early beers (17–19h) + 1+1 long drinks'],
+        ],
+      },
+      de: {
+        title: 'Die besten Gürtel-Bars unter den Wiener U6-Bögen',
+        headers: ['Bar / Club', 'Bogen / Adresse & U6-Station', 'Öffnungszeiten', 'Vibe & Deal-Highlight'],
+        rows: [
+          ['Loop (LOOP)', 'Lerchenfelder Gürtel, Bögen 26–27 (Thaliastraße)', 'Täglich 19:00–02:00', 'Cocktail-Lounge & Schanigarten · Happy Hour 19–21h'],
+          ['Chelsea', 'Lerchenfelder Gürtel, Bögen 29–30 (Thaliastraße)', 'Täglich 18:00–04:00', 'Kult-Indie-Pub, britische Biere & Live-Fußball'],
+          ['Rhiz', 'Lerchenfelder Gürtel, Bögen 37–38 (Josefstädter Str.)', 'Mi–Do bis 01/03 · Fr–Sa bis 06:00', 'Elektronische Kult-Bar unter den Gleisen'],
+          ['Weberknecht', 'Lerchenfelder Gürtel 47–49 (Josefstädter Str.)', 'Abend-Lounge bis 06:00 Club', 'Gewölbekeller · Rock, Alternative & Clubbing'],
+          ['B72', 'Hernalser Gürtel, Bogen 72 (Alser Straße)', 'Konzertabende & Fr–Sa 20–04:00', 'Zweistöckiger Indie-Konzertclub + Garten'],
+          ['Loco Bar', 'Währinger Gürtel, Bögen 172–174 (Nussdorfer Str.)', 'Mo–Sa 19:00–04:00', 'Stundenpreise ab 19:00 Uhr & Mittwochs-Karaoke'],
+          ['Travelshack', 'Mariahilfer Gürtel 21 (Westbahnhof)', 'So–Mo –02:00 · Di–Sa 17–04:00', '€2,50 Bier (17–19h) + 1+1 Longdrinks'],
+        ],
+      },
+    },
+    internalLinks: {
+      en: [
+        { label: 'Late-Night Bars Open Past 02:00', href: '/blog/late-night-bars-vienna/' },
+        { label: 'Best Student Bars Vienna', href: '/blog/best-student-bars-vienna/' },
+        { label: '1080 Josefstadt Bars', href: '/vienna/district/1080-josefstadt/' },
+        { label: '1090 Alsergrund Bars', href: '/vienna/district/1090-alsergrund/' },
+      ],
+      de: [
+        { label: 'Late-Night Bars nach 02:00', href: '/de/blog/late-night-bars-wien/' },
+        { label: 'Beste Studentenbars Wien', href: '/de/blog/beste-studentenbars-wien/' },
+        { label: 'Bars in 1080 Josefstadt', href: '/de/wien/bezirk/1080-josefstadt/' },
+        { label: 'Bars in 1090 Alsergrund', href: '/de/wien/bezirk/1090-alsergrund/' },
+      ],
+    },
+    sections: {
+      en: [
+        {
+          heading: 'How to Hop the Gürtel Like a Local (U6 Route)',
+          body: 'The magic of the Gürtel is that every stop sits straight along the U6 metro line (which runs all night on Fridays and Saturdays). Start early at 19:00 with Loop’s cocktail happy hour (Bögen 26–27) or Loco’s staggered student prices at Währinger Gürtel, grab a live football match or British pint at Chelsea (Bögen 29–30), and finish after 02:00 at Rhiz, Weberknecht or B72.',
+        },
+        {
+          heading: 'Why Gürtel Prices Beat the 1st District',
+          body: 'Because the Gürtel caters primarily to Vienna locals, musicians and students rather than Ringstraße tourists, drink prices stay noticeably lower than in 1010 — with €2.50 early beers at Travelshack, €0.90–€2.90 early hourly rounds at Loco, and fair pints all night along Lerchenfelder Gürtel.',
+        },
+      ],
+      de: [
+        {
+          heading: 'Perfekte Gürtel-Route entlang der U6',
+          body: 'Alle Kult-Bögen liegen wie auf einer Perlenkette direkt an der U6 (am Wochenende fährt die Nacht-U-Bahn durchgehend). Starte um 19:00 Uhr bei der Happy Hour im Loop (Bögen 26–27) oder den Stundenpreisen im Loco am Währinger Gürtel, wechsle ins Chelsea auf ein britisches Pint und zieh nach 02:00 Uhr weiter ins Rhiz, B72 oder Weberknecht.',
+        },
+        {
+          heading: 'Deutlich günstiger als im 1. Bezirk',
+          body: 'Am Gürtel feiert vor allem das echte Wiener Stammpublikum aus Studierenden, Musikern und Nachtschwärmern — entsprechend bleiben die Getränkepreise spürbar unter dem Innenstadt-Niveau.',
+        },
+      ],
+    },
+    faqs: {
+      en: [
+        {
+          q: 'Which U-Bahn stop is best for Vienna Gürtel bars?',
+          a: 'Thaliastraße (U6) and Josefstädter Straße (U6) put you right beside Loop, Chelsea, Rhiz and Weberknecht. Nussdorfer Straße / Währinger Straße (U6) is closest to Loco Bar.',
+        },
+        {
+          q: 'Which Gürtel bar has the best early happy hour?',
+          a: 'Loop (19:00–21:00 cocktail happy hour), Travelshack (17:00–19:00 €2.50 beer & spritzer) and Loco Bar (hourly staggered prices from 19:00) are the best value starters.',
+        },
+      ],
+      de: [
+        {
+          q: 'Welche U6-Station ist am besten für die Wiener Gürtel-Lokale?',
+          a: 'U6 Thaliastraße und Josefstädter Straße liegen direkt bei Loop, Chelsea, Rhiz und Weberknecht; für das Loco nimmst du U6 Nussdorfer Straße oder Währinger Straße.',
+        },
+        {
+          q: 'Welche Gürtel-Bar hat die beste Happy Hour?',
+          a: 'Loop (19:00–21:00 Cocktail Happy Hour), Travelshack (17:00–19:00 €2,50 Bier & Spritzer) und Loco Bar (Stundenpreise ab 19:00 Uhr).',
+        },
+      ],
+    },
+    sources: [
+      'Official venue websites: chelsea.co.at, loop.co.at, locobar.at, weberknecht.at, wien.info',
+    ],
+  },
+
+  // TRAFFIC PAGE 2: Best Bars Near Vienna Hauptbahnhof (1100)
+  {
+    id: 'bars-near-vienna-hauptbahnhof',
+    enSlug: 'bars-near-vienna-hauptbahnhof',
+    deSlug: 'bars-hauptbahnhof-wien',
+    updatedAt: '2026-12-17',
+    image: '/assets/img/bars/belushis.jpg',
+    kicker: { en: 'Transit & Hotel Hub · 1100', de: 'Grätzl-Guide · Hauptbahnhof' },
+    title: {
+      en: 'Best Bars Near Vienna Hauptbahnhof (2027): Rooftops, Sports Bars & Happy Hours',
+      de: 'Beste Bars am Wiener Hauptbahnhof (2027): Rooftop, Sportsbar & Happy Hours',
+    },
+    seoTitle: {
+      en: 'Best Bars Near Vienna Hauptbahnhof (1100) 2027 | Aurora, Belushi’s & Mabel’s',
+      de: 'Bars Hauptbahnhof Wien 2027 | Aurora Rooftop, Belushi’s & Mabel’s No90',
+    },
+    description: {
+      en: 'Staying near Vienna Central Station (Hauptbahnhof / Sonnwendviertel)? Discover the best bars within 5–10 minutes walk: Aurora Rooftop, Belushi’s (2-for-1 happy hour), Mabel’s No90 & MOOONS.',
+      de: 'Übernachtest du am Wiener Hauptbahnhof oder im Sonnwendviertel? Die besten Bars in 5–10 Gehminuten: Aurora Rooftop, Belushi’s (1+1 Happy Hour), Mabel’s No90 & MOOONS.',
+    },
+    intro: {
+      en: 'If you are staying in one of the new hotels around Vienna Hauptbahnhof or waiting for an evening train, you do not need to commute to the 1st district for a great drink. Within 5–10 minutes on foot, 1100 Favoriten and Sonnwendviertel offer everything from 16th-floor Nordic skyline cocktails to 2-for-1 sports-bar happy hours.',
+      de: 'Rund um den Wiener Hauptbahnhof und das moderne Sonnwendviertel hat sich eine überraschend vielseitige Bar-Szene entwickelt — vom spektakulären Rooftop im 16. Stock bis zur internationalen Sportsbar mit täglicher 1+1 Happy Hour.',
+    },
+    venueSlugs: ['belushis', 'mabels-no90', 'salm-braeu-vienna'],
+    comparisonTable: {
+      en: {
+        title: 'Top 5 Bars Within 10 Minutes of Vienna Hauptbahnhof',
+        headers: ['Bar / Venue', 'Address & Walk from Hbf', 'Vibe & Highlight', 'Deal / Price Level'],
+        rows: [
+          ['Aurora Rooftop Bar (Andaz)', 'Arsenalstraße 10 (5 min walk)', '16th-floor Nordic skyline bar & fireplace overlooking Belvedere', 'Upscale craft cocktails (€€€)'],
+          ["Belushi's Vienna", 'Columbusgasse 16 (8–10 min walk / U1 Keplerplatz)', 'Lively international sports bar, beer pong & live football', 'Daily 17–21h Happy Hour: 2-for-1 spirits (€7), €10 Mon Burgers, €0.50 Wed Wings'],
+          ["Mabel's No90", 'Laxenburger Straße 90 (short tram/walk)', 'British-style neighbourhood pub, 10+ burgers & huge cocktail menu', 'Daily 18:00–20:00 Cocktail Happy Hour'],
+          ['MOOONS Vienna Bar', 'Wiedner Gürtel 16 (2 min walk)', 'Sleek design-hotel bar directly across from Hauptbahnhof', 'European wines, classic long drinks & snacks'],
+          ['Salm Bräu', 'Rennweg 8 (10–12 min walk past Belvedere)', 'Historic monastery brewery with unpasteurized house beers', 'Fresh brewery taps & Austrian classics'],
+        ],
+      },
+      de: {
+        title: 'Die 5 besten Bars rund um den Wiener Hauptbahnhof',
+        headers: ['Bar / Lokal', 'Adresse & Fußweg ab Hbf', 'Vibe & Highlight', 'Deal / Preisniveau'],
+        rows: [
+          ['Aurora Rooftop Bar (Andaz)', 'Arsenalstraße 10 (5 Min. zu Fuß)', '16. Stock mit Kamin & Panoramablick über Belvedere', 'Gehobene Signature-Cocktails (€€€)'],
+          ["Belushi's Vienna", 'Columbusgasse 16 (8–10 Min. / U1 Keplerplatz)', 'Internationale Sportsbar, Live-Fußball & Beer Pong', 'Täglich 17–21h: 1+1 Longdrinks (€7), €10 Mo-Burger, €0,50 Mi-Wings'],
+          ["Mabel's No90", 'Laxenburger Straße 90 (kurze Fahrt/Fußweg)', 'Britisches Pub, über 10 Burger & riesige Cocktailkarte', 'Täglich 18:00–20:00 Cocktail Happy Hour'],
+          ['MOOONS Vienna Bar', 'Wiedner Gürtel 16 (2 Min. zu Fuß)', 'Stylische Design-Hotelbar direkt gegenüber vom Bahnhof', 'Weine, Longdrinks & Bar-Snacks'],
+          ['Salm Bräu', 'Rennweg 8 (10–12 Min. beim Belvedere)', 'Historische Klosterbrauerei mit naturtrübem Hausbier', 'Frisches Brauereibier & Wiener Klassiker'],
+        ],
+      },
+    },
+    internalLinks: {
+      en: [
+        { label: '1100 Favoriten Bar Deals', href: '/vienna/district/1100-favoriten/' },
+        { label: "Belushi's Vienna Deals", href: '/bars/belushis/' },
+        { label: 'Best Rooftop Bars Vienna', href: '/blog/best-rooftop-bars-vienna/' },
+        { label: 'Bars Near Westbahnhof', href: '/blog/bars-near-vienna-westbahnhof/' },
+      ],
+      de: [
+        { label: 'Bar-Deals in 1100 Favoriten', href: '/de/wien/bezirk/1100-favoriten/' },
+        { label: "Belushi's Wien Deals", href: '/de/bars/belushis/' },
+        { label: 'Beste Rooftop-Bars Wien', href: '/de/blog/beste-rooftop-bars-wien/' },
+        { label: 'Bars beim Westbahnhof', href: '/de/blog/bars-westbahnhof-wien/' },
+      ],
+    },
+    sections: {
+      en: [
+        {
+          heading: 'Best Happy Hour Near Hauptbahnhof: Belushi’s & Mabel’s No90',
+          body: 'Hotel guests looking to save money skip mini-bar prices and walk 8 minutes to Belushi’s Vienna (Columbusgasse 16), where daily 17:00–21:00 Happy Hour pours 2-for-1 house spirits (€7 pair) and 1.5L beer jugs (€10–€12) alongside live Premier League, NFL and Champions League. For a cosier neighbourhood British pub, Mabel’s No90 runs a daily 18:00–20:00 cocktail happy hour with generous burgers and fish & chips.',
+        },
+        {
+          heading: 'Best Skyline Sunset View by the Station: Aurora Rooftop & MOOONS',
+          body: 'Literally five minutes from the main platforms inside the Andaz Vienna am Belvedere (Arsenalstraße 10), Aurora Rooftop Bar sits on the 16th floor with panoramic views over Belvedere Palace and a cozy indoor fireplace for winter evenings. Right across Wiedner Gürtel, MOOONS Vienna offers sleek hotel-bar drinks just 2 minutes from your train.',
+        },
+      ],
+      de: [
+        {
+          heading: 'Beste Happy Hours beim Hauptbahnhof: Belushi’s & Mabel’s No90',
+          body: 'Nur 8 Gehminuten Richtung Keplerplatz serviert das Belushi’s Vienna (Columbusgasse 16) täglich von 17:00–21:00 Uhr 1+1 Longdrinks (€7) und Bierkrüge ab €10 — perfekt kombiniert mit Live-Sport. Wer ein gemütliches Pub mit über 10 Burgern und täglicher 18:00–20:00 Cocktail-Happy-Hour sucht, ist im Mabel’s No90 bestens aufgehoben.',
+        },
+        {
+          heading: 'Skyline-Cocktails direkt am Bahnhof: Aurora Rooftop & MOOONS',
+          body: 'Im 16. Stock des Andaz Vienna (Arsenalstraße 10, 5 Gehminuten vom Bahnsteig) bietet die Aurora Rooftop Bar einen der schönsten Ausblicke Wiens über das Schloss Belvedere. Direkt gegenüber am Wiedner Gürtel lädt die MOOONS Bar auf einen entspannten Drink vor der Zugfahrt.',
+        },
+      ],
+    },
+    faqs: {
+      en: [
+        {
+          q: 'Is there a good rooftop bar near Vienna Hauptbahnhof?',
+          a: 'Yes — Aurora Rooftop Bar on the 16th floor of Andaz Vienna am Belvedere (Arsenalstraße 10) is a 5-minute walk from Hauptbahnhof and open year-round.',
+        },
+        {
+          q: 'Where can I get cheap drinks or watch football near Vienna Central Station?',
+          a: 'Belushi’s Vienna (Columbusgasse 16) is an 8–10 minute walk (or 1 U1 stop to Keplerplatz) and runs daily 17:00–21:00 2-for-1 happy hours plus live sports.',
+        },
+      ],
+      de: [
+        {
+          q: 'Gibt es eine Rooftop-Bar direkt beim Wiener Hauptbahnhof?',
+          a: 'Ja — die Aurora Rooftop Bar im 16. Stock des Andaz Vienna am Belvedere (Arsenalstraße 10) ist nur ca. 5 Gehminuten vom Hauptbahnhof entfernt.',
+        },
+        {
+          q: 'Wo gibt es günstige Drinks & Live-Fußball beim Hauptbahnhof?',
+          a: 'Im Belushi’s Vienna (Columbusgasse 16, 1 U1-Station oder 8–10 Min. zu Fuß) mit täglicher 17–21h Happy Hour.',
+        },
+      ],
+    },
+    sources: [
+      'Official venue sites: bar-aurora.at, belushis.com, mabels.at, mooons.com, salmbraeu.com',
+    ],
+  },
+
+  // TRAFFIC PAGE 3: Best Bars Near Vienna Westbahnhof (1150)
+  {
+    id: 'bars-near-vienna-westbahnhof',
+    enSlug: 'bars-near-vienna-westbahnhof',
+    deSlug: 'bars-westbahnhof-wien',
+    updatedAt: '2026-12-17',
+    image: '/assets/img/bars/jojoe-vienna-restaurant-bar.webp',
+    kicker: { en: 'Transit & Hostel Hub · 1150', de: 'Grätzl-Guide · Westbahnhof' },
+    title: {
+      en: 'Best Bars Near Vienna Westbahnhof (2027): Rooftop Beer Wall, €2.50 Beers & Craft Pubs',
+      de: 'Beste Bars am Wiener Westbahnhof (2027): Rooftop, €2,50 Bier & Craft Beer',
+    },
+    seoTitle: {
+      en: 'Best Bars Near Vienna Westbahnhof (1150) 2027 | JO&JOE, Travelshack & Hawidere',
+      de: 'Bars Westbahnhof Wien 2027 | JO&JOE Rooftop, Travelshack & Hawidere',
+    },
+    description: {
+      en: 'Looking for drinks near Vienna Westbahnhof (U3/U6)? Compare JO&JOE’s 1,800 m² green rooftop & beer wall, Travelshack (€2.50 beers + 1+1 long drinks), Hawidere craft beer & Weberknecht.',
+      de: 'Wo trinkst du am besten rund um den Wiener Westbahnhof (U3/U6)? JO&JOE Rooftop-Terrasse, Travelshack (€2,50 Bier & 1+1 Longdrinks), Hawidere Craft Beer & Weberknecht.',
+    },
+    intro: {
+      en: 'Connected to both the U3 and U6 lines plus Mariahilfer Straße, Vienna Westbahnhof (1150) is one of the city’s best budget nightlife hubs — combining a 1,800 m² green rooftop terrace, Vienna’s #1 Erasmus party bar, and a cult 15-tap craft beer burger pub.',
+      de: 'Direkt an U3, U6 und Mariahilfer Straße gelegen ist der Westbahnhof ein unterschätzter Hotspot für entspannte Abende — mit 1.800 m² begrünter Rooftop-Terrasse, Wiens legendärster Budget-Partybar und kultigen Craft-Beer-Pubs.',
+    },
+    venueSlugs: ['jo-and-joe-vienna', 'travelshack', 'dublin-irish-pub', 'ammutson-craft-beer'],
+    comparisonTable: {
+      en: {
+        title: 'Best Bars Around Vienna Westbahnhof (1150 & Adjacent 1060)',
+        headers: ['Bar / Venue', 'Address & Distance', 'Specialty / Vibe', 'Price / Deal Highlight'],
+        rows: [
+          ['JO&JOE Vienna Rooftop', 'Europaplatz 1/6 (directly at Westbahnhof)', '1,800 m² green IKEA rooftop, self-pour beer wall & DJs', 'Casual rooftop prices · daily 07:00–01:30'],
+          ['Travelshack Vienna', 'Mariahilfer Gürtel 21 (3 min walk)', 'Backpacker & Erasmus legend open until 04:00', '€2.50 beer/spritzer (17–19h) + 1+1 long drinks (19–23h)'],
+          ['Hawidere (Burger & Bier)', 'Ullmannstraße 31 (1 U6 stop / 10 min walk)', 'Cozy "Vienna living room" · ~15 rotating craft taps', 'Gourmet organic/vegan burgers & top craft beer'],
+          ['Dublin Irish Pub', 'Gumpendorfer Str. 93 (8 min walk into 1060)', 'Relaxed Mariahilf Irish pub', 'Sun–Tue 0.5L draft beer €3.90 & spritzer €4.90'],
+          ['Weberknecht', 'Lerchenfelder Gürtel 47–49 (2 U6 stops)', 'Multi-floor vaulted cellar bar & late club', 'Alternative/rock nights running until 06:00'],
+        ],
+      },
+      de: {
+        title: 'Die besten Bars rund um den Wiener Westbahnhof (1150 & 1060)',
+        headers: ['Bar / Lokal', 'Adresse & Distanz', 'Besonderheit / Vibe', 'Preis- & Deal-Highlight'],
+        rows: [
+          ['JO&JOE Vienna Rooftop', 'Europaplatz 1/6 (direkt am Westbahnhof)', '1.800 m² IKEA-Dachterrasse, Beer Wall & DJs', 'Lässige Rooftop-Preise · täglich 07:00–01:30'],
+          ['Travelshack Vienna', 'Mariahilfer Gürtel 21 (3 Min. zu Fuß)', 'Legendäre Studenten- & Erasmus-Bar bis 04:00', '€2,50 Bier/Spritzer (17–19h) + 1+1 Longdrinks (19–23h)'],
+          ['Hawidere (Burger & Bier)', 'Ullmannstraße 31 (1 U6-Station / 10 Min.)', 'Gemütliches Kult-Lokal · ca. 15 Craft-Zapfhähne', 'Bio- & vegane Burger plus starke Craft-Bier-Karte'],
+          ['Dublin Irish Pub', 'Gumpendorfer Str. 93 (8 Min. in 1060)', 'Entspanntes Irish Pub in Mariahilf', 'So–Di 0,5L Bier €3,90 & Spritzer €4,90'],
+          ['Weberknecht', 'Lerchenfelder Gürtel 47–49 (2 U6-Stationen)', 'Mehrstöckiger Gewölbekeller & Club', 'Rock-, Indie- & Clubnächte bis 06:00 Uhr'],
+        ],
+      },
+    },
+    internalLinks: {
+      en: [
+        { label: '1150 Westbahnhof Bar Deals', href: '/vienna/district/1150-westbahnhof/' },
+        { label: 'JO&JOE Vienna Profile', href: '/bars/jo-and-joe-vienna/' },
+        { label: 'Travelshack Deals', href: '/bars/travelshack/' },
+        { label: 'Best Craft Beer Bars Vienna', href: '/blog/best-craft-beer-bars-vienna/' },
+      ],
+      de: [
+        { label: 'Bar-Deals in 1150 Westbahnhof', href: '/de/wien/bezirk/1150-westbahnhof/' },
+        { label: 'JO&JOE Wien Profil', href: '/de/bars/jo-and-joe-vienna/' },
+        { label: 'Travelshack Deals', href: '/de/bars/travelshack/' },
+        { label: 'Beste Craft Beer Bars Wien', href: '/de/blog/beste-craft-beer-bars-wien/' },
+      ],
+    },
+    sections: {
+      en: [
+        {
+          heading: 'Sunset Drinks Above IKEA + Budget Night Out 3 Minutes Away',
+          body: 'You can build an entire effortless evening without leaving Westbahnhof: kick off with sunset views and a self-poured beer on JO&JOE’s 1,800 m² planted rooftop terrace (Europaplatz 1/6), then stroll three minutes down Mariahilfer Gürtel to Travelshack for 1+1 free long drinks (19:00–23:00), pool tables and karaoke until 04:00.',
+        },
+        {
+          heading: 'Prefer Craft Beer Over Party Chaos? Walk to Hawidere or 1060',
+          body: 'If you want great conversation, organic burgers and ~15 rotating craft beer taps instead of table-dancing, head 10 minutes south to Hawidere (Ullmannstraße 31) or walk up Mariahilfer Straße into 1060 for Ammutsøn Craft Beer Dive and Dublin Irish Pub’s €3.90 Sun–Tue beers.',
+        },
+      ],
+      de: [
+        {
+          heading: 'Sunset über dem IKEA + Party-Deals 3 Minuten entfernt',
+          body: 'Rund um den Westbahnhof lässt sich der ganze Abend perfekt ohne U-Bahn planen: Starte zum Sonnenuntergang auf der 1.800 m² großen JO&JOE Dachterrasse (Europaplatz 1/6) an der Self-Pour Beer Wall und spaziere danach in 3 Minuten ins Travelshack für 1+1 Longdrinks (19–23 Uhr) und Billard bis 04:00 Uhr.',
+        },
+        {
+          heading: 'Lieber Craft Beer & Burger? Ab ins Hawidere oder nach 1060',
+          body: 'Für entspannte Gespräche bei rund 15 Craft-Beer-Zapfhähnen und Top-Burgern liegt das Hawidere (Ullmannstraße 31) nur eine U6-Station entfernt — oder du schlenderst Richtung 1060 ins Ammutsøn bzw. ins Dublin Irish Pub (€3,90 Bier So–Di).',
+        },
+      ],
+    },
+    faqs: {
+      en: [
+        {
+          q: 'Is the JO&JOE rooftop bar at Westbahnhof open to non-guests?',
+          a: 'Yes! Anyone can take the elevator up to JO&JOE Vienna’s bar and 1,800 m² rooftop terrace above the green IKEA at Europaplatz 1/6 — no hostel stay required.',
+        },
+        {
+          q: 'Which bar near Westbahnhof is open past 02:00?',
+          a: 'Travelshack (Mariahilfer Gürtel 21) stays open until 04:00 Tue–Sat, and Weberknecht two U6 stops north stays open as late as 06:00 on club nights.',
+        },
+      ],
+      de: [
+        {
+          q: 'Darf man ins JO&JOE Rooftop am Westbahnhof auch ohne Hotelzimmer?',
+          a: 'Ja! Die Bar und die 1.800 m² Dachterrasse über dem IKEA am Europaplatz 1/6 sind täglich für alle Besucher frei zugänglich.',
+        },
+        {
+          q: 'Welche Bar beim Westbahnhof hat nach 02:00 Uhr offen?',
+          a: 'Das Travelshack (Mariahilfer Gürtel 21) hat Di–Sa bis 04:00 Uhr geöffnet, das Weberknecht zwei U6-Stationen weiter teils bis 06:00 Uhr.',
+        },
+      ],
+    },
+    sources: [
+      'Official venue sites: joandjoe.com, travelshack.at, hawidere.at, weberknecht.at',
+    ],
+  },
+
+  // TRAFFIC PAGE 4: Best Bar Deals in Vienna Every Day of the Week (Mon–Sun)
+  {
+    id: 'vienna-bar-deals-by-day',
+    enSlug: 'vienna-bar-deals-by-day',
+    deSlug: 'bar-deals-wien-nach-wochentag',
+    updatedAt: '2026-12-17',
+    image: '/assets/img/bars/santos-wieden.webp',
+    kicker: { en: 'Mon–Sun Deal Calendar', de: 'Wochenkalender · Mo–So' },
+    title: {
+      en: 'Best Bar Deals in Vienna Every Day of the Week (Monday to Sunday Calendar)',
+      de: 'Fortgehen in Wien von Montag bis Sonntag: Die besten Bar-Deals für jeden Wochentag',
+    },
+    seoTitle: {
+      en: 'Best Vienna Bar Deals Mon–Sun (2027) | Monday Burgers, Tue Cocktails & Sun Quiz',
+      de: 'Montag bis Sonntag Fortgehen Wien (2027) | Beste Bar-Deals pro Wochentag',
+    },
+    description: {
+      en: 'Where to drink cheap in Vienna tonight? Day-by-day Monday to Sunday guide: €10 Burger Monday, Medical Tuesday, €0.50 Wing Wednesday, Prosecco Friday & Sunday Happy Hours.',
+      de: 'Wo lohnt sich das Fortgehen heute in Wien? Unser Montag-bis-Sonntag Deal-Kalender: €10 Burger-Montag, Medical Tuesday, €0,50 Wing-Mittwoch, Prosecco Friday & Sonntags-Deals.',
+    },
+    intro: {
+      en: 'Going out in Vienna on a Monday, Tuesday or Sunday can actually be twice as cheap — and half as crowded — as Saturday night. Here is your day-by-day Vienna bar-deal cheat sheet verified across our 69-bar database.',
+      de: 'Montag, Dienstag oder Sonntag fortgehen in Wien spart oft 40–60% gegenüber dem Wochenende — ganz ohne Gedränge. Hier ist dein geprüfter Wochentags-Kalender mit den stärksten Aktionen von Montag bis Sonntag.',
+    },
+    venueSlugs: [
+      'belushis',
+      'the-short-hall',
+      'downstairs-vienna',
+      'ramien-bar-vienna',
+      'vapiano-wien-mitte',
+      'ganz-wien-neubau',
+      'gravity-bar',
+      'heartbeat-cocktail-bar',
+    ],
+    comparisonTable: {
+      en: {
+        title: 'Vienna Night-by-Night Best Bar Deals (Mon–Sun)',
+        headers: ['Day', 'Top Verified Deals in Vienna', 'Best District'],
+        rows: [
+          ['Monday', 'Belushi’s €10 Burgers · The Short Hall €25 Stelze + Kozel Pint · Downstairs Happy Days (~€5.40 cocktails) · Miranda Champagne Monday · Four Bells Pub Quiz (19:00)', '1040, 1060, 1070, 1100'],
+          ['Tuesday', 'Charlie P’s Medical Tuesday · ra’mien half-price cocktail night · Dublin Irish Pub €3.90 beer · Johnny’s Pub Quiz (19:00) · Cocktailbar Meeru €6.50 cocktails', '1040, 1060, 1070, 1090'],
+          ['Wednesday', 'Belushi’s €0.50 Chicken Wings · Loco Bar Karaoke & hourly drinks · Downstairs Happy Days (~€5.40) · Vapiano Wien Mitte 1+1 Spritz (16–19h)', '1030, 1060, 1090, 1100'],
+          ['Thursday', 'Shebeen Pub Quiz (19:00) · Vapiano 1+1 Spritz · Bar Pani Happy Hour (17–19h) · Cascade Bar After-Work Happy Hour (17–19h)', '1010, 1030, 1070, 1090'],
+          ['Friday', 'Ganz Wien Prosecco Friday 2-for-1 (18–21h) · Heartbeat €5.50 cocktails (18–23h) · Gravity Bar €6.50 cocktails · Cocktailbar Meeru €6.50', '1010, 1040, 1070'],
+          ['Saturday', 'Gravity Bar €6.50 weekend cocktails · Café Saadi €5.90 cocktails (19–24h) · Travelshack €2.50 early beer (17–19h) · Bukowski late 2-for-1 (23–00h)', '1040, 1070, 1150, 1160'],
+          ['Sunday', 'Charlie P’s Sunday Jackpot Quiz (19:30) · Hard Rock Cafe 50% off Happy Hour · Dublin Irish Pub €3.90 beer · Heartbeat €5.50 cocktails (18–23h)', '1010, 1060, 1090'],
+        ],
+      },
+      de: {
+        title: 'Wiener Bar-Deals von Montag bis Sonntag im Überblick',
+        headers: ['Wochentag', 'Stärkste geprüfte Deals in Wien', 'Top-Bezirke'],
+        rows: [
+          ['Montag', 'Belushi’s €10 Burger · The Short Hall €25 Stelze + Pint · Downstairs Happy Days (ca. €5,40) · Miranda Champagne Monday · Four Bells Pub Quiz (19h)', '1040, 1060, 1070, 1100'],
+          ['Dienstag', 'Charlie P’s Medical Tuesday · ra’mien -50% Cocktails · Dublin Irish Pub €3,90 Bier · Johnny’s Pub Quiz (19h) · Meeru €6,50 Cocktails', '1040, 1060, 1070, 1090'],
+          ['Mittwoch', 'Belushi’s €0,50 Chicken Wings · Loco Karaoke & Stundenpreise · Downstairs Happy Days (ca. €5,40) · Vapiano Wien Mitte 1+1 Spritz (16–19h)', '1030, 1060, 1090, 1100'],
+          ['Donnerstag', 'Shebeen Pub Quiz (19h) · Vapiano 1+1 Spritz · Bar Pani Happy Hour (17–19h) · Cascade Bar Afterwork Happy Hour (17–19h)', '1010, 1030, 1070, 1090'],
+          ['Freitag', 'Ganz Wien Prosecco Friday 2-für-1 (18–21h) · Heartbeat €5,50 Cocktails (18–23h) · Gravity Bar €6,50 · Cocktailbar Meeru €6,50', '1010, 1040, 1070'],
+          ['Samstag', 'Gravity Bar €6,50 Wochenend-Cocktails · Café Saadi €5,90 (19–24h) · Travelshack €2,50 Bier (17–19h) · Bukowski 2-für-1 (23–00h)', '1040, 1070, 1150, 1160'],
+          ['Sonntag', 'Charlie P’s Sunday Jackpot Quiz (19:30) · Hard Rock Cafe 50% Happy Hour · Dublin Irish Pub €3,90 Bier · Heartbeat €5,50 Cocktails (18–23h)', '1010, 1060, 1090'],
+        ],
+      },
+    },
+    internalLinks: {
+      en: [
+        { label: 'See Deals Active Right Now', href: '/' },
+        { label: 'Cheap Cocktails Under €7', href: '/blog/cheap-cocktails-vienna/' },
+        { label: 'Weekly Pub Quiz Calendar', href: '/blog/best-irish-pubs-pub-quiz-vienna/' },
+        { label: '2-for-1 Drinks in Vienna', href: '/vienna/two-for-one-drinks/' },
+      ],
+      de: [
+        { label: 'Jetzt aktive Deals anzeigen', href: '/de/' },
+        { label: 'Günstige Cocktails unter €7', href: '/de/blog/guenstige-cocktails-wien/' },
+        { label: 'Pub-Quiz Wochenkalender', href: '/de/blog/beste-irish-pubs-pub-quiz-wien/' },
+        { label: '1+1 Gratis Drinks Wien', href: '/de/wien/1-plus-1-drinks/' },
+      ],
+    },
+    sections: {
+      en: [
+        {
+          heading: 'Monday to Wednesday: Vienna’s Secret Value Sweet Spot',
+          body: 'Hospitality venues in Vienna actively discount quiet Mon–Wed nights to fill tables — which is why Monday (Downstairs ~€5.40 cocktails, Belushi’s €10 burgers, The Short Hall €25 Stelze + pint) and Wednesday (Belushi’s €0.50 wings, Vapiano 1+1 Spritz, Loco karaoke) consistently offer the steepest savings of the week.',
+        },
+        {
+          heading: 'Weekend & Sunday Strategy (When Standard Happy Hours Pause)',
+          body: 'Many corporate bars drop happy hours on Saturday and Sunday. Beat that trap by targeting all-week champions: Travelshack (€2.50 early beers daily), Café Saadi (€5.90 cocktails 7 nights a week), Bricks (~€5 cocktails 20:00–22:00 daily), Gravity Bar (€6.50 Fri–Sat), and Hard Rock Cafe Vienna + Heartbeat Cocktail Bar on Sundays.',
+        },
+      ],
+      de: [
+        {
+          heading: 'Montag bis Mittwoch: Die größten Rabatte der ganzen Woche',
+          body: 'Um ruhige Wochenanfänge zu füllen, geben Wiener Bars von Montag bis Mittwoch die stärksten Deals: Montags im Downstairs (~€5,40 Cocktails), im Belushi’s (€10 Burger) und The Short Hall (€25 Stelze + Pint); mittwochs bei €0,50 Wings im Belushi’s, 1+1 Spritz bei Vapiano Wien Mitte und Loco-Karaoke.',
+        },
+        {
+          heading: 'Wochenende & Sonntag: Wo die Happy Hour trotzdem läuft',
+          body: 'Auch wenn viele Business-Bars am Samstag pausieren, bleiben echte Dauerbrenner aktiv: Travelshack (€2,50 Bier täglich 17–19h), Café Saadi (€5,90 Cocktails täglich 19–24h), Gravity Bar (€6,50 Fr & Sa) sowie Hard Rock Cafe und Heartbeat am Sonntag.',
+        },
+      ],
+    },
+    faqs: {
+      en: [
+        {
+          q: 'Which day of the week is cheapest to go out in Vienna?',
+          a: 'Monday and Wednesday offer the highest concentration of steep food + drink specials (e.g. Downstairs ~€5.40 cocktails, Belushi’s €10 burgers / €0.50 wings, Vapiano 1+1 Spritz).',
+        },
+        {
+          q: 'Are there good Sunday happy hours in Vienna?',
+          a: 'Yes! Hard Rock Cafe Vienna (50% off selected drinks Sun–Fri), Heartbeat Cocktail Bar (€5.50 cocktails 18–23h), Dublin Irish Pub (€3.90 draft beer) and Charlie P’s Sunday Jackpot Quiz all run on Sundays.',
+        },
+      ],
+      de: [
+        {
+          q: 'An welchem Wochentag ist Fortgehen in Wien am günstigsten?',
+          a: 'Montag und Mittwoch bieten die dichtesten Rabatte — unter anderem Downstairs Happy Days (~€5,40), Belushi’s €10 Burger bzw. €0,50 Wings und Vapiano 1+1 Spritz.',
+        },
+        {
+          q: 'Wo gibt es am Sonntag gute Happy Hours in Wien?',
+          a: 'Im Hard Rock Cafe Wien (50% auf ausgewählte Drinks So–Fr), in der Heartbeat Cocktail Bar (ab €5,50), im Dublin Irish Pub (€3,90 Bier) sowie beim Sonntags-Quiz im Charlie P’s.',
+        },
+      ],
+    },
+    sources: [
+      'Verified recurring weekly schedules across 69 Vienna bars listed on BarDeals.at',
+    ],
+  },
+
+  // TRAFFIC PAGE 5: Late-Night Bars in Vienna Open Past 02:00 & 04:00
+  {
+    id: 'late-night-bars-vienna',
+    enSlug: 'late-night-bars-vienna',
+    deSlug: 'late-night-bars-wien',
+    updatedAt: '2026-12-17',
+    image: '/assets/img/bars/DAIQUIRISHOTOTHEK.png',
+    kicker: { en: 'Open Past 02:00 · Night Owls', de: 'Late-Night Guide · Bis 06:00' },
+    title: {
+      en: 'Late-Night Bars in Vienna Open Past 02:00, 04:00 & 06:00 (2027 Guide)',
+      de: 'Late-Night Bars in Wien: Wo du nach 02:00, 04:00 & bis 06:00 Uhr noch trinkst',
+    },
+    seoTitle: {
+      en: 'Late-Night Bars in Vienna Open Until 04:00 & 06:00 (2027) | Bukowski, Kaktus & Loco',
+      de: 'Bars lange offen Wien 2027 | Late-Night Lokale bis 04:00 & 06:00 Uhr',
+    },
+    description: {
+      en: 'Still awake after 02:00 in Vienna? Verified late-night bars & pubs open until 04:00–06:00: Bukowski (06:00 daily), Café Europa (hot food until 04:00), Travelshack, Kaktus, Bricks, Loco & Chelsea.',
+      de: 'Nach 02:00 Uhr noch unterwegs in Wien? Geprüfte Late-Night-Bars bis 04:00 & 06:00 Uhr: Bukowski (täglich 06:00), Café Europa (Küche bis 04:00), Travelshack, Kaktus, Bricks & Chelsea.',
+    },
+    intro: {
+      en: 'Most cafés and upscale hotel bars in Vienna call last orders by 00:00 or 01:00. When you are still out at 02:30 looking for one more pint, cocktail or even hot food, these verified Vienna late-night bars keep pouring until 04:00 or 06:00 AM.',
+      de: 'Wenn die meisten Lokale um Mitternacht schließen, laufen Wiens echte Nachtschwärmer-Bars erst richtig warm. Hier findest du geprüfte Bars mit Öffnungszeiten bis 04:00 oder 06:00 Uhr — inklusive warmer Küche bis 04:00 Uhr.',
+    },
+    venueSlugs: [
+      'bukowski-the-pub',
+      'travelshack',
+      'kaktus-bar-vienna',
+      'bricks-vienna',
+      'loco-bar-vienna',
+      'chelsea-vienna',
+      'casablanca-vienna',
+      'daiquiri-shotothek',
+    ],
+    comparisonTable: {
+      en: {
+        title: 'Vienna Late-Night Bars Sorted by Closing Time',
+        headers: ['Bar & District', 'Closing Time', 'Late-Night Highlight', 'Nearest Night Transit'],
+        rows: [
+          ['Bukowski The Pub (1070 · Siebensterngasse 8)', 'Daily until 06:00', 'Grungy dive pub + late 23:00–00:00 2-for-1 Happy Hour', 'U3 Volkstheater / Night Bus N46'],
+          ['Rhiz & Weberknecht (1080/1160 · Gürtel)', 'Fri–Sat until 06:00', 'Gürtel electronic & rock arch institutions', 'U6 Josefstädter Straße (24h wknd)'],
+          ['Café Europa (1070 · Zollergasse 8)', 'Thu–Sat 04:00 · Sun–Wed 02:00', 'Legendary Neubau hotspot with hot kitchen until 04:00!', 'U3 Neubaugasse (24h wknd)'],
+          ['Kaktus Bar (1010 · Seitenstettengasse 5)', 'Daily until 04:00', 'High-energy Bermudadreieck party bar & shots', 'U1/U4 Schwedenplatz (24h wknd)'],
+          ['Travelshack (1150 · Mariahilfer Gürtel 21)', 'Tue–Sat 04:00 · Sun–Mon 02:00', 'International party bar, pool & budget shots', 'U3/U6 Westbahnhof (24h wknd)'],
+          ['Bricks (1020 · Taborstraße 38)', 'Thu–Sat until 04:00', 'Vaulted cellar dancebar + 20–22h cocktail happy hour', 'U2 Taborstraße / Tram 2'],
+          ['Loco Bar (1090 · Währinger Gürtel)', 'Mon–Sat until 04:00', 'Student arches dancefloor & budget drinks', 'U6 Nussdorfer / Währinger Str.'],
+          ['Chelsea (1080 · Lerchenfelder Gürtel)', 'Daily until 04:00', 'Indie/rock arches & British pints all night', 'U6 Thaliastraße (24h wknd)'],
+        ],
+      },
+      de: {
+        title: 'Wiener Late-Night-Bars sortiert nach Sperrstunde',
+        headers: ['Bar & Bezirk', 'Geöffnet bis', 'Late-Night Highlight', 'Nacht-Öffis'],
+        rows: [
+          ['Bukowski The Pub (1070 · Siebensterngasse 8)', 'Täglich bis 06:00', 'Kult-Pub in Neubau + 23–00h 2-für-1 Happy Hour', 'U3 Volkstheater / Nachtbus N46'],
+          ['Rhiz & Weberknecht (1080/1160 · Gürtel)', 'Fr–Sa bis 06:00', 'Gürtel-Kultclubs für Elektronik & Alternative', 'U6 Josefstädter Str. (24h WE)'],
+          ['Café Europa (1070 · Zollergasse 8)', 'Do–Sa 04:00 · So–Mi 02:00', 'Neubau-Institution mit warmer Küche bis 04:00 Uhr!', 'U3 Neubaugasse (24h WE)'],
+          ['Kaktus Bar (1010 · Seitenstettengasse 5)', 'Täglich bis 04:00', 'Bermudadreieck Party-Bar & Shots bis in die Früh', 'U1/U4 Schwedenplatz (24h WE)'],
+          ['Travelshack (1150 · Mariahilfer Gürtel 21)', 'Di–Sa 04:00 · So–Mo 02:00', 'Internationale Partybar, Billard & günstige Shots', 'U3/U6 Westbahnhof (24h WE)'],
+          ['Bricks (1020 · Taborstraße 38)', 'Do–Sa bis 04:00', 'Gewölbekeller-Dancebar + 20–22h Happy Hour', 'U2 Taborstraße / Bim 2'],
+          ['Loco Bar (1090 · Währinger Gürtel)', 'Mo–Sa bis 04:00', 'Studenten-Party unter den U6-Bögen', 'U6 Währinger / Nussdorfer Str.'],
+          ['Chelsea (1080 · Lerchenfelder Gürtel)', 'Täglich bis 04:00', 'Indie-Rock & britische Biere die ganze Nacht', 'U6 Thaliastraße (24h WE)'],
+        ],
+      },
+    },
+    internalLinks: {
+      en: [
+        { label: 'Late-Night Deals Filter', href: '/vienna/late-night-happy-hour/' },
+        { label: 'Vienna Gürtel Bars Guide', href: '/blog/guertel-bars-vienna/' },
+        { label: 'Bermudadreieck Bar Guide', href: '/blog/bermudadreieck-vienna-bar-guide/' },
+        { label: 'Bukowski The Pub (06:00)', href: '/bars/bukowski-the-pub/' },
+      ],
+      de: [
+        { label: 'Late-Night Bars Filter', href: '/de/wien/late-night-bars/' },
+        { label: 'Gürtel Bars Guide Wien', href: '/de/blog/guertel-bars-wien/' },
+        { label: 'Bermudadreieck Guide', href: '/de/blog/bermudadreieck-wien-bars-guide/' },
+        { label: 'Bukowski The Pub (06:00)', href: '/de/bars/bukowski-the-pub/' },
+      ],
+    },
+    sections: {
+      en: [
+        {
+          heading: 'Where to Drink Until 06:00 AM (Plus Hot Food at 03:30)',
+          body: 'In Neubau (1070), Bukowski The Pub on Siebensterngasse 8 is Vienna’s undisputed 06:00 AM dive-bar legend — seven nights a week, no dress code, and a 23:00–00:00 2-for-1 warm-up. Just around the corner on Zollergasse 8, Café Europa serves full hot kitchen food until 04:00 AM on Thu–Sat, saving countless Vienna nights from ending at a kebab stand.',
+        },
+        {
+          heading: 'Getting Home Safe: Vienna’s 24-Hour Weekend U-Bahn',
+          body: 'On Friday nights, Saturday nights and nights before Austrian public holidays, all five Vienna U-Bahn lines (U1–U6) run every 15 minutes right through the night. Sunday through Thursday, Vienna’s NightLine buses (N-lines) run every 30 minutes across every district.',
+        },
+      ],
+      de: [
+        {
+          heading: 'Bis 06:00 Uhr trinken — und um 03:30 noch warm essen',
+          body: 'In Neubau (1070) ist das Bukowski in der Siebensterngasse 8 sieben Tage die Woche bis 06:00 Uhr morgens geöffnet (inklusive 2-für-1 Happy Hour von 23–00 Uhr). Gleich ums Eck in der Zollergasse 8 serviert das legendäre Café Europa von Donnerstag bis Samstag sogar bis 04:00 Uhr warme Küche.',
+        },
+        {
+          heading: 'Sicher heimkommen: Nacht-U-Bahn & NightLine',
+          body: 'In den Nächten auf Samstag, Sonntag und Feiertage fahren alle Wiener U-Bahn-Linien im 15-Minuten-Takt die ganze Nacht durch. Unter der Woche bringen dich die NightLine-Busse im 30-Minuten-Takt nach Hause.',
+        },
+      ],
+    },
+    faqs: {
+      en: [
+        {
+          q: 'Which bar in Vienna stays open until 06:00 AM every day?',
+          a: 'Bukowski The Pub (Siebensterngasse 8, 1070 Neubau) stays open daily from 16:00 until 06:00 AM.',
+        },
+        {
+          q: 'Where can I get drinks AND hot food at 03:00 AM in Vienna?',
+          a: 'Café Europa on Zollergasse 8 (1070 Neubau) keeps its kitchen open until 04:00 AM on Thursday, Friday and Saturday nights.',
+        },
+      ],
+      de: [
+        {
+          q: 'Welche Bar in Wien hat jeden Tag bis 06:00 Uhr offen?',
+          a: 'Das Bukowski The Pub in der Siebensterngasse 8 (1070 Neubau) hat täglich von 16:00 bis 06:00 Uhr geöffnet.',
+        },
+        {
+          q: 'Wo gibt es um 03:00 Uhr nachts in Wien noch Drinks UND warmes Essen?',
+          a: 'Im Café Europa in der Zollergasse 8 (1070 Neubau) ist die Küche von Donnerstag bis Samstag bis 04:00 Uhr morgens geöffnet.',
+        },
+      ],
+    },
+    sources: [
+      'Official venue sites: bukowskithepub.at, kaktusbar.at, bricks.co.at, chelsea.co.at, locobar.at, wien.info',
+    ],
+  },
+
   // CLUSTER SPOKE 1: Best Bars to Watch Champions League in Vienna
   {
     id: 'watch-champions-league-vienna',
